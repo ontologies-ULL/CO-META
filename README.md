@@ -42,14 +42,27 @@ Documentation: <https://w3id.org/ontologies-ULL/CO-META>
 - `supportsShape` states the kind of solutions a metaheuristic or a component can handle.
 
 ### Experiments and results
+
+```mermaid
+flowchart LR
+  ProblemInstance -- isInstanceOf --> Problem
+  Experiment -- solvesProblem --> Problem
+  Experiment -- hasInstance --> ProblemInstance
+  Experiment -. "hasConfiguration / usesMetaheuristic" .-> Metaheuristic
+  Experiment -- "hasExecution<br/>one per configuration and instance" --> Execution
+  Execution -- solvesInstance --> ProblemInstance
+  Execution -. "usesConfiguration / usesMetaheuristic" .-> Metaheuristic
+  Execution -- "hasRun<br/>hasRunCount of them" --> Run
+```
+
 - An `Experiment` studies a problem (`solvesProblem`) by running a set of configurations (`hasConfiguration`) on a set of its instances (`hasInstance`), with a seed, a number of runs and a trace level (`hasSeed`, `hasRunCount`, `hasTraceLevel`).
-- A `Configuration` is a metaheuristic (`usesMetaheuristic`) with the values of its parameters (`hasParameterValue`): each `ParameterValue` gives a value (`hasValue`) to one of its component parameters (`setsParameter`). The parameters without a value take their default value. Configurations are described within their experiment.
+- A `Configuration` is the configuration of a metaheuristic (`usesMetaheuristic`) with the values of its parameters (`hasParameterValue`): each `ParameterValue` gives a value (`hasValue`) to one of its component parameters (`setsParameter`). The parameters without a value take their default value. Configurations are described within their experiment.
 - The experiment generates an `Execution` (`hasExecution`) for each pair of configuration and instance (`usesConfiguration`, `solvesInstance`), and each execution as many runs as the experiment states (`hasRun`). Run k of every execution uses the seed of the experiment plus k - 1, so all the configurations are compared with the same random numbers.
 - Each `Run` states its number, the seed it used, its evaluations, iterations and time (`hasRunIndex`, `hasSeed`, `hasEvaluationCount`, `hasIterationCount`, `hasElapsedTime`) and the solutions it returned (`hasSolution`): the best one or, with several objectives, each non-dominated one.
 - A solution (`SolutionRecord`) gives the values of the variables, one `ObjectiveValue` per objective and, if the problem has constraints, one `ConstraintValue` per constraint (`isSatisfied`, `hasViolation`).
-- The convergence of a run, one row per iteration, is kept in a CSV file linked with `hasConvergenceLocation`, so that it does not add a few triples per iteration.
+- The convergence of a run, one row per iteration, is kept in a CSV file linked with `hasConvergenceLocation`.
 - Experiments, executions and runs are PROV-O activities: their start and end are stated with `prov:startedAtTime` and `prov:endedAtTime`.
-- Statistics over the runs (best, mean, deviation) are not stated: they are computed from the runs with SPARQL.
+- Statistics over the runs (best, mean, deviation) are computed from the runs with SPARQL.
 
 ### Shapes, value domains and sizes
 - Shapes, value domains, sizes and bounds are named individuals, so they can be browsed and edited in Protégé.
