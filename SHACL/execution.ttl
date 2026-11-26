@@ -64,7 +64,7 @@ cm:ConfigurationShape
                 $this cm:usesMetaheuristic ?metaheuristic ;
                       cm:hasParameterValue/cm:setsParameter ?parameter .
                 FILTER NOT EXISTS {
-                    ?metaheuristic cm:hasStart/(cm:hasOutput|cm:hasCurrentOutput|cm:hasCandidateOutput|cm:usesComponent)*/cm:hasParameter ?parameter
+                    ?metaheuristic cm:hasStart/(cm:hasOutput|cm:hasCurrentOutput|cm:hasCandidateOutput|cm:hasOutputStart|cm:hasOutputEnd|cm:usesComponent)*/cm:hasParameter ?parameter
                 }
             }
         """ ;

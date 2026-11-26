@@ -58,10 +58,17 @@ t:large_instance a owl:NamedIndividual , CO-META:ProblemInstance ;
 t:metaheuristic a owl:NamedIndividual , CO-META:Metaheuristic ;
     CO-META:hasStart t:generate .
 t:generate a owl:NamedIndividual , CO-META:RandomGenerationComponent ;
-    CO-META:hasParameter t:population_size .
+    CO-META:hasParameter t:population_size ;
+    CO-META:hasOutputStart t:stop .
 t:population_size a owl:NamedIndividual , CO-META:ComponentParameter ;
     CO-META:hasType CO-META:PopulationSize ;
     CO-META:hasDefaultValue 10 .
+# Reached through the entry of the loop: its parameters are also parameters of the metaheuristic.
+t:stop a owl:NamedIndividual , CO-META:StoppingCriterionComponent ;
+    CO-META:hasParameter t:iterations .
+t:iterations a owl:NamedIndividual , CO-META:ComponentParameter ;
+    CO-META:hasType CO-META:Iterations ;
+    CO-META:hasDefaultValue 100 .
 
 # ---- Experiment and configurations --------------------------------------------------------
 
@@ -71,7 +78,10 @@ t:large_population a owl:NamedIndividual , CO-META:Configuration ;
     CO-META:usesMetaheuristic t:metaheuristic ;
     CO-META:hasParameterValue [ a CO-META:ParameterValue ;
                                 CO-META:setsParameter t:population_size ;
-                                CO-META:hasValue 30 ] .
+                                CO-META:hasValue 30 ] ,
+                              [ a CO-META:ParameterValue ;
+                                CO-META:setsParameter t:iterations ;
+                                CO-META:hasValue 500 ] .
 
 t:experiment a owl:NamedIndividual , CO-META:Experiment ;
     CO-META:solvesProblem t:problem ;
