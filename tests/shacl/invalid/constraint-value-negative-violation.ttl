@@ -1,0 +1,16 @@
+# Expected: SHACL violation (ConstraintValueShape).
+# The violation of a constraint by a solution is negative.
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+@prefix CO-META: <https://w3id.org/ontologies-ULL/CO-META#> .
+@prefix t: <http://example.org/co-meta-test#> .
+
+<http://example.org/co-meta-test/constraint-value-negative-violation> a owl:Ontology ;
+    owl:imports <https://w3id.org/ontologies-ULL/CO-META> .
+
+t:capacity a owl:NamedIndividual , CO-META:Constraint .
+t:solution a owl:NamedIndividual , CO-META:SolutionRecord ;
+    CO-META:hasConstraintValue [ a CO-META:ConstraintValue ;
+                                 CO-META:hasType t:capacity ;
+                                 CO-META:isSatisfied true ;
+                                 CO-META:hasViolation "-1.0"^^xsd:double ] .

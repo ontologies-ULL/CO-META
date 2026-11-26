@@ -1,0 +1,11 @@
+# Expected: SHACL violation (ConfigurationShape).
+# A configuration must state the metaheuristic it configures.
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+@prefix CO-META: <https://w3id.org/ontologies-ULL/CO-META#> .
+@prefix t: <http://example.org/co-meta-test#> .
+
+<http://example.org/co-meta-test/configuration-without-metaheuristic> a owl:Ontology ;
+    owl:imports <https://w3id.org/ontologies-ULL/CO-META> .
+
+t:configuration a owl:NamedIndividual , CO-META:Configuration .

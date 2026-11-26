@@ -6,62 +6,130 @@
 
 @prefix cm: <https://w3id.org/ontologies-ULL/CO-META#> .
 
-# Without these values an execution cannot be run; under the open world
+# Without these values an experiment cannot be run; under the open world
 # assumption OWL cannot require them.
+
+cm:ExperimentShape
+    a sh:NodeShape ;
+    sh:targetClass cm:Experiment ;
+    sh:property [
+        sh:path cm:solvesProblem ;
+        sh:minCount 1 ;
+        sh:message "An experiment must state the problem it solves." ;
+    ] ;
+    sh:property [
+        sh:path cm:hasInstance ;
+        sh:minCount 1 ;
+        sh:message "An experiment must state at least one instance." ;
+    ] ;
+    sh:property [
+        sh:path cm:hasConfiguration ;
+        sh:minCount 1 ;
+        sh:message "An experiment must state at least one configuration." ;
+    ] ;
+
+    # Every instance of the experiment is an instance of its problem
+    sh:sparql [
+        a sh:SPARQLConstraint ;
+        sh:message "Instance {?instance} of {$this} is not an instance of its problem." ;
+        sh:select """
+            PREFIX cm: <https://w3id.org/ontologies-ULL/CO-META#>
+            SELECT $this ?instance
+            WHERE {
+                $this cm:solvesProblem ?problem ;
+                      cm:hasInstance ?instance .
+                FILTER NOT EXISTS { ?instance cm:isInstanceOf ?problem }
+            }
+        """ ;
+    ] .
+
+cm:ConfigurationShape
+    a sh:NodeShape ;
+    sh:targetClass cm:Configuration ;
+    sh:property [
+        sh:path cm:usesMetaheuristic ;
+        sh:minCount 1 ;
+        sh:message "A configuration must state the metaheuristic it configures." ;
+    ] ;
+
+    # A configuration only sets parameters of the components of its metaheuristic, reached
+    # from its start through the connections between components
+    sh:sparql [
+        a sh:SPARQLConstraint ;
+        sh:message "{$this} sets {?parameter}, which is not a parameter of its metaheuristic." ;
+        sh:select """
+            PREFIX cm: <https://w3id.org/ontologies-ULL/CO-META#>
+            SELECT $this ?parameter
+            WHERE {
+                $this cm:usesMetaheuristic ?metaheuristic ;
+                      cm:hasParameterValue/cm:setsParameter ?parameter .
+                FILTER NOT EXISTS {
+                    ?metaheuristic cm:hasStart/(cm:hasOutput|cm:hasCurrentOutput|cm:hasCandidateOutput|cm:usesComponent)*/cm:hasParameter ?parameter
+                }
+            }
+        """ ;
+    ] ;
+
+    # Each parameter takes a single value in a configuration
+    sh:sparql [
+        a sh:SPARQLConstraint ;
+        sh:message "{$this} gives more than one value to {?parameter}." ;
+        sh:select """
+            PREFIX cm: <https://w3id.org/ontologies-ULL/CO-META#>
+            SELECT DISTINCT $this ?parameter
+            WHERE {
+                $this cm:hasParameterValue ?a , ?b .
+                ?a cm:setsParameter ?parameter .
+                ?b cm:setsParameter ?parameter .
+                FILTER (?a != ?b)
+            }
+        """ ;
+    ] .
 
 cm:ExecutionShape
     a sh:NodeShape ;
     sh:targetClass cm:Execution ;
     sh:property [
+        sh:path cm:usesConfiguration ;
+        sh:minCount 1 ;
+        sh:message "An execution must state the configuration it runs." ;
+    ] ;
+    sh:property [
         sh:path cm:solvesInstance ;
         sh:minCount 1 ;
         sh:message "An execution must state the instance it solves." ;
     ] ;
-    sh:property [
-        sh:path cm:usesMetaheuristic ;
-        sh:minCount 1 ;
-        sh:message "An execution must state the metaheuristic it uses." ;
-    ] .
 
-cm:ParameterAssignmentShape
-    a sh:NodeShape ;
-    sh:targetClass cm:ParameterAssignment ;
-    sh:property [
-        sh:path cm:assignsParameterValue ;
-        sh:minCount 1 ;
-        sh:message "An assignment must state the parameter value it assigns." ;
-    ] ;
-    sh:property [
-        sh:path cm:hasValue ;
-        sh:minCount 1 ;
-        sh:message "An assignment must state the assigned value." ;
-    ] ;
-
-    # The bounds of the parameter value domain also apply to the assigned value
+    # An execution runs a configuration on an instance of the experiment that generates it
     sh:sparql [
         a sh:SPARQLConstraint ;
-        sh:message "Assigned value {?value} of {$this} is outside the bound {?bound} of its parameter." ;
+        sh:message "{$this} runs {?target}, which is not a configuration or an instance of its experiment {?experiment}." ;
         sh:select """
             PREFIX cm: <https://w3id.org/ontologies-ULL/CO-META#>
-            SELECT $this ?value ?bound
+            SELECT $this ?experiment ?target
             WHERE {
-                $this cm:hasValue ?value ;
-                      cm:assignsParameterValue/cm:hasType/cm:hasValueDomain ?domain .
+                ?experiment cm:hasExecution $this .
                 {
-                    ?domain cm:hasLowerBound/cm:hasLiteralValue ?bound .
-                    BIND ("lower" AS ?side)
+                    $this cm:usesConfiguration ?target .
+                    FILTER NOT EXISTS { ?experiment cm:hasConfiguration ?target }
                 } UNION {
-                    ?domain cm:hasUpperBound/cm:hasLiteralValue ?bound .
-                    BIND ("upper" AS ?side)
-                } UNION {
-                    ?domain cm:hasExclusiveLowerBound/cm:hasLiteralValue ?bound .
-                    BIND ("exclusive lower" AS ?side)
-                } UNION {
-                    ?domain cm:hasExclusiveUpperBound/cm:hasLiteralValue ?bound .
-                    BIND ("exclusive upper" AS ?side)
+                    $this cm:solvesInstance ?target .
+                    FILTER NOT EXISTS { ?experiment cm:hasInstance ?target }
                 }
-                FILTER ((?side = "lower" && ?value < ?bound) || (?side = "upper" && ?value > ?bound) ||
-                        (?side = "exclusive lower" && ?value <= ?bound) || (?side = "exclusive upper" && ?value >= ?bound))
             }
         """ ;
+    ] .
+
+cm:ConstraintValueShape
+    a sh:NodeShape ;
+    sh:targetClass cm:ConstraintValue ;
+    sh:property [
+        sh:path cm:hasType ;
+        sh:minCount 1 ;
+        sh:message "A constraint value must state its constraint." ;
+    ] ;
+    sh:property [
+        sh:path cm:hasViolation ;
+        sh:minInclusive 0 ;
+        sh:message "The violation of a constraint cannot be negative." ;
     ] .

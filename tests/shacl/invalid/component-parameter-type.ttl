@@ -1,0 +1,13 @@
+# Expected: SHACL violation (ComponentParameterShape).
+# The value domain of Elitism is the integers, so its fixed value must be an xsd:integer.
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+@prefix CO-META: <https://w3id.org/ontologies-ULL/CO-META#> .
+@prefix t: <http://example.org/co-meta-test#> .
+
+<http://example.org/co-meta-test/component-parameter-type> a owl:Ontology ;
+    owl:imports <https://w3id.org/ontologies-ULL/CO-META> .
+
+t:elitism a owl:NamedIndividual , CO-META:ComponentParameter ;
+    CO-META:hasType CO-META:Elitism ;
+    CO-META:hasFixedValue "0.5"^^xsd:decimal .

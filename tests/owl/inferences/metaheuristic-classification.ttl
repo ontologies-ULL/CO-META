@@ -14,13 +14,13 @@
 t:annealing a owl:NamedIndividual , CO-META:Metaheuristic ;
     CO-META:hasStart t:annealing_generate .
 t:annealing_generate a owl:NamedIndividual , CO-META:RandomGenerationComponent ;
-    CO-META:hasParameter [ a CO-META:ParameterValue ; CO-META:hasType CO-META:PopulationSize ; CO-META:hasValue 1 ] .
+    CO-META:hasParameter [ a CO-META:ComponentParameter ; CO-META:hasType CO-META:PopulationSize ; CO-META:hasFixedValue 1 ] .
 
 # As in an evolutionary algorithm: a random population
 t:evolution a owl:NamedIndividual , CO-META:Metaheuristic ;
     CO-META:hasStart t:evolution_generate .
 t:evolution_generate a owl:NamedIndividual , CO-META:RandomGenerationComponent ;
-    CO-META:hasParameter [ a CO-META:ParameterValue ; CO-META:hasType CO-META:PopulationSize ; CO-META:hasValue 20 ] .
+    CO-META:hasParameter [ a CO-META:ComponentParameter ; CO-META:hasType CO-META:PopulationSize ; CO-META:hasDefaultValue 20 ] .
 
 # As in GRASP: a constructed solution improved by a local search
 t:grasp a owl:NamedIndividual , CO-META:Metaheuristic ;

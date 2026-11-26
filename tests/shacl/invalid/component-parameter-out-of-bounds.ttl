@@ -1,0 +1,13 @@
+# Expected: SHACL violation (ComponentParameterShape).
+# CrossoverProbability takes real values between 0 and 1, so its default value cannot be 1.5.
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+@prefix CO-META: <https://w3id.org/ontologies-ULL/CO-META#> .
+@prefix t: <http://example.org/co-meta-test#> .
+
+<http://example.org/co-meta-test/component-parameter-out-of-bounds> a owl:Ontology ;
+    owl:imports <https://w3id.org/ontologies-ULL/CO-META> .
+
+t:crossover_probability a owl:NamedIndividual , CO-META:ComponentParameter ;
+    CO-META:hasType CO-META:CrossoverProbability ;
+    CO-META:hasDefaultValue 1.5 .

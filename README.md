@@ -10,7 +10,7 @@ Documentation: <https://w3id.org/ontologies-ULL/CO-META>
 - `individuals/algorithms/`, `individuals/problems/`: descriptions of specific metaheuristics and problems, one file each, that import the ontology.
 - `individuals/instances/`: example instances of the problems, one file each, that import their problem.
 - `imports/`: modules with the terms reused from external vocabularies.
-- `SHACL/`: shapes that check what OWL cannot, such as required values or parameter values within their bounds.
+- `SHACL/`: shapes that check what OWL cannot, such as required values or parameter values within their bounds, or the consistency of an experiment.
 - `tests/`: test cases for the ontology and the shapes.
 - `scripts/`: validation and maintenance scripts.
 - `supplementary/`: supplementary material, including SPARQL queries over the ontology and its individuals. The queries rely on inferred facts, so run them on the ontology and the individuals after reasoning (e.g. with a reasoner in Protégé).
@@ -36,8 +36,20 @@ Documentation: <https://w3id.org/ontologies-ULL/CO-META>
 
 ### Algorithms
 - A `Metaheuristic` starts at a component (`hasStart`) connected to the others through `hasOutput`; its type (e.g. evolutionary algorithm) is inferred from the components it is connected to. An acceptance, a union or a neighbourhood change receives a current and a candidate input: `hasCurrentOutput` and `hasCandidateOutput` say which one an output feeds.
-- Parameters are set through `ParameterValue` individuals (`hasParameter`, `hasType`, `hasValue`), and data structures have a shape and a value domain.
+- A metaheuristic does not give values to its parameters: each component declares its parameters as `ComponentParameter` individuals (`hasParameter`, `hasType`), with the values they can take and their default value (`hasValueDomain`, `hasDefaultValue`), which may narrow those of the `Parameter`. The values are given later by each configuration.
+- A component parameter whose value is part of the definition of the metaheuristic has a fixed value (`hasFixedValue`), which no configuration can change: e.g. a population size of 1 makes it a single solution metaheuristic. A component parameter can also take the value of another one (`hasValueReference`).
+- Data structures have a shape and a value domain.
 - `supportsShape` states the kind of solutions a metaheuristic or a component can handle.
+
+### Experiments and results
+- An `Experiment` studies a problem (`solvesProblem`) by running a set of configurations (`hasConfiguration`) on a set of its instances (`hasInstance`), with a seed, a number of runs and a trace level (`hasSeed`, `hasRunCount`, `hasTraceLevel`).
+- A `Configuration` is a metaheuristic (`usesMetaheuristic`) with the values of its parameters (`hasParameterValue`): each `ParameterValue` gives a value (`hasValue`) to one of its component parameters (`setsParameter`). The parameters without a value take their default value. Configurations are described within their experiment.
+- The experiment generates an `Execution` (`hasExecution`) for each pair of configuration and instance (`usesConfiguration`, `solvesInstance`), and each execution as many runs as the experiment states (`hasRun`). Run k of every execution uses the seed of the experiment plus k - 1, so all the configurations are compared with the same random numbers.
+- Each `Run` states its number, the seed it used, its evaluations, iterations and time (`hasRunIndex`, `hasSeed`, `hasEvaluationCount`, `hasIterationCount`, `hasElapsedTime`) and the solutions it returned (`hasSolution`): the best one or, with several objectives, each non-dominated one.
+- A solution (`SolutionRecord`) gives the values of the variables, one `ObjectiveValue` per objective and, if the problem has constraints, one `ConstraintValue` per constraint (`isSatisfied`, `hasViolation`).
+- The convergence of a run, one row per iteration, is kept in a CSV file linked with `hasConvergenceLocation`, so that it does not add a few triples per iteration.
+- Experiments, executions and runs are PROV-O activities: their start and end are stated with `prov:startedAtTime` and `prov:endedAtTime`.
+- Statistics over the runs (best, mean, deviation) are not stated: they are computed from the runs with SPARQL.
 
 ### Shapes, value domains and sizes
 - Shapes, value domains, sizes and bounds are named individuals, so they can be browsed and edited in Protégé.
@@ -49,6 +61,7 @@ External vocabularies are reused as long as CO-META stays in OWL 2 DL. When a vo
 
 | Module | Source | Use |
 |---|---|---|
+| `imports/prov.ttl` | [PROV-O](https://www.w3.org/TR/prov-o/) (2013-04-30) | `Experiment`, `Execution` and `Run` are `prov:Activity`, with `prov:startedAtTime` and `prov:endedAtTime` |
 | `imports/qudt.ttl` | [QUDT](https://qudt.org) 3.5.2, datatypes | Data shapes are subclasses of the QUDT structured datatypes (`qudt:Sequence`, `qudt:Set`, `qudt:Matrix`, `qudt:Table`...) |
 | `imports/qudt-units.ttl` | [QUDT](https://qudt.org) 3.5.2, units | The unit of `Time` (`qudt:unit unit:SEC`) |
 

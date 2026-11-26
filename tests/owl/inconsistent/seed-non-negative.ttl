@@ -1,5 +1,5 @@
 # Expected: inconsistent.
-# The seed of an execution is a non-negative integer.
+# The seed of an experiment is a non-negative integer.
 @prefix owl: <http://www.w3.org/2002/07/owl#> .
 @prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
 @prefix CO-META: <https://w3id.org/ontologies-ULL/CO-META#> .
@@ -8,5 +8,5 @@
 <http://example.org/co-meta-test/seed-non-negative> a owl:Ontology ;
     owl:imports <https://w3id.org/ontologies-ULL/CO-META> .
 
-t:execution a owl:NamedIndividual , CO-META:Execution ;
+t:experiment a owl:NamedIndividual , CO-META:Experiment ;
     CO-META:hasSeed "-1"^^xsd:integer .

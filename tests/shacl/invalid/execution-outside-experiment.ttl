@@ -1,0 +1,26 @@
+# Expected: SHACL violation (ExecutionShape).
+# An execution of an experiment solves an instance that is not in the experiment.
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+@prefix CO-META: <https://w3id.org/ontologies-ULL/CO-META#> .
+@prefix t: <http://example.org/co-meta-test#> .
+
+<http://example.org/co-meta-test/execution-outside-experiment> a owl:Ontology ;
+    owl:imports <https://w3id.org/ontologies-ULL/CO-META> .
+
+t:problem a owl:NamedIndividual , CO-META:Problem .
+t:instance a owl:NamedIndividual , CO-META:ProblemInstance ;
+    CO-META:isInstanceOf t:problem .
+t:other_instance a owl:NamedIndividual , CO-META:ProblemInstance ;
+    CO-META:isInstanceOf t:problem .
+t:metaheuristic a owl:NamedIndividual , CO-META:Metaheuristic .
+t:configuration a owl:NamedIndividual , CO-META:Configuration ;
+    CO-META:usesMetaheuristic t:metaheuristic .
+t:experiment a owl:NamedIndividual , CO-META:Experiment ;
+    CO-META:solvesProblem t:problem ;
+    CO-META:hasInstance t:instance ;
+    CO-META:hasConfiguration t:configuration ;
+    CO-META:hasExecution t:execution .
+t:execution a owl:NamedIndividual , CO-META:Execution ;
+    CO-META:usesConfiguration t:configuration ;
+    CO-META:solvesInstance t:other_instance .

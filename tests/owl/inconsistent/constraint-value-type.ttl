@@ -1,0 +1,13 @@
+# Expected: inconsistent.
+# A constraint value is the value of a constraint, not of an objective.
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+@prefix CO-META: <https://w3id.org/ontologies-ULL/CO-META#> .
+@prefix t: <http://example.org/co-meta-test#> .
+
+<http://example.org/co-meta-test/constraint-value-type> a owl:Ontology ;
+    owl:imports <https://w3id.org/ontologies-ULL/CO-META> .
+
+t:length a owl:NamedIndividual , CO-META:MinimizationObjective .
+t:value a owl:NamedIndividual , CO-META:ConstraintValue ;
+    CO-META:hasType t:length .

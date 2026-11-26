@@ -1,0 +1,19 @@
+# Expected: SHACL violation (ExperimentShape).
+# An instance of the experiment is an instance of another problem.
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+@prefix CO-META: <https://w3id.org/ontologies-ULL/CO-META#> .
+@prefix t: <http://example.org/co-meta-test#> .
+
+<http://example.org/co-meta-test/experiment-foreign-instance> a owl:Ontology ;
+    owl:imports <https://w3id.org/ontologies-ULL/CO-META> .
+
+t:problem a owl:NamedIndividual , CO-META:Problem .
+t:other_problem a owl:NamedIndividual , CO-META:Problem .
+t:instance a owl:NamedIndividual , CO-META:ProblemInstance ;
+    CO-META:isInstanceOf t:other_problem .
+t:metaheuristic a owl:NamedIndividual , CO-META:Metaheuristic .
+t:experiment a owl:NamedIndividual , CO-META:Experiment ;
+    CO-META:solvesProblem t:problem ;
+    CO-META:hasInstance t:instance ;
+    CO-META:hasConfiguration [ a CO-META:Configuration ; CO-META:usesMetaheuristic t:metaheuristic ] .

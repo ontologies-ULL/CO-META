@@ -1,5 +1,5 @@
 # Expected: consistent.
-# Default values, values taken from another parameter value, the initial value
+# Default values, values taken from another component parameter, the initial value
 # of a data structure, a stopping criterion with several limits and the
 # result of a metaheuristic.
 @prefix owl: <http://www.w3.org/2002/07/owl#> .
@@ -25,18 +25,18 @@ t:truncation a owl:NamedIndividual , CO-META:TruncationComponent ;
     CO-META:hasParameter t:truncation_size ;
     CO-META:hasOutput t:stop .
 
-t:population_size a owl:NamedIndividual , CO-META:ParameterValue ;
-    CO-META:hasType CO-META:PopulationSize ; CO-META:hasValue 20 .
-t:truncation_size a owl:NamedIndividual , CO-META:ParameterValue ;
+t:population_size a owl:NamedIndividual , CO-META:ComponentParameter ;
+    CO-META:hasType CO-META:PopulationSize ; CO-META:hasDefaultValue 20 .
+t:truncation_size a owl:NamedIndividual , CO-META:ComponentParameter ;
     CO-META:hasType CO-META:PopulationSize ;
     CO-META:hasValueReference [ a CO-META:ParameterReference ; CO-META:refersTo t:population_size ] .
 # No value: the default value of Iterations is used.
-t:iterations a owl:NamedIndividual , CO-META:ParameterValue ;
+t:iterations a owl:NamedIndividual , CO-META:ComponentParameter ;
     CO-META:hasType CO-META:Iterations .
-t:evaluations a owl:NamedIndividual , CO-META:ParameterValue ;
-    CO-META:hasType CO-META:Evaluations ; CO-META:hasValue 10000 .
-t:stagnation a owl:NamedIndividual , CO-META:ParameterValue ;
-    CO-META:hasType CO-META:IterationsWithoutImprovement ; CO-META:hasValue 100 .
+t:evaluations a owl:NamedIndividual , CO-META:ComponentParameter ;
+    CO-META:hasType CO-META:Evaluations ; CO-META:hasDefaultValue 10000 .
+t:stagnation a owl:NamedIndividual , CO-META:ComponentParameter ;
+    CO-META:hasType CO-META:IterationsWithoutImprovement ; CO-META:hasDefaultValue 100 .
 
 t:temperature a owl:NamedIndividual , CO-META:DataStructure ;
     CO-META:hasShape CO-META:Scalar ;

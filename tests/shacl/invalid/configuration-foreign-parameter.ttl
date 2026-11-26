@@ -1,0 +1,24 @@
+# Expected: SHACL violation (ConfigurationShape).
+# A configuration sets a parameter of a component that is not part of its metaheuristic.
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+@prefix CO-META: <https://w3id.org/ontologies-ULL/CO-META#> .
+@prefix t: <http://example.org/co-meta-test#> .
+
+<http://example.org/co-meta-test/configuration-foreign-parameter> a owl:Ontology ;
+    owl:imports <https://w3id.org/ontologies-ULL/CO-META> .
+
+t:metaheuristic a owl:NamedIndividual , CO-META:Metaheuristic ;
+    CO-META:hasStart t:stop .
+t:stop a owl:NamedIndividual , CO-META:StoppingCriterionComponent ;
+    CO-META:hasParameter t:iterations .
+t:iterations a owl:NamedIndividual , CO-META:ComponentParameter ;
+    CO-META:hasType CO-META:Iterations ; CO-META:hasDefaultValue 100 .
+
+t:other a owl:NamedIndividual , CO-META:StoppingCriterionComponent ;
+    CO-META:hasParameter t:other_iterations .
+t:other_iterations a owl:NamedIndividual , CO-META:ComponentParameter ;
+    CO-META:hasType CO-META:Iterations ; CO-META:hasDefaultValue 100 .
+t:configuration a owl:NamedIndividual , CO-META:Configuration ;
+    CO-META:usesMetaheuristic t:metaheuristic ;
+    CO-META:hasParameterValue [ a CO-META:ParameterValue ; CO-META:setsParameter t:other_iterations ; CO-META:hasValue 50 ] .

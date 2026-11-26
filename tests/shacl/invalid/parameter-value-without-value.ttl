@@ -1,0 +1,14 @@
+# Expected: SHACL violation (ParameterValueShape).
+# A parameter value must state its value.
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+@prefix CO-META: <https://w3id.org/ontologies-ULL/CO-META#> .
+@prefix t: <http://example.org/co-meta-test#> .
+
+<http://example.org/co-meta-test/parameter-value-without-value> a owl:Ontology ;
+    owl:imports <https://w3id.org/ontologies-ULL/CO-META> .
+
+t:population_size a owl:NamedIndividual , CO-META:ComponentParameter ;
+    CO-META:hasType CO-META:PopulationSize ; CO-META:hasDefaultValue 10 .
+t:value a owl:NamedIndividual , CO-META:ParameterValue ;
+    CO-META:setsParameter t:population_size .
