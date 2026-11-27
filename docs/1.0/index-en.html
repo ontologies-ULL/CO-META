@@ -17,7 +17,7 @@
 
 
 <!-- SCHEMA.ORG METADATA -->
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","url":"https://w3id.org/ontologies-ULL/CO-META","image":"http://vowl.visualdataweb.org/webvowl/#iri=https://w3id.org/ontologies-ULL/CO-META","name":"https://w3id.org/ontologies-ULL/CO-META", "headline":"This ontology provides a structured framework for the interoperability of data sources and applications in the context of combinatorial optimization metaheuristics.", "dateReleased":"Thu Nov 26 19:18:00 UTC 2026", "license":"http://creativecommons.org/licenses/by-nc-sa/4.0/", "author":[{"@type":"Person","name":"Eduardo Segredo (https://orcid.org/0000-0002-4085-4356)"},{"@type":"Person","name":"Gara Miranda Valladares (http://orcid.org/0000-0002-2181-0067)"},{"@type":"Person","name":"Iván Castilla Rodríguez (http://orcid.org/0000-0003-3933-2582)"},{"@type":"Person","name":"Miguel Luna García (http://orcid.org/0009-0006-6611-4360)"}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","url":"https://w3id.org/ontologies-ULL/CO-META","image":"http://vowl.visualdataweb.org/webvowl/#iri=https://w3id.org/ontologies-ULL/CO-META","name":"https://w3id.org/ontologies-ULL/CO-META", "headline":"This ontology provides a structured framework for the interoperability of data sources and applications in the context of combinatorial optimization metaheuristics.", "dateReleased":"Fri Nov 27 19:31:15 UTC 2026", "license":"http://creativecommons.org/licenses/by-nc-sa/4.0/", "author":[{"@type":"Person","name":"Eduardo Segredo (https://orcid.org/0000-0002-4085-4356)"},{"@type":"Person","name":"Gara Miranda Valladares (http://orcid.org/0000-0002-2181-0067)"},{"@type":"Person","name":"Iván Castilla Rodríguez (http://orcid.org/0000-0003-3933-2582)"},{"@type":"Person","name":"Miguel Luna García (http://orcid.org/0009-0006-6611-4360)"}]}</script>
 
 <script src="resources/jquery.js"></script> 
 <script src="resources/marked.min.js"></script> 
@@ -275,6 +275,10 @@ This ontology has the following classes and properties.</span>
          title="https://w3id.org/ontologies-ULL/CO-META#GeometricCoolingComponent">Geometric Cooling Component</a>
    </li>
    <li>
+      <a href="#GlobalBest"
+         title="https://w3id.org/ontologies-ULL/CO-META#GlobalBest">Global Best</a>
+   </li>
+   <li>
       <a href="#GreedyRandomizedConstructionComponent"
          title="https://w3id.org/ontologies-ULL/CO-META#GreedyRandomizedConstructionComponent">Greedy Randomized Construction Component</a>
    </li>
@@ -391,6 +395,10 @@ This ontology has the following classes and properties.</span>
          title="https://w3id.org/ontologies-ULL/CO-META#NeighbourhoodComponent">Neighbourhood Component</a>
    </li>
    <li>
+      <a href="#NeighbourhoodIndex"
+         title="https://w3id.org/ontologies-ULL/CO-META#NeighbourhoodIndex">Neighbourhood Index</a>
+   </li>
+   <li>
       <a href="#NonDominatedSortingComponent"
          title="https://w3id.org/ontologies-ULL/CO-META#NonDominatedSortingComponent">Non-Dominated Sorting Component</a>
    </li>
@@ -427,6 +435,10 @@ This ontology has the following classes and properties.</span>
          title="https://w3id.org/ontologies-ULL/CO-META#PermutationVariable">Permutation Variable</a>
    </li>
    <li>
+      <a href="#PersonalBests"
+         title="https://w3id.org/ontologies-ULL/CO-META#PersonalBests">Personal Bests</a>
+   </li>
+   <li>
       <a href="#PerturbativeMetaheuristic"
          title="https://w3id.org/ontologies-ULL/CO-META#PerturbativeMetaheuristic">Perturbative Metaheuristic</a>
    </li>
@@ -437,6 +449,10 @@ This ontology has the following classes and properties.</span>
    <li>
       <a href="#PheromoneEvaporationComponent"
          title="https://w3id.org/ontologies-ULL/CO-META#PheromoneEvaporationComponent">Pheromone Evaporation Component</a>
+   </li>
+   <li>
+      <a href="#PheromoneMatrix"
+         title="https://w3id.org/ontologies-ULL/CO-META#PheromoneMatrix">Pheromone Matrix</a>
    </li>
    <li>
       <a href="#PopulationBasedMetaheuristic"
@@ -557,6 +573,10 @@ This ontology has the following classes and properties.</span>
          title="https://w3id.org/ontologies-ULL/CO-META#SingleSolutionGenerationComponent">Single Solution Generation Component</a>
    </li>
    <li>
+      <a href="#SolutionArchive"
+         title="https://w3id.org/ontologies-ULL/CO-META#SolutionArchive">Solution Archive</a>
+   </li>
+   <li>
       <a href="#SolutionRecord"
          title="https://w3id.org/ontologies-ULL/CO-META#SolutionRecord">Solution Record</a>
    </li>
@@ -593,8 +613,16 @@ This ontology has the following classes and properties.</span>
          title="https://w3id.org/ontologies-ULL/CO-META#TableShape">Table Shape</a>
    </li>
    <li>
+      <a href="#TabuList"
+         title="https://w3id.org/ontologies-ULL/CO-META#TabuList">Tabu List</a>
+   </li>
+   <li>
       <a href="#TabuListUpdateComponent"
          title="https://w3id.org/ontologies-ULL/CO-META#TabuListUpdateComponent">Tabu List Update Component</a>
+   </li>
+   <li>
+      <a href="#Temperature"
+         title="https://w3id.org/ontologies-ULL/CO-META#Temperature">Temperature</a>
    </li>
    <li>
       <a href="#TournamentSelectionComponent"
@@ -639,6 +667,10 @@ This ontology has the following classes and properties.</span>
    <li>
       <a href="#VelocityApplicationComponent"
          title="https://w3id.org/ontologies-ULL/CO-META#VelocityApplicationComponent">Velocity Application Component</a>
+   </li>
+   <li>
+      <a href="#VelocityMatrix"
+         title="https://w3id.org/ontologies-ULL/CO-META#VelocityMatrix">Velocity Matrix</a>
    </li>
    <li>
       <a href="#VelocityUpdateComponent"
@@ -1402,6 +1434,7 @@ This section provides details for each class and property defined by CO-META.
   <li><a href="#GaussianMutationComponent" title="https://w3id.org/ontologies-ULL/CO-META#GaussianMutationComponent">Gaussian Mutation Component</a></li>
   <li><a href="#GenerationComponent" title="https://w3id.org/ontologies-ULL/CO-META#GenerationComponent">Generation Component</a></li>
   <li><a href="#GeometricCoolingComponent" title="https://w3id.org/ontologies-ULL/CO-META#GeometricCoolingComponent">Geometric Cooling Component</a></li>
+  <li><a href="#GlobalBest" title="https://w3id.org/ontologies-ULL/CO-META#GlobalBest">Global Best</a></li>
   <li><a href="#GreedyRandomizedConstructionComponent" title="https://w3id.org/ontologies-ULL/CO-META#GreedyRandomizedConstructionComponent">Greedy Randomized Construction Component</a></li>
   <li><a href="#GreedyRepairComponent" title="https://w3id.org/ontologies-ULL/CO-META#GreedyRepairComponent">Greedy Repair Component</a></li>
   <li><a href="#HeuristicInformation" title="https://w3id.org/ontologies-ULL/CO-META#HeuristicInformation">Heuristic Information</a></li>
@@ -1431,6 +1464,7 @@ This section provides details for each class and property defined by CO-META.
   <li><a href="#NearestNeighbourDensityComponent" title="https://w3id.org/ontologies-ULL/CO-META#NearestNeighbourDensityComponent">Nearest Neighbour Density Component</a></li>
   <li><a href="#NeighbourhoodChangeComponent" title="https://w3id.org/ontologies-ULL/CO-META#NeighbourhoodChangeComponent">Neighbourhood Change Component</a></li>
   <li><a href="#NeighbourhoodComponent" title="https://w3id.org/ontologies-ULL/CO-META#NeighbourhoodComponent">Neighbourhood Component</a></li>
+  <li><a href="#NeighbourhoodIndex" title="https://w3id.org/ontologies-ULL/CO-META#NeighbourhoodIndex">Neighbourhood Index</a></li>
   <li><a href="#NonDominatedSortingComponent" title="https://w3id.org/ontologies-ULL/CO-META#NonDominatedSortingComponent">Non-Dominated Sorting Component</a></li>
   <li><a href="#Objective" title="https://w3id.org/ontologies-ULL/CO-META#Objective">Objective</a></li>
   <li><a href="#ObjectiveValue" title="https://w3id.org/ontologies-ULL/CO-META#ObjectiveValue">Objective Value</a></li>
@@ -1440,9 +1474,11 @@ This section provides details for each class and property defined by CO-META.
   <li><a href="#ParameterValue" title="https://w3id.org/ontologies-ULL/CO-META#ParameterValue">Parameter Value</a></li>
   <li><a href="#PartiallyMappedCrossoverComponent" title="https://w3id.org/ontologies-ULL/CO-META#PartiallyMappedCrossoverComponent">Partially Mapped Crossover Component</a></li>
   <li><a href="#PermutationVariable" title="https://w3id.org/ontologies-ULL/CO-META#PermutationVariable">Permutation Variable</a></li>
+  <li><a href="#PersonalBests" title="https://w3id.org/ontologies-ULL/CO-META#PersonalBests">Personal Bests</a></li>
   <li><a href="#PerturbativeMetaheuristic" title="https://w3id.org/ontologies-ULL/CO-META#PerturbativeMetaheuristic">Perturbative Metaheuristic</a></li>
   <li><a href="#PheromoneDepositComponent" title="https://w3id.org/ontologies-ULL/CO-META#PheromoneDepositComponent">Pheromone Deposit Component</a></li>
   <li><a href="#PheromoneEvaporationComponent" title="https://w3id.org/ontologies-ULL/CO-META#PheromoneEvaporationComponent">Pheromone Evaporation Component</a></li>
+  <li><a href="#PheromoneMatrix" title="https://w3id.org/ontologies-ULL/CO-META#PheromoneMatrix">Pheromone Matrix</a></li>
   <li><a href="#PopulationBasedMetaheuristic" title="https://w3id.org/ontologies-ULL/CO-META#PopulationBasedMetaheuristic">Population Based Metaheuristic</a></li>
   <li><a href="#PopulationConstructionComponent" title="https://w3id.org/ontologies-ULL/CO-META#PopulationConstructionComponent">Population Construction Component</a></li>
   <li><a href="#PopulationGenerationComponent" title="https://w3id.org/ontologies-ULL/CO-META#PopulationGenerationComponent">Population Generation Component</a></li>
@@ -1473,6 +1509,7 @@ This section provides details for each class and property defined by CO-META.
   <li><a href="#SingleSolutionMetaheuristic" title="https://w3id.org/ontologies-ULL/CO-META#SingleSolutionMetaheuristic">Single Solution Based Metaheuristic</a></li>
   <li><a href="#SingleSolutionConstructionComponent" title="https://w3id.org/ontologies-ULL/CO-META#SingleSolutionConstructionComponent">Single Solution Construction Component</a></li>
   <li><a href="#SingleSolutionGenerationComponent" title="https://w3id.org/ontologies-ULL/CO-META#SingleSolutionGenerationComponent">Single Solution Generation Component</a></li>
+  <li><a href="#SolutionArchive" title="https://w3id.org/ontologies-ULL/CO-META#SolutionArchive">Solution Archive</a></li>
   <li><a href="#SolutionRecord" title="https://w3id.org/ontologies-ULL/CO-META#SolutionRecord">Solution Record</a></li>
   <li><a href="#SolutionSizeReference" title="https://w3id.org/ontologies-ULL/CO-META#SolutionSizeReference">Solution Size Reference</a></li>
   <li><a href="#StoppingCriterionComponent" title="https://w3id.org/ontologies-ULL/CO-META#StoppingCriterionComponent">Stopping Criterion Component</a></li>
@@ -1482,7 +1519,9 @@ This section provides details for each class and property defined by CO-META.
   <li><a href="#SwapNeighbourhoodComponent" title="https://w3id.org/ontologies-ULL/CO-META#SwapNeighbourhoodComponent">Swap Neighbourhood Component</a></li>
   <li><a href="#TableData" title="https://w3id.org/ontologies-ULL/CO-META#TableData">Table Data</a></li>
   <li><a href="#TableShape" title="https://w3id.org/ontologies-ULL/CO-META#TableShape">Table Shape</a></li>
+  <li><a href="#TabuList" title="https://w3id.org/ontologies-ULL/CO-META#TabuList">Tabu List</a></li>
   <li><a href="#TabuListUpdateComponent" title="https://w3id.org/ontologies-ULL/CO-META#TabuListUpdateComponent">Tabu List Update Component</a></li>
+  <li><a href="#Temperature" title="https://w3id.org/ontologies-ULL/CO-META#Temperature">Temperature</a></li>
   <li><a href="#TournamentSelectionComponent" title="https://w3id.org/ontologies-ULL/CO-META#TournamentSelectionComponent">Tournament Selection Component</a></li>
   <li><a href="#TraceLevel" title="https://w3id.org/ontologies-ULL/CO-META#TraceLevel">Trace Level</a></li>
   <li><a href="#TransitionHeuristic" title="https://w3id.org/ontologies-ULL/CO-META#TransitionHeuristic">Transition Heuristic</a></li>
@@ -1494,6 +1533,7 @@ This section provides details for each class and property defined by CO-META.
   <li><a href="#ValueSpecification" title="https://w3id.org/ontologies-ULL/CO-META#ValueSpecification">Value Specification</a></li>
   <li><a href="#VariationComponent" title="https://w3id.org/ontologies-ULL/CO-META#VariationComponent">Variation Component</a></li>
   <li><a href="#VelocityApplicationComponent" title="https://w3id.org/ontologies-ULL/CO-META#VelocityApplicationComponent">Velocity Application Component</a></li>
+  <li><a href="#VelocityMatrix" title="https://w3id.org/ontologies-ULL/CO-META#VelocityMatrix">Velocity Matrix</a></li>
   <li><a href="#VelocityUpdateComponent" title="https://w3id.org/ontologies-ULL/CO-META#VelocityUpdateComponent">Velocity Update Component</a></li>
  </ul>
  <div class="entity" id="TwoOptNeighbourhoodComponent">
@@ -2181,6 +2221,12 @@ This section provides details for each class and property defined by CO-META.
   </div>
   <dl class="description">
    <dt>
+    has sub-classes
+   </dt>
+   <dd>
+    <a href="#GlobalBest" title="https://w3id.org/ontologies-ULL/CO-META#GlobalBest">Global Best</a> <sup class="type-c" title="class">c</sup>, <a href="#NeighbourhoodIndex" title="https://w3id.org/ontologies-ULL/CO-META#NeighbourhoodIndex">Neighbourhood Index</a> <sup class="type-c" title="class">c</sup>, <a href="#PersonalBests" title="https://w3id.org/ontologies-ULL/CO-META#PersonalBests">Personal Bests</a> <sup class="type-c" title="class">c</sup>, <a href="#PheromoneMatrix" title="https://w3id.org/ontologies-ULL/CO-META#PheromoneMatrix">Pheromone Matrix</a> <sup class="type-c" title="class">c</sup>, <a href="#SolutionArchive" title="https://w3id.org/ontologies-ULL/CO-META#SolutionArchive">Solution Archive</a> <sup class="type-c" title="class">c</sup>, <a href="#TabuList" title="https://w3id.org/ontologies-ULL/CO-META#TabuList">Tabu List</a> <sup class="type-c" title="class">c</sup>, <a href="#Temperature" title="https://w3id.org/ontologies-ULL/CO-META#Temperature">Temperature</a> <sup class="type-c" title="class">c</sup>, <a href="#VelocityMatrix" title="https://w3id.org/ontologies-ULL/CO-META#VelocityMatrix">Velocity Matrix</a> <sup class="type-c" title="class">c</sup>
+   </dd>
+   <dt>
     is in domain of
    </dt>
    <dd>
@@ -2443,6 +2489,21 @@ This section provides details for each class and property defined by CO-META.
    </dt>
    <dd>
     <a href="#DataHandlerComponent" title="https://w3id.org/ontologies-ULL/CO-META#DataHandlerComponent">Data Handler Component</a> <sup class="type-c" title="class">c</sup>
+   </dd>
+  </dl>
+ </div>
+ <div class="entity" id="GlobalBest">
+  <h3>Global Best<sup class="type-c" title="class">c</sup> <span class="backlink"> back to <a href="#toc">ToC</a> or <a href="#classes">Class ToC</a> </span></h3>
+  <p><strong>IRI:</strong> https://w3id.org/ontologies-ULL/CO-META#GlobalBest</p>
+  <div class="comment">
+   <span class="markdown">Best solution found so far by the whole population (e.g. in particle swarm optimization).</span>
+  </div>
+  <dl class="description">
+   <dt>
+    has super-classes
+   </dt>
+   <dd>
+    <a href="#DataStructure" title="https://w3id.org/ontologies-ULL/CO-META#DataStructure">Data Structure</a> <sup class="type-c" title="class">c</sup>
    </dd>
   </dl>
  </div>
@@ -3055,6 +3116,21 @@ This section provides details for each class and property defined by CO-META.
    </dd>
   </dl>
  </div>
+ <div class="entity" id="NeighbourhoodIndex">
+  <h3>Neighbourhood Index<sup class="type-c" title="class">c</sup> <span class="backlink"> back to <a href="#toc">ToC</a> or <a href="#classes">Class ToC</a> </span></h3>
+  <p><strong>IRI:</strong> https://w3id.org/ontologies-ULL/CO-META#NeighbourhoodIndex</p>
+  <div class="comment">
+   <span class="markdown">Position of the neighbourhood in use among the neighbourhoods of a variable neighbourhood search, from 1 to the neighbourhood count.</span>
+  </div>
+  <dl class="description">
+   <dt>
+    has super-classes
+   </dt>
+   <dd>
+    <a href="#DataStructure" title="https://w3id.org/ontologies-ULL/CO-META#DataStructure">Data Structure</a> <sup class="type-c" title="class">c</sup>
+   </dd>
+  </dl>
+ </div>
  <div class="entity" id="NonDominatedSortingComponent">
   <h3>Non-Dominated Sorting Component<sup class="type-c" title="class">c</sup> <span class="backlink"> back to <a href="#toc">ToC</a> or <a href="#classes">Class ToC</a> </span></h3>
   <p><strong>IRI:</strong> https://w3id.org/ontologies-ULL/CO-META#NonDominatedSortingComponent</p>
@@ -3284,6 +3360,21 @@ This section provides details for each class and property defined by CO-META.
    </dd>
   </dl>
  </div>
+ <div class="entity" id="PersonalBests">
+  <h3>Personal Bests<sup class="type-c" title="class">c</sup> <span class="backlink"> back to <a href="#toc">ToC</a> or <a href="#classes">Class ToC</a> </span></h3>
+  <p><strong>IRI:</strong> https://w3id.org/ontologies-ULL/CO-META#PersonalBests</p>
+  <div class="comment">
+   <span class="markdown">Best solution found so far by each individual of the population, in the order of the population (e.g. in particle swarm optimization).</span>
+  </div>
+  <dl class="description">
+   <dt>
+    has super-classes
+   </dt>
+   <dd>
+    <a href="#DataStructure" title="https://w3id.org/ontologies-ULL/CO-META#DataStructure">Data Structure</a> <sup class="type-c" title="class">c</sup>
+   </dd>
+  </dl>
+ </div>
  <div class="entity" id="PerturbativeMetaheuristic">
   <h3>Perturbative Metaheuristic<sup class="type-c" title="class">c</sup> <span class="backlink"> back to <a href="#toc">ToC</a> or <a href="#classes">Class ToC</a> </span></h3>
   <p><strong>IRI:</strong> https://w3id.org/ontologies-ULL/CO-META#PerturbativeMetaheuristic</p>
@@ -3326,6 +3417,21 @@ This section provides details for each class and property defined by CO-META.
    </dt>
    <dd>
     <a href="#DataHandlerComponent" title="https://w3id.org/ontologies-ULL/CO-META#DataHandlerComponent">Data Handler Component</a> <sup class="type-c" title="class">c</sup>
+   </dd>
+  </dl>
+ </div>
+ <div class="entity" id="PheromoneMatrix">
+  <h3>Pheromone Matrix<sup class="type-c" title="class">c</sup> <span class="backlink"> back to <a href="#toc">ToC</a> or <a href="#classes">Class ToC</a> </span></h3>
+  <p><strong>IRI:</strong> https://w3id.org/ontologies-ULL/CO-META#PheromoneMatrix</p>
+  <div class="comment">
+   <span class="markdown">Pheromone trail between each pair of elements of the solution, which guides the construction of solutions in ant colony optimization.</span>
+  </div>
+  <dl class="description">
+   <dt>
+    has super-classes
+   </dt>
+   <dd>
+    <a href="#DataStructure" title="https://w3id.org/ontologies-ULL/CO-META#DataStructure">Data Structure</a> <sup class="type-c" title="class">c</sup>
    </dd>
   </dl>
  </div>
@@ -4011,6 +4117,21 @@ This section provides details for each class and property defined by CO-META.
    </dd>
   </dl>
  </div>
+ <div class="entity" id="SolutionArchive">
+  <h3>Solution Archive<sup class="type-c" title="class">c</sup> <span class="backlink"> back to <a href="#toc">ToC</a> or <a href="#classes">Class ToC</a> </span></h3>
+  <p><strong>IRI:</strong> https://w3id.org/ontologies-ULL/CO-META#SolutionArchive</p>
+  <div class="comment">
+   <span class="markdown">Set of solutions kept across iterations, without repetitions (e.g. the archive of SPEA2).</span>
+  </div>
+  <dl class="description">
+   <dt>
+    has super-classes
+   </dt>
+   <dd>
+    <a href="#DataStructure" title="https://w3id.org/ontologies-ULL/CO-META#DataStructure">Data Structure</a> <sup class="type-c" title="class">c</sup>
+   </dd>
+  </dl>
+ </div>
  <div class="entity" id="SolutionRecord">
   <h3>Solution Record<sup class="type-c" title="class">c</sup> <span class="backlink"> back to <a href="#toc">ToC</a> or <a href="#classes">Class ToC</a> </span></h3>
   <p><strong>IRI:</strong> https://w3id.org/ontologies-ULL/CO-META#SolutionRecord</p>
@@ -4200,6 +4321,21 @@ This section provides details for each class and property defined by CO-META.
    </dd>
   </dl>
  </div>
+ <div class="entity" id="TabuList">
+  <h3>Tabu List<sup class="type-c" title="class">c</sup> <span class="backlink"> back to <a href="#toc">ToC</a> or <a href="#classes">Class ToC</a> </span></h3>
+  <p><strong>IRI:</strong> https://w3id.org/ontologies-ULL/CO-META#TabuList</p>
+  <div class="comment">
+   <span class="markdown">Recently visited solutions, in the order they were visited and without repetitions, which a tabu search excludes from its candidates.</span>
+  </div>
+  <dl class="description">
+   <dt>
+    has super-classes
+   </dt>
+   <dd>
+    <a href="#DataStructure" title="https://w3id.org/ontologies-ULL/CO-META#DataStructure">Data Structure</a> <sup class="type-c" title="class">c</sup>
+   </dd>
+  </dl>
+ </div>
  <div class="entity" id="TabuListUpdateComponent">
   <h3>Tabu List Update Component<sup class="type-c" title="class">c</sup> <span class="backlink"> back to <a href="#toc">ToC</a> or <a href="#classes">Class ToC</a> </span></h3>
   <p><strong>IRI:</strong> https://w3id.org/ontologies-ULL/CO-META#TabuListUpdateComponent</p>
@@ -4212,6 +4348,21 @@ This section provides details for each class and property defined by CO-META.
    </dt>
    <dd>
     <a href="#DataHandlerComponent" title="https://w3id.org/ontologies-ULL/CO-META#DataHandlerComponent">Data Handler Component</a> <sup class="type-c" title="class">c</sup>
+   </dd>
+  </dl>
+ </div>
+ <div class="entity" id="Temperature">
+  <h3>Temperature<sup class="type-c" title="class">c</sup> <span class="backlink"> back to <a href="#toc">ToC</a> or <a href="#classes">Class ToC</a> </span></h3>
+  <p><strong>IRI:</strong> https://w3id.org/ontologies-ULL/CO-META#Temperature</p>
+  <div class="comment">
+   <span class="markdown">Temperature of a simulated annealing: it starts at the maximum temperature and is lowered towards the minimum one.</span>
+  </div>
+  <dl class="description">
+   <dt>
+    has super-classes
+   </dt>
+   <dd>
+    <a href="#DataStructure" title="https://w3id.org/ontologies-ULL/CO-META#DataStructure">Data Structure</a> <sup class="type-c" title="class">c</sup>
    </dd>
   </dl>
  </div>
@@ -4459,6 +4610,21 @@ This section provides details for each class and property defined by CO-META.
    </dt>
    <dd>
     <a href="#ModificationComponent" title="https://w3id.org/ontologies-ULL/CO-META#ModificationComponent">Modification Component</a> <sup class="type-c" title="class">c</sup>
+   </dd>
+  </dl>
+ </div>
+ <div class="entity" id="VelocityMatrix">
+  <h3>Velocity Matrix<sup class="type-c" title="class">c</sup> <span class="backlink"> back to <a href="#toc">ToC</a> or <a href="#classes">Class ToC</a> </span></h3>
+  <p><strong>IRI:</strong> https://w3id.org/ontologies-ULL/CO-META#VelocityMatrix</p>
+  <div class="comment">
+   <span class="markdown">Velocity of each particle of the population in each dimension of the solution, in particle swarm optimization.</span>
+  </div>
+  <dl class="description">
+   <dt>
+    has super-classes
+   </dt>
+   <dd>
+    <a href="#DataStructure" title="https://w3id.org/ontologies-ULL/CO-META#DataStructure">Data Structure</a> <sup class="type-c" title="class">c</sup>
    </dd>
   </dl>
  </div>
