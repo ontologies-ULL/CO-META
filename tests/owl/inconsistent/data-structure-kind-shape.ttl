@@ -1,0 +1,14 @@
+# Expected: inconsistent.
+# A temperature is a single value (hasShape value Scalar). hasShape is functional and the kinds of
+# shape are disjoint, so a temperature cannot be a collection.
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix CO-META: <https://w3id.org/ontologies-ULL/CO-META#> .
+@prefix t: <http://example.org/co-meta-test#> .
+
+<http://example.org/co-meta-test/data-structure-kind-shape> a owl:Ontology ;
+    owl:imports <https://w3id.org/ontologies-ULL/CO-META> .
+
+t:temperature a owl:NamedIndividual , CO-META:Temperature ;
+    CO-META:hasShape t:list .
+
+t:list a owl:NamedIndividual , CO-META:CollectionShape .

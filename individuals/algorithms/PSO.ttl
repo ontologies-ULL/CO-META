@@ -38,14 +38,16 @@
 
 ###  https://w3id.org/ontologies-ULL/CO-META/individuals/algorithms/PSO#archive_global_best
 :archive_global_best rdf:type owl:NamedIndividual ,
-                              CO-META:DataStructure ;
+                              CO-META:DataStructure ,
+                              CO-META:GlobalBest ;
                      CO-META:hasShape CO-META:Scalar ;
                      CO-META:hasValueDomain CO-META:AnySolution .
 
 
 ###  https://w3id.org/ontologies-ULL/CO-META/individuals/algorithms/PSO#archive_local_best
 :archive_local_best rdf:type owl:NamedIndividual ,
-                             CO-META:DataStructure ;
+                             CO-META:DataStructure ,
+                             CO-META:PersonalBests ;
                     CO-META:hasShape :archive_local_best_shape ;
                     CO-META:hasValueDomain CO-META:AnySolution .
 
@@ -174,7 +176,8 @@
 
 ###  https://w3id.org/ontologies-ULL/CO-META/individuals/algorithms/PSO#velocities
 :velocities rdf:type owl:NamedIndividual ,
-                     CO-META:DataStructure ;
+                     CO-META:DataStructure ,
+                     CO-META:VelocityMatrix ;
             CO-META:hasInitialValue CO-META:Zero ;
             CO-META:hasShape :velocities_shape ;
             CO-META:hasValueDomain CO-META:AnyReal .

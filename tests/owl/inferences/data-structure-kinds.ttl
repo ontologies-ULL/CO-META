@@ -1,0 +1,21 @@
+# Expected inferences: see data-structure-kinds.rq.
+# Stating only the kind of a data structure is enough for the reasoner to give it the shape, the
+# value domain and the initial value that its class fixes: these classes describe how to build it.
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix CO-META: <https://w3id.org/ontologies-ULL/CO-META#> .
+@prefix t: <http://example.org/co-meta-test#> .
+
+<http://example.org/co-meta-test/data-structure-kinds> a owl:Ontology ;
+    owl:imports <https://w3id.org/ontologies-ULL/CO-META> .
+
+t:temperature a owl:NamedIndividual , CO-META:Temperature .
+
+t:index a owl:NamedIndividual , CO-META:NeighbourhoodIndex .
+
+t:pheromones a owl:NamedIndividual , CO-META:PheromoneMatrix .
+
+t:velocities a owl:NamedIndividual , CO-META:VelocityMatrix .
+
+t:best a owl:NamedIndividual , CO-META:GlobalBest .
+
+t:archive a owl:NamedIndividual , CO-META:SolutionArchive .
