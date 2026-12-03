@@ -1817,6 +1817,17 @@
         <rdfs:subClassOf rdf:resource="https://w3id.org/ontologies-ULL/CO-META#DataHandlerComponent"/>
         <rdfs:subClassOf>
             <owl:Restriction>
+                <owl:onProperty rdf:resource="https://w3id.org/ontologies-ULL/CO-META#hasParameter"/>
+                <owl:someValuesFrom>
+                    <owl:Restriction>
+                        <owl:onProperty rdf:resource="https://w3id.org/ontologies-ULL/CO-META#hasType"/>
+                        <owl:hasValue rdf:resource="https://w3id.org/ontologies-ULL/CO-META#StorageSize"/>
+                    </owl:Restriction>
+                </owl:someValuesFrom>
+            </owl:Restriction>
+        </rdfs:subClassOf>
+        <rdfs:subClassOf>
+            <owl:Restriction>
                 <owl:onProperty rdf:resource="https://w3id.org/ontologies-ULL/CO-META#writesData"/>
                 <owl:someValuesFrom rdf:resource="https://w3id.org/ontologies-ULL/CO-META#SolutionArchive"/>
             </owl:Restriction>
@@ -1881,7 +1892,7 @@
 
 
     <owl:Class rdf:about="https://w3id.org/ontologies-ULL/CO-META#BitFlipMutationComponent">
-        <rdfs:subClassOf rdf:resource="https://w3id.org/ontologies-ULL/CO-META#VariationComponent"/>
+        <rdfs:subClassOf rdf:resource="https://w3id.org/ontologies-ULL/CO-META#MutationComponent"/>
         <rdfs:comment xml:lang="es">Componente de variación que cambia cada valor binario con probabilidad 1/n, cambiando al menos uno.</rdfs:comment>
         <rdfs:comment xml:lang="en">Variation component that flips each binary value with probability 1/n, flipping at least one.</rdfs:comment>
         <rdfs:label xml:lang="en">Bit Flip Mutation Component</rdfs:label>
@@ -2126,6 +2137,17 @@
 
     <owl:Class rdf:about="https://w3id.org/ontologies-ULL/CO-META#ConstructionComponent">
         <rdfs:subClassOf rdf:resource="https://w3id.org/ontologies-ULL/CO-META#MetaheuristicComponent"/>
+        <rdfs:subClassOf>
+            <owl:Restriction>
+                <owl:onProperty rdf:resource="https://w3id.org/ontologies-ULL/CO-META#hasParameter"/>
+                <owl:someValuesFrom>
+                    <owl:Restriction>
+                        <owl:onProperty rdf:resource="https://w3id.org/ontologies-ULL/CO-META#hasType"/>
+                        <owl:hasValue rdf:resource="https://w3id.org/ontologies-ULL/CO-META#PopulationSize"/>
+                    </owl:Restriction>
+                </owl:someValuesFrom>
+            </owl:Restriction>
+        </rdfs:subClassOf>
         <rdfs:comment xml:lang="en">Component that constructs a solution or a group of solutions step by step using heuristic methods.</rdfs:comment>
         <rdfs:comment xml:lang="es">Componente que construye una solución o un grupo de soluciones paso a paso mediante métodos heurísticos.</rdfs:comment>
         <rdfs:label xml:lang="es">Componente de construcción</rdfs:label>
@@ -2384,11 +2406,11 @@
                             </owl:Restriction>
                             <owl:Restriction>
                                 <owl:onProperty rdf:resource="https://w3id.org/ontologies-ULL/CO-META#isConnectedTo"/>
-                                <owl:someValuesFrom rdf:resource="https://w3id.org/ontologies-ULL/CO-META#SelectionComponent"/>
+                                <owl:someValuesFrom rdf:resource="https://w3id.org/ontologies-ULL/CO-META#MutationComponent"/>
                             </owl:Restriction>
                             <owl:Restriction>
                                 <owl:onProperty rdf:resource="https://w3id.org/ontologies-ULL/CO-META#isConnectedTo"/>
-                                <owl:someValuesFrom rdf:resource="https://w3id.org/ontologies-ULL/CO-META#VariationComponent"/>
+                                <owl:someValuesFrom rdf:resource="https://w3id.org/ontologies-ULL/CO-META#SelectionComponent"/>
                             </owl:Restriction>
                         </owl:intersectionOf>
                     </owl:Class>
@@ -2459,7 +2481,7 @@
 
 
     <owl:Class rdf:about="https://w3id.org/ontologies-ULL/CO-META#GaussianMutationComponent">
-        <rdfs:subClassOf rdf:resource="https://w3id.org/ontologies-ULL/CO-META#VariationComponent"/>
+        <rdfs:subClassOf rdf:resource="https://w3id.org/ontologies-ULL/CO-META#MutationComponent"/>
         <rdfs:subClassOf>
             <owl:Restriction>
                 <owl:onProperty rdf:resource="https://w3id.org/ontologies-ULL/CO-META#hasParameter"/>
@@ -2484,6 +2506,17 @@
 
     <owl:Class rdf:about="https://w3id.org/ontologies-ULL/CO-META#GenerationComponent">
         <rdfs:subClassOf rdf:resource="https://w3id.org/ontologies-ULL/CO-META#MetaheuristicComponent"/>
+        <rdfs:subClassOf>
+            <owl:Restriction>
+                <owl:onProperty rdf:resource="https://w3id.org/ontologies-ULL/CO-META#hasParameter"/>
+                <owl:someValuesFrom>
+                    <owl:Restriction>
+                        <owl:onProperty rdf:resource="https://w3id.org/ontologies-ULL/CO-META#hasType"/>
+                        <owl:hasValue rdf:resource="https://w3id.org/ontologies-ULL/CO-META#PopulationSize"/>
+                    </owl:Restriction>
+                </owl:someValuesFrom>
+            </owl:Restriction>
+        </rdfs:subClassOf>
         <rdfs:comment xml:lang="en">Component that generates an initial solution or an initial population.</rdfs:comment>
         <rdfs:comment xml:lang="es">Componente que genera una solución inicial o una población inicial.</rdfs:comment>
         <rdfs:label xml:lang="es">Componente de generación</rdfs:label>
@@ -2639,25 +2672,6 @@
     
 
 
-    <!-- https://w3id.org/ontologies-ULL/CO-META#InsertionMutationComponent -->
-
-
-    <owl:Class rdf:about="https://w3id.org/ontologies-ULL/CO-META#InsertionMutationComponent">
-        <rdfs:subClassOf rdf:resource="https://w3id.org/ontologies-ULL/CO-META#VariationComponent"/>
-        <rdfs:subClassOf>
-            <owl:Restriction>
-                <owl:onProperty rdf:resource="https://w3id.org/ontologies-ULL/CO-META#supportsShape"/>
-                <owl:allValuesFrom rdf:resource="https://w3id.org/ontologies-ULL/CO-META#DistinctSequenceShape"/>
-            </owl:Restriction>
-        </rdfs:subClassOf>
-        <rdfs:comment xml:lang="es">Componente de variación que mueve el valor de una posición aleatoria a otra posición aleatoria de una permutación.</rdfs:comment>
-        <rdfs:comment xml:lang="en">Variation component that moves the value of a random position to another random position of a permutation.</rdfs:comment>
-        <rdfs:label xml:lang="es">Componente de mutación por inserción</rdfs:label>
-        <rdfs:label xml:lang="en">Insertion Mutation Component</rdfs:label>
-    </owl:Class>
-    
-
-
     <!-- https://w3id.org/ontologies-ULL/CO-META#InsertionNeighbourhoodComponent -->
 
 
@@ -2673,25 +2687,6 @@
         <rdfs:comment xml:lang="es">Vecindario de las permutaciones obtenidas moviendo un valor a otra posición.</rdfs:comment>
         <rdfs:label xml:lang="es">Componente de vecindario de inserción</rdfs:label>
         <rdfs:label xml:lang="en">Insertion Neighbourhood Component</rdfs:label>
-    </owl:Class>
-    
-
-
-    <!-- https://w3id.org/ontologies-ULL/CO-META#InversionMutationComponent -->
-
-
-    <owl:Class rdf:about="https://w3id.org/ontologies-ULL/CO-META#InversionMutationComponent">
-        <rdfs:subClassOf rdf:resource="https://w3id.org/ontologies-ULL/CO-META#VariationComponent"/>
-        <rdfs:subClassOf>
-            <owl:Restriction>
-                <owl:onProperty rdf:resource="https://w3id.org/ontologies-ULL/CO-META#supportsShape"/>
-                <owl:allValuesFrom rdf:resource="https://w3id.org/ontologies-ULL/CO-META#DistinctSequenceShape"/>
-            </owl:Restriction>
-        </rdfs:subClassOf>
-        <rdfs:comment xml:lang="es">Componente de variación que invierte el orden de un segmento aleatorio de una permutación.</rdfs:comment>
-        <rdfs:comment xml:lang="en">Variation component that reverses the order of a random segment of a permutation.</rdfs:comment>
-        <rdfs:label xml:lang="es">Componente de mutación por inversión</rdfs:label>
-        <rdfs:label xml:lang="en">Inversion Mutation Component</rdfs:label>
     </owl:Class>
     
 
@@ -3050,6 +3045,30 @@
     
 
 
+    <!-- https://w3id.org/ontologies-ULL/CO-META#MutationComponent -->
+
+
+    <owl:Class rdf:about="https://w3id.org/ontologies-ULL/CO-META#MutationComponent">
+        <rdfs:subClassOf rdf:resource="https://w3id.org/ontologies-ULL/CO-META#VariationComponent"/>
+        <rdfs:subClassOf>
+            <owl:Restriction>
+                <owl:onProperty rdf:resource="https://w3id.org/ontologies-ULL/CO-META#hasParameter"/>
+                <owl:someValuesFrom>
+                    <owl:Restriction>
+                        <owl:onProperty rdf:resource="https://w3id.org/ontologies-ULL/CO-META#hasType"/>
+                        <owl:hasValue rdf:resource="https://w3id.org/ontologies-ULL/CO-META#MutationProbability"/>
+                    </owl:Restriction>
+                </owl:someValuesFrom>
+            </owl:Restriction>
+        </rdfs:subClassOf>
+        <rdfs:comment xml:lang="es">Componente de variación que cambia cada solución con la probabilidad de mutación, como en un algoritmo evolutivo.</rdfs:comment>
+        <rdfs:comment xml:lang="en">Variation component that changes each solution with the mutation probability, as in an evolutionary algorithm.</rdfs:comment>
+        <rdfs:label xml:lang="es">Componente de mutación</rdfs:label>
+        <rdfs:label xml:lang="en">Mutation Component</rdfs:label>
+    </owl:Class>
+    
+
+
     <!-- https://w3id.org/ontologies-ULL/CO-META#NearestNeighbourDensityComponent -->
 
 
@@ -3068,6 +3087,17 @@
 
     <owl:Class rdf:about="https://w3id.org/ontologies-ULL/CO-META#NeighbourhoodChangeComponent">
         <rdfs:subClassOf rdf:resource="https://w3id.org/ontologies-ULL/CO-META#DataHandlerComponent"/>
+        <rdfs:subClassOf>
+            <owl:Restriction>
+                <owl:onProperty rdf:resource="https://w3id.org/ontologies-ULL/CO-META#hasParameter"/>
+                <owl:someValuesFrom>
+                    <owl:Restriction>
+                        <owl:onProperty rdf:resource="https://w3id.org/ontologies-ULL/CO-META#hasType"/>
+                        <owl:hasValue rdf:resource="https://w3id.org/ontologies-ULL/CO-META#NeighbourhoodCount"/>
+                    </owl:Restriction>
+                </owl:someValuesFrom>
+            </owl:Restriction>
+        </rdfs:subClassOf>
         <rdfs:subClassOf>
             <owl:Restriction>
                 <owl:onProperty rdf:resource="https://w3id.org/ontologies-ULL/CO-META#writesData"/>
@@ -3395,6 +3425,19 @@
         <rdfs:comment xml:lang="es">Mejor solución encontrada hasta el momento por cada individuo de la población, en el orden de la población (p. ej. en la optimización por enjambre de partículas).</rdfs:comment>
         <rdfs:label xml:lang="es">Mejores personales</rdfs:label>
         <rdfs:label xml:lang="en">Personal Bests</rdfs:label>
+    </owl:Class>
+    
+
+
+    <!-- https://w3id.org/ontologies-ULL/CO-META#PerturbationComponent -->
+
+
+    <owl:Class rdf:about="https://w3id.org/ontologies-ULL/CO-META#PerturbationComponent">
+        <rdfs:subClassOf rdf:resource="https://w3id.org/ontologies-ULL/CO-META#VariationComponent"/>
+        <rdfs:comment xml:lang="es">Componente de variación que cambia siempre la solución para escapar de un óptimo local, como en una búsqueda local iterada o un recocido simulado.</rdfs:comment>
+        <rdfs:comment xml:lang="en">Variation component that always changes the solution to escape a local optimum, as in an iterated local search or simulated annealing.</rdfs:comment>
+        <rdfs:label xml:lang="es">Componente de perturbación</rdfs:label>
+        <rdfs:label xml:lang="en">Perturbation Component</rdfs:label>
     </owl:Class>
     
 
@@ -3836,19 +3879,6 @@
     
 
 
-    <!-- https://w3id.org/ontologies-ULL/CO-META#RandomResetMutationComponent -->
-
-
-    <owl:Class rdf:about="https://w3id.org/ontologies-ULL/CO-META#RandomResetMutationComponent">
-        <rdfs:subClassOf rdf:resource="https://w3id.org/ontologies-ULL/CO-META#VariationComponent"/>
-        <rdfs:comment xml:lang="es">Componente de variación que sustituye el valor de una posición aleatoria por un valor aleatorio de su dominio.</rdfs:comment>
-        <rdfs:comment xml:lang="en">Variation component that replaces the value of a random position with a random value of its domain.</rdfs:comment>
-        <rdfs:label xml:lang="es">Componente de mutación por reinicio aleatorio</rdfs:label>
-        <rdfs:label xml:lang="en">Random Reset Mutation Component</rdfs:label>
-    </owl:Class>
-    
-
-
     <!-- https://w3id.org/ontologies-ULL/CO-META#RandomSelectionComponent -->
 
 
@@ -4115,7 +4145,7 @@
 
 
     <owl:Class rdf:about="https://w3id.org/ontologies-ULL/CO-META#ShakingComponent">
-        <rdfs:subClassOf rdf:resource="https://w3id.org/ontologies-ULL/CO-META#VariationComponent"/>
+        <rdfs:subClassOf rdf:resource="https://w3id.org/ontologies-ULL/CO-META#PerturbationComponent"/>
         <rdfs:subClassOf>
             <owl:Restriction>
                 <owl:onProperty rdf:resource="https://w3id.org/ontologies-ULL/CO-META#readsData"/>
@@ -4414,25 +4444,6 @@
         <rdfs:comment xml:lang="en">Population operator that removes from its input the solutions stored in the data structures it reads (e.g. a tabu list).</rdfs:comment>
         <rdfs:label xml:lang="es">Componente de sustracción</rdfs:label>
         <rdfs:label xml:lang="en">Subtraction Component</rdfs:label>
-    </owl:Class>
-    
-
-
-    <!-- https://w3id.org/ontologies-ULL/CO-META#SwapMutationComponent -->
-
-
-    <owl:Class rdf:about="https://w3id.org/ontologies-ULL/CO-META#SwapMutationComponent">
-        <rdfs:subClassOf rdf:resource="https://w3id.org/ontologies-ULL/CO-META#VariationComponent"/>
-        <rdfs:subClassOf>
-            <owl:Restriction>
-                <owl:onProperty rdf:resource="https://w3id.org/ontologies-ULL/CO-META#supportsShape"/>
-                <owl:allValuesFrom rdf:resource="https://w3id.org/ontologies-ULL/CO-META#DistinctSequenceShape"/>
-            </owl:Restriction>
-        </rdfs:subClassOf>
-        <rdfs:comment xml:lang="es">Componente de variación que intercambia los valores de dos posiciones aleatorias de una permutación.</rdfs:comment>
-        <rdfs:comment xml:lang="en">Variation component that exchanges the values of two random positions of a permutation.</rdfs:comment>
-        <rdfs:label xml:lang="es">Componente de mutación por intercambio</rdfs:label>
-        <rdfs:label xml:lang="en">Swap Mutation Component</rdfs:label>
     </owl:Class>
     
 
@@ -4955,8 +4966,8 @@
                 <owl:hasValue rdf:resource="https://w3id.org/ontologies-ULL/CO-META#Unsafe"/>
             </owl:Restriction>
         </rdfs:subClassOf>
-        <rdfs:comment xml:lang="es">Componente de modificación que introduce pequeños cambios aleatorios en una solución (mutación).</rdfs:comment>
-        <rdfs:comment xml:lang="en">Modification component that introduces small random changes to a solution (mutation).</rdfs:comment>
+        <rdfs:comment xml:lang="es">Componente de modificación que introduce pequeños cambios aleatorios en una solución. Es abstracto: un componente concreto es una perturbación o una mutación.</rdfs:comment>
+        <rdfs:comment xml:lang="en">Modification component that introduces small random changes to a solution. It is abstract: a concrete component is a perturbation or a mutation.</rdfs:comment>
         <rdfs:label xml:lang="es">Componente de variación</rdfs:label>
         <rdfs:label xml:lang="en">Variation Component</rdfs:label>
     </owl:Class>
