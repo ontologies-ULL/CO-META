@@ -1,0 +1,13 @@
+# Expected: SHACL violation (NoNeighbourhoodShape).
+# A Gaussian mutation changes values directly; it does not use a neighbourhood.
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix CO-META: <https://w3id.org/ontologies-ULL/CO-META#> .
+@prefix t: <http://example.org/co-meta-test#> .
+
+<http://example.org/co-meta-test/gaussian-mutation-uses-neighbourhood> a owl:Ontology ;
+    owl:imports <https://w3id.org/ontologies-ULL/CO-META> .
+
+t:mutation a owl:NamedIndividual , CO-META:GaussianMutationComponent ;
+    CO-META:usesComponent t:neighbourhood .
+
+t:neighbourhood a owl:NamedIndividual , CO-META:SwapNeighbourhoodComponent .

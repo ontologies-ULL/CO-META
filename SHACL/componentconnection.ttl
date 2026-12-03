@@ -68,3 +68,13 @@ cm:UsedNeighbourhoodShape
         sh:class cm:NeighbourhoodComponent ;
         sh:message "A local search or a variation can only use neighbourhoods." ;
     ] .
+
+# Bit flip and Gaussian mutations change values directly, without a neighbourhood
+cm:NoNeighbourhoodShape
+    a sh:NodeShape ;
+    sh:targetClass cm:BitFlipMutationComponent , cm:GaussianMutationComponent ;
+    sh:property [
+        sh:path cm:usesComponent ;
+        sh:maxCount 0 ;
+        sh:message "A bit flip or Gaussian mutation changes values directly, so it does not use a neighbourhood." ;
+    ] .
