@@ -17,7 +17,7 @@
 
 
 <!-- SCHEMA.ORG METADATA -->
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","url":"https://w3id.org/ontologies-ULL/CO-META","image":"http://vowl.visualdataweb.org/webvowl/#iri=https://w3id.org/ontologies-ULL/CO-META","name":"https://w3id.org/ontologies-ULL/CO-META", "headline":"This ontology provides a structured framework for the interoperability of data sources and applications in the context of combinatorial optimization metaheuristics.", "dateReleased":"Thu Dec 03 00:58:22 UTC 2026", "license":"http://creativecommons.org/licenses/by-nc-sa/4.0/", "author":[{"@type":"Person","name":"Eduardo Segredo (https://orcid.org/0000-0002-4085-4356)"},{"@type":"Person","name":"Gara Miranda Valladares (http://orcid.org/0000-0002-2181-0067)"},{"@type":"Person","name":"Iván Castilla Rodríguez (http://orcid.org/0000-0003-3933-2582)"},{"@type":"Person","name":"Miguel Luna García (http://orcid.org/0009-0006-6611-4360)"}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","url":"https://w3id.org/ontologies-ULL/CO-META","image":"http://vowl.visualdataweb.org/webvowl/#iri=https://w3id.org/ontologies-ULL/CO-META","name":"https://w3id.org/ontologies-ULL/CO-META", "headline":"This ontology provides a structured framework for the interoperability of data sources and applications in the context of combinatorial optimization metaheuristics.", "dateReleased":"Fri Dec 04 19:38:43 UTC 2026", "license":"http://creativecommons.org/licenses/by-nc-sa/4.0/", "author":[{"@type":"Person","name":"Eduardo Segredo (https://orcid.org/0000-0002-4085-4356)"},{"@type":"Person","name":"Gara Miranda Valladares (http://orcid.org/0000-0002-2181-0067)"},{"@type":"Person","name":"Iván Castilla Rodríguez (http://orcid.org/0000-0003-3933-2582)"},{"@type":"Person","name":"Miguel Luna García (http://orcid.org/0009-0006-6611-4360)"}]}</script>
 
 <script src="resources/jquery.js"></script> 
 <script src="resources/marked.min.js"></script> 
@@ -114,6 +114,18 @@ This ontology has the following classes and properties.</span>
    <li>
       <a href="#AcceptanceComponent"
          title="https://w3id.org/ontologies-ULL/CO-META#AcceptanceComponent">Acceptance Component</a>
+   </li>
+   <li>
+      <a href="#AdaptiveCrossoverComponent"
+         title="https://w3id.org/ontologies-ULL/CO-META#AdaptiveCrossoverComponent">Adaptive Crossover Component</a>
+   </li>
+   <li>
+      <a href="#AdaptiveMutationComponent"
+         title="https://w3id.org/ontologies-ULL/CO-META#AdaptiveMutationComponent">Adaptive Mutation Component</a>
+   </li>
+   <li>
+      <a href="#AdaptivePerturbationComponent"
+         title="https://w3id.org/ontologies-ULL/CO-META#AdaptivePerturbationComponent">Adaptive Perturbation Component</a>
    </li>
    <li>
       <a href="#AntConstructionComponent"
@@ -1386,6 +1398,9 @@ This section provides details for each class and property defined by CO-META.
  <ul class="hlist">
   <li><a href="#TwoOptNeighbourhoodComponent" title="https://w3id.org/ontologies-ULL/CO-META#TwoOptNeighbourhoodComponent">2-opt Neighbourhood Component</a></li>
   <li><a href="#AcceptanceComponent" title="https://w3id.org/ontologies-ULL/CO-META#AcceptanceComponent">Acceptance Component</a></li>
+  <li><a href="#AdaptiveCrossoverComponent" title="https://w3id.org/ontologies-ULL/CO-META#AdaptiveCrossoverComponent">Adaptive Crossover Component</a></li>
+  <li><a href="#AdaptiveMutationComponent" title="https://w3id.org/ontologies-ULL/CO-META#AdaptiveMutationComponent">Adaptive Mutation Component</a></li>
+  <li><a href="#AdaptivePerturbationComponent" title="https://w3id.org/ontologies-ULL/CO-META#AdaptivePerturbationComponent">Adaptive Perturbation Component</a></li>
   <li><a href="#AntConstructionComponent" title="https://w3id.org/ontologies-ULL/CO-META#AntConstructionComponent">Ant Construction Component</a></li>
   <li><a href="#ArchiveUpdateComponent" title="https://w3id.org/ontologies-ULL/CO-META#ArchiveUpdateComponent">Archive Update Component</a></li>
   <li><a href="#BaseType" title="https://w3id.org/ontologies-ULL/CO-META#BaseType">Base Type</a></li>
@@ -1559,6 +1574,51 @@ This section provides details for each class and property defined by CO-META.
    </dt>
    <dd>
     <a href="#BestCandidateAcceptanceComponent" title="https://w3id.org/ontologies-ULL/CO-META#BestCandidateAcceptanceComponent">Best Candidate Acceptance Component</a> <sup class="type-c" title="class">c</sup>, <a href="#ImprovementAcceptanceComponent" title="https://w3id.org/ontologies-ULL/CO-META#ImprovementAcceptanceComponent">Improvement Acceptance Component</a> <sup class="type-c" title="class">c</sup>, <a href="#MetropolisAcceptanceComponent" title="https://w3id.org/ontologies-ULL/CO-META#MetropolisAcceptanceComponent">Metropolis Acceptance Component</a> <sup class="type-c" title="class">c</sup>
+   </dd>
+  </dl>
+ </div>
+ <div class="entity" id="AdaptiveCrossoverComponent">
+  <h3>Adaptive Crossover Component<sup class="type-c" title="class">c</sup> <span class="backlink"> back to <a href="#toc">ToC</a> or <a href="#classes">Class ToC</a> </span></h3>
+  <p><strong>IRI:</strong> https://w3id.org/ontologies-ULL/CO-META#AdaptiveCrossoverComponent</p>
+  <div class="comment">
+   <span class="markdown">Crossover component that applies the usual crossover of the representation of the solution (e.g. order crossover for permutations, uniform for binary or integer vectors, blend for reals).</span>
+  </div>
+  <dl class="description">
+   <dt>
+    has super-classes
+   </dt>
+   <dd>
+    <a href="#CrossoverComponent" title="https://w3id.org/ontologies-ULL/CO-META#CrossoverComponent">Crossover Component</a> <sup class="type-c" title="class">c</sup>
+   </dd>
+  </dl>
+ </div>
+ <div class="entity" id="AdaptiveMutationComponent">
+  <h3>Adaptive Mutation Component<sup class="type-c" title="class">c</sup> <span class="backlink"> back to <a href="#toc">ToC</a> or <a href="#classes">Class ToC</a> </span></h3>
+  <p><strong>IRI:</strong> https://w3id.org/ontologies-ULL/CO-META#AdaptiveMutationComponent</p>
+  <div class="comment">
+   <span class="markdown">Mutation component that, with the mutation probability, applies a random move of the neighbourhood it uses or, if it uses none, the usual random move of the representation of the solution.</span>
+  </div>
+  <dl class="description">
+   <dt>
+    has super-classes
+   </dt>
+   <dd>
+    <a href="#MutationComponent" title="https://w3id.org/ontologies-ULL/CO-META#MutationComponent">Mutation Component</a> <sup class="type-c" title="class">c</sup>
+   </dd>
+  </dl>
+ </div>
+ <div class="entity" id="AdaptivePerturbationComponent">
+  <h3>Adaptive Perturbation Component<sup class="type-c" title="class">c</sup> <span class="backlink"> back to <a href="#toc">ToC</a> or <a href="#classes">Class ToC</a> </span></h3>
+  <p><strong>IRI:</strong> https://w3id.org/ontologies-ULL/CO-META#AdaptivePerturbationComponent</p>
+  <div class="comment">
+   <span class="markdown">Perturbation component that always applies a random move of the neighbourhood it uses or, if it uses none, the usual random move of the representation of the solution.</span>
+  </div>
+  <dl class="description">
+   <dt>
+    has super-classes
+   </dt>
+   <dd>
+    <a href="#PerturbationComponent" title="https://w3id.org/ontologies-ULL/CO-META#PerturbationComponent">Perturbation Component</a> <sup class="type-c" title="class">c</sup>
    </dd>
   </dl>
  </div>
@@ -2055,7 +2115,7 @@ This section provides details for each class and property defined by CO-META.
     has sub-classes
    </dt>
    <dd>
-    <a href="#BlendCrossoverComponent" title="https://w3id.org/ontologies-ULL/CO-META#BlendCrossoverComponent">Blend Crossover Component</a> <sup class="type-c" title="class">c</sup>, <a href="#CycleCrossoverComponent" title="https://w3id.org/ontologies-ULL/CO-META#CycleCrossoverComponent">Cycle Crossover Component</a> <sup class="type-c" title="class">c</sup>, <a href="#KPointCrossoverComponent" title="https://w3id.org/ontologies-ULL/CO-META#KPointCrossoverComponent">K-Point Crossover Component</a> <sup class="type-c" title="class">c</sup>, <a href="#OrderCrossoverComponent" title="https://w3id.org/ontologies-ULL/CO-META#OrderCrossoverComponent">Order Crossover Component</a> <sup class="type-c" title="class">c</sup>, <a href="#PartiallyMappedCrossoverComponent" title="https://w3id.org/ontologies-ULL/CO-META#PartiallyMappedCrossoverComponent">Partially Mapped Crossover Component</a> <sup class="type-c" title="class">c</sup>, <a href="#RandomDecisionCrossoverComponent" title="https://w3id.org/ontologies-ULL/CO-META#RandomDecisionCrossoverComponent">Random Decision Crossover Component</a> <sup class="type-c" title="class">c</sup>
+    <a href="#AdaptiveCrossoverComponent" title="https://w3id.org/ontologies-ULL/CO-META#AdaptiveCrossoverComponent">Adaptive Crossover Component</a> <sup class="type-c" title="class">c</sup>, <a href="#BlendCrossoverComponent" title="https://w3id.org/ontologies-ULL/CO-META#BlendCrossoverComponent">Blend Crossover Component</a> <sup class="type-c" title="class">c</sup>, <a href="#CycleCrossoverComponent" title="https://w3id.org/ontologies-ULL/CO-META#CycleCrossoverComponent">Cycle Crossover Component</a> <sup class="type-c" title="class">c</sup>, <a href="#KPointCrossoverComponent" title="https://w3id.org/ontologies-ULL/CO-META#KPointCrossoverComponent">K-Point Crossover Component</a> <sup class="type-c" title="class">c</sup>, <a href="#OrderCrossoverComponent" title="https://w3id.org/ontologies-ULL/CO-META#OrderCrossoverComponent">Order Crossover Component</a> <sup class="type-c" title="class">c</sup>, <a href="#PartiallyMappedCrossoverComponent" title="https://w3id.org/ontologies-ULL/CO-META#PartiallyMappedCrossoverComponent">Partially Mapped Crossover Component</a> <sup class="type-c" title="class">c</sup>, <a href="#RandomDecisionCrossoverComponent" title="https://w3id.org/ontologies-ULL/CO-META#RandomDecisionCrossoverComponent">Random Decision Crossover Component</a> <sup class="type-c" title="class">c</sup>
    </dd>
   </dl>
  </div>
@@ -3042,7 +3102,7 @@ This section provides details for each class and property defined by CO-META.
     has sub-classes
    </dt>
    <dd>
-    <a href="#BitFlipMutationComponent" title="https://w3id.org/ontologies-ULL/CO-META#BitFlipMutationComponent">Bit Flip Mutation Component</a> <sup class="type-c" title="class">c</sup>, <a href="#GaussianMutationComponent" title="https://w3id.org/ontologies-ULL/CO-META#GaussianMutationComponent">Gaussian Mutation Component</a> <sup class="type-c" title="class">c</sup>
+    <a href="#AdaptiveMutationComponent" title="https://w3id.org/ontologies-ULL/CO-META#AdaptiveMutationComponent">Adaptive Mutation Component</a> <sup class="type-c" title="class">c</sup>, <a href="#BitFlipMutationComponent" title="https://w3id.org/ontologies-ULL/CO-META#BitFlipMutationComponent">Bit Flip Mutation Component</a> <sup class="type-c" title="class">c</sup>, <a href="#GaussianMutationComponent" title="https://w3id.org/ontologies-ULL/CO-META#GaussianMutationComponent">Gaussian Mutation Component</a> <sup class="type-c" title="class">c</sup>
    </dd>
   </dl>
  </div>
@@ -3373,7 +3433,7 @@ This section provides details for each class and property defined by CO-META.
     has sub-classes
    </dt>
    <dd>
-    <a href="#ShakingComponent" title="https://w3id.org/ontologies-ULL/CO-META#ShakingComponent">Shaking Component</a> <sup class="type-c" title="class">c</sup>
+    <a href="#AdaptivePerturbationComponent" title="https://w3id.org/ontologies-ULL/CO-META#AdaptivePerturbationComponent">Adaptive Perturbation Component</a> <sup class="type-c" title="class">c</sup>, <a href="#ShakingComponent" title="https://w3id.org/ontologies-ULL/CO-META#ShakingComponent">Shaking Component</a> <sup class="type-c" title="class">c</sup>
    </dd>
   </dl>
  </div>

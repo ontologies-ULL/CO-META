@@ -1221,6 +1221,33 @@
                                 "Componente de aceptación"@es .
 
 
+###  https://w3id.org/ontologies-ULL/CO-META#AdaptiveCrossoverComponent
+:AdaptiveCrossoverComponent rdf:type owl:Class ;
+                            rdfs:subClassOf :CrossoverComponent ;
+                            rdfs:comment "Componente de cruce que aplica el cruce habitual de la representación de la solución (p. ej. cruce de orden en permutaciones, uniforme en vectores binarios o enteros, de mezcla en reales)."@es ,
+                                         "Crossover component that applies the usual crossover of the representation of the solution (e.g. order crossover for permutations, uniform for binary or integer vectors, blend for reals)."@en ;
+                            rdfs:label "Adaptive Crossover Component"@en ,
+                                       "Componente de cruce adaptable"@es .
+
+
+###  https://w3id.org/ontologies-ULL/CO-META#AdaptiveMutationComponent
+:AdaptiveMutationComponent rdf:type owl:Class ;
+                           rdfs:subClassOf :MutationComponent ;
+                           rdfs:comment "Componente de mutación que, con la probabilidad de mutación, aplica un movimiento aleatorio del vecindario que usa o, si no usa ninguno, el movimiento aleatorio habitual de la representación de la solución."@es ,
+                                        "Mutation component that, with the mutation probability, applies a random move of the neighbourhood it uses or, if it uses none, the usual random move of the representation of the solution."@en ;
+                           rdfs:label "Adaptive Mutation Component"@en ,
+                                      "Componente de mutación adaptable"@es .
+
+
+###  https://w3id.org/ontologies-ULL/CO-META#AdaptivePerturbationComponent
+:AdaptivePerturbationComponent rdf:type owl:Class ;
+                               rdfs:subClassOf :PerturbationComponent ;
+                               rdfs:comment "Componente de perturbación que aplica siempre un movimiento aleatorio del vecindario que usa o, si no usa ninguno, el movimiento aleatorio habitual de la representación de la solución."@es ,
+                                            "Perturbation component that always applies a random move of the neighbourhood it uses or, if it uses none, the usual random move of the representation of the solution."@en ;
+                               rdfs:label "Adaptive Perturbation Component"@en ,
+                                          "Componente de perturbación adaptable"@es .
+
+
 ###  https://w3id.org/ontologies-ULL/CO-META#AntConstructionComponent
 :AntConstructionComponent rdf:type owl:Class ;
                           rdfs:subClassOf :ConstructionComponent ,
