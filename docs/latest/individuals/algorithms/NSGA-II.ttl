@@ -72,9 +72,15 @@
 
 ###  https://w3id.org/ontologies-ULL/CO-META/individuals/algorithms/NSGA-II#mutation
 :mutation rdf:type owl:NamedIndividual ,
-                   CO-META:AdaptiveMutationComponent ;
+                   CO-META:RandomMoveMutationComponent ;
           CO-META:hasOutput :next_generation ;
-          CO-META:hasParameter :parameter_mutation .
+          CO-META:hasParameter :parameter_mutation ;
+          CO-META:usesComponent :mutation_neighbourhood .
+
+
+###  https://w3id.org/ontologies-ULL/CO-META/individuals/algorithms/NSGA-II#mutation_neighbourhood
+:mutation_neighbourhood rdf:type owl:NamedIndividual ,
+                                 CO-META:AdaptiveNeighbourhoodComponent .
 
 
 ###  https://w3id.org/ontologies-ULL/CO-META/individuals/algorithms/NSGA-II#next_generation

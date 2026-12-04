@@ -1186,21 +1186,13 @@ _:genid44 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2
 <https://w3id.org/ontologies-ULL/CO-META#AdaptiveCrossoverComponent> <http://www.w3.org/2000/01/rdf-schema#label> "Adaptive Crossover Component"@en .
 <https://w3id.org/ontologies-ULL/CO-META#AdaptiveCrossoverComponent> <http://www.w3.org/2000/01/rdf-schema#label> "Componente de cruce adaptable"@es .
 # 
-# https://w3id.org/ontologies-ULL/CO-META#AdaptiveMutationComponent
-<https://w3id.org/ontologies-ULL/CO-META#AdaptiveMutationComponent> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Class> .
-<https://w3id.org/ontologies-ULL/CO-META#AdaptiveMutationComponent> <http://www.w3.org/2000/01/rdf-schema#subClassOf> <https://w3id.org/ontologies-ULL/CO-META#MutationComponent> .
-<https://w3id.org/ontologies-ULL/CO-META#AdaptiveMutationComponent> <http://www.w3.org/2000/01/rdf-schema#comment> "Componente de mutación que, con la probabilidad de mutación, aplica un movimiento aleatorio del vecindario que usa o, si no usa ninguno, el movimiento aleatorio habitual de la representación de la solución."@es .
-<https://w3id.org/ontologies-ULL/CO-META#AdaptiveMutationComponent> <http://www.w3.org/2000/01/rdf-schema#comment> "Mutation component that, with the mutation probability, applies a random move of the neighbourhood it uses or, if it uses none, the usual random move of the representation of the solution."@en .
-<https://w3id.org/ontologies-ULL/CO-META#AdaptiveMutationComponent> <http://www.w3.org/2000/01/rdf-schema#label> "Adaptive Mutation Component"@en .
-<https://w3id.org/ontologies-ULL/CO-META#AdaptiveMutationComponent> <http://www.w3.org/2000/01/rdf-schema#label> "Componente de mutación adaptable"@es .
-# 
-# https://w3id.org/ontologies-ULL/CO-META#AdaptivePerturbationComponent
-<https://w3id.org/ontologies-ULL/CO-META#AdaptivePerturbationComponent> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Class> .
-<https://w3id.org/ontologies-ULL/CO-META#AdaptivePerturbationComponent> <http://www.w3.org/2000/01/rdf-schema#subClassOf> <https://w3id.org/ontologies-ULL/CO-META#PerturbationComponent> .
-<https://w3id.org/ontologies-ULL/CO-META#AdaptivePerturbationComponent> <http://www.w3.org/2000/01/rdf-schema#comment> "Componente de perturbación que aplica siempre un movimiento aleatorio del vecindario que usa o, si no usa ninguno, el movimiento aleatorio habitual de la representación de la solución."@es .
-<https://w3id.org/ontologies-ULL/CO-META#AdaptivePerturbationComponent> <http://www.w3.org/2000/01/rdf-schema#comment> "Perturbation component that always applies a random move of the neighbourhood it uses or, if it uses none, the usual random move of the representation of the solution."@en .
-<https://w3id.org/ontologies-ULL/CO-META#AdaptivePerturbationComponent> <http://www.w3.org/2000/01/rdf-schema#label> "Adaptive Perturbation Component"@en .
-<https://w3id.org/ontologies-ULL/CO-META#AdaptivePerturbationComponent> <http://www.w3.org/2000/01/rdf-schema#label> "Componente de perturbación adaptable"@es .
+# https://w3id.org/ontologies-ULL/CO-META#AdaptiveNeighbourhoodComponent
+<https://w3id.org/ontologies-ULL/CO-META#AdaptiveNeighbourhoodComponent> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Class> .
+<https://w3id.org/ontologies-ULL/CO-META#AdaptiveNeighbourhoodComponent> <http://www.w3.org/2000/01/rdf-schema#subClassOf> <https://w3id.org/ontologies-ULL/CO-META#NeighbourhoodComponent> .
+<https://w3id.org/ontologies-ULL/CO-META#AdaptiveNeighbourhoodComponent> <http://www.w3.org/2000/01/rdf-schema#comment> "Neighbourhood of the usual move of the representation of the solution: swaps for permutations, flips for binary vectors, value changes for integers, small steps for reals and replacements for sets."@en .
+<https://w3id.org/ontologies-ULL/CO-META#AdaptiveNeighbourhoodComponent> <http://www.w3.org/2000/01/rdf-schema#comment> "Vecindario del movimiento habitual de la representación de la solución: intercambios en permutaciones, cambios de bit en vectores binarios, cambios de valor en enteros, pasos pequeños en reales y reemplazos en conjuntos."@es .
+<https://w3id.org/ontologies-ULL/CO-META#AdaptiveNeighbourhoodComponent> <http://www.w3.org/2000/01/rdf-schema#label> "Adaptive Neighbourhood Component"@en .
+<https://w3id.org/ontologies-ULL/CO-META#AdaptiveNeighbourhoodComponent> <http://www.w3.org/2000/01/rdf-schema#label> "Componente de vecindario adaptable"@es .
 # 
 # https://w3id.org/ontologies-ULL/CO-META#AntConstructionComponent
 <https://w3id.org/ontologies-ULL/CO-META#AntConstructionComponent> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Class> .
@@ -2720,6 +2712,22 @@ _:genid285 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/
 <https://w3id.org/ontologies-ULL/CO-META#RandomGenerationComponent> <http://www.w3.org/2000/01/rdf-schema#comment> "Generation component that draws each solution uniformly at random from the representation of the decision variables."@en .
 <https://w3id.org/ontologies-ULL/CO-META#RandomGenerationComponent> <http://www.w3.org/2000/01/rdf-schema#label> "Componente de generación aleatoria"@es .
 <https://w3id.org/ontologies-ULL/CO-META#RandomGenerationComponent> <http://www.w3.org/2000/01/rdf-schema#label> "Random Generation Component"@en .
+# 
+# https://w3id.org/ontologies-ULL/CO-META#RandomMoveMutationComponent
+<https://w3id.org/ontologies-ULL/CO-META#RandomMoveMutationComponent> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Class> .
+<https://w3id.org/ontologies-ULL/CO-META#RandomMoveMutationComponent> <http://www.w3.org/2000/01/rdf-schema#subClassOf> <https://w3id.org/ontologies-ULL/CO-META#MutationComponent> .
+<https://w3id.org/ontologies-ULL/CO-META#RandomMoveMutationComponent> <http://www.w3.org/2000/01/rdf-schema#comment> "Componente de mutación que, con la probabilidad de mutación, aplica un movimiento aleatorio del vecindario que usa (el vecindario adaptable da el movimiento habitual de la representación)."@es .
+<https://w3id.org/ontologies-ULL/CO-META#RandomMoveMutationComponent> <http://www.w3.org/2000/01/rdf-schema#comment> "Mutation component that, with the mutation probability, applies a random move of the neighbourhood it uses (the adaptive neighbourhood gives the usual move of the representation)."@en .
+<https://w3id.org/ontologies-ULL/CO-META#RandomMoveMutationComponent> <http://www.w3.org/2000/01/rdf-schema#label> "Componente de mutación por movimiento aleatorio"@es .
+<https://w3id.org/ontologies-ULL/CO-META#RandomMoveMutationComponent> <http://www.w3.org/2000/01/rdf-schema#label> "Random Move Mutation Component"@en .
+# 
+# https://w3id.org/ontologies-ULL/CO-META#RandomMovePerturbationComponent
+<https://w3id.org/ontologies-ULL/CO-META#RandomMovePerturbationComponent> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Class> .
+<https://w3id.org/ontologies-ULL/CO-META#RandomMovePerturbationComponent> <http://www.w3.org/2000/01/rdf-schema#subClassOf> <https://w3id.org/ontologies-ULL/CO-META#PerturbationComponent> .
+<https://w3id.org/ontologies-ULL/CO-META#RandomMovePerturbationComponent> <http://www.w3.org/2000/01/rdf-schema#comment> "Componente de perturbación que aplica siempre un movimiento aleatorio del vecindario que usa."@es .
+<https://w3id.org/ontologies-ULL/CO-META#RandomMovePerturbationComponent> <http://www.w3.org/2000/01/rdf-schema#comment> "Perturbation component that always applies a random move of the neighbourhood it uses."@en .
+<https://w3id.org/ontologies-ULL/CO-META#RandomMovePerturbationComponent> <http://www.w3.org/2000/01/rdf-schema#label> "Componente de perturbación por movimiento aleatorio"@es .
+<https://w3id.org/ontologies-ULL/CO-META#RandomMovePerturbationComponent> <http://www.w3.org/2000/01/rdf-schema#label> "Random Move Perturbation Component"@en .
 # 
 # https://w3id.org/ontologies-ULL/CO-META#RandomSelectionComponent
 <https://w3id.org/ontologies-ULL/CO-META#RandomSelectionComponent> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Class> .

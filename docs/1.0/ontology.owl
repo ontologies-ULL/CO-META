@@ -1782,28 +1782,15 @@
     
 
 
-    <!-- https://w3id.org/ontologies-ULL/CO-META#AdaptiveMutationComponent -->
+    <!-- https://w3id.org/ontologies-ULL/CO-META#AdaptiveNeighbourhoodComponent -->
 
 
-    <owl:Class rdf:about="https://w3id.org/ontologies-ULL/CO-META#AdaptiveMutationComponent">
-        <rdfs:subClassOf rdf:resource="https://w3id.org/ontologies-ULL/CO-META#MutationComponent"/>
-        <rdfs:comment xml:lang="es">Componente de mutación que, con la probabilidad de mutación, aplica un movimiento aleatorio del vecindario que usa o, si no usa ninguno, el movimiento aleatorio habitual de la representación de la solución.</rdfs:comment>
-        <rdfs:comment xml:lang="en">Mutation component that, with the mutation probability, applies a random move of the neighbourhood it uses or, if it uses none, the usual random move of the representation of the solution.</rdfs:comment>
-        <rdfs:label xml:lang="en">Adaptive Mutation Component</rdfs:label>
-        <rdfs:label xml:lang="es">Componente de mutación adaptable</rdfs:label>
-    </owl:Class>
-    
-
-
-    <!-- https://w3id.org/ontologies-ULL/CO-META#AdaptivePerturbationComponent -->
-
-
-    <owl:Class rdf:about="https://w3id.org/ontologies-ULL/CO-META#AdaptivePerturbationComponent">
-        <rdfs:subClassOf rdf:resource="https://w3id.org/ontologies-ULL/CO-META#PerturbationComponent"/>
-        <rdfs:comment xml:lang="es">Componente de perturbación que aplica siempre un movimiento aleatorio del vecindario que usa o, si no usa ninguno, el movimiento aleatorio habitual de la representación de la solución.</rdfs:comment>
-        <rdfs:comment xml:lang="en">Perturbation component that always applies a random move of the neighbourhood it uses or, if it uses none, the usual random move of the representation of the solution.</rdfs:comment>
-        <rdfs:label xml:lang="en">Adaptive Perturbation Component</rdfs:label>
-        <rdfs:label xml:lang="es">Componente de perturbación adaptable</rdfs:label>
+    <owl:Class rdf:about="https://w3id.org/ontologies-ULL/CO-META#AdaptiveNeighbourhoodComponent">
+        <rdfs:subClassOf rdf:resource="https://w3id.org/ontologies-ULL/CO-META#NeighbourhoodComponent"/>
+        <rdfs:comment xml:lang="en">Neighbourhood of the usual move of the representation of the solution: swaps for permutations, flips for binary vectors, value changes for integers, small steps for reals and replacements for sets.</rdfs:comment>
+        <rdfs:comment xml:lang="es">Vecindario del movimiento habitual de la representación de la solución: intercambios en permutaciones, cambios de bit en vectores binarios, cambios de valor en enteros, pasos pequeños en reales y reemplazos en conjuntos.</rdfs:comment>
+        <rdfs:label xml:lang="en">Adaptive Neighbourhood Component</rdfs:label>
+        <rdfs:label xml:lang="es">Componente de vecindario adaptable</rdfs:label>
     </owl:Class>
     
 
@@ -3914,6 +3901,32 @@
         <rdfs:comment xml:lang="en">Generation component that draws each solution uniformly at random from the representation of the decision variables.</rdfs:comment>
         <rdfs:label xml:lang="es">Componente de generación aleatoria</rdfs:label>
         <rdfs:label xml:lang="en">Random Generation Component</rdfs:label>
+    </owl:Class>
+    
+
+
+    <!-- https://w3id.org/ontologies-ULL/CO-META#RandomMoveMutationComponent -->
+
+
+    <owl:Class rdf:about="https://w3id.org/ontologies-ULL/CO-META#RandomMoveMutationComponent">
+        <rdfs:subClassOf rdf:resource="https://w3id.org/ontologies-ULL/CO-META#MutationComponent"/>
+        <rdfs:comment xml:lang="es">Componente de mutación que, con la probabilidad de mutación, aplica un movimiento aleatorio del vecindario que usa (el vecindario adaptable da el movimiento habitual de la representación).</rdfs:comment>
+        <rdfs:comment xml:lang="en">Mutation component that, with the mutation probability, applies a random move of the neighbourhood it uses (the adaptive neighbourhood gives the usual move of the representation).</rdfs:comment>
+        <rdfs:label xml:lang="es">Componente de mutación por movimiento aleatorio</rdfs:label>
+        <rdfs:label xml:lang="en">Random Move Mutation Component</rdfs:label>
+    </owl:Class>
+    
+
+
+    <!-- https://w3id.org/ontologies-ULL/CO-META#RandomMovePerturbationComponent -->
+
+
+    <owl:Class rdf:about="https://w3id.org/ontologies-ULL/CO-META#RandomMovePerturbationComponent">
+        <rdfs:subClassOf rdf:resource="https://w3id.org/ontologies-ULL/CO-META#PerturbationComponent"/>
+        <rdfs:comment xml:lang="es">Componente de perturbación que aplica siempre un movimiento aleatorio del vecindario que usa.</rdfs:comment>
+        <rdfs:comment xml:lang="en">Perturbation component that always applies a random move of the neighbourhood it uses.</rdfs:comment>
+        <rdfs:label xml:lang="es">Componente de perturbación por movimiento aleatorio</rdfs:label>
+        <rdfs:label xml:lang="en">Random Move Perturbation Component</rdfs:label>
     </owl:Class>
     
 

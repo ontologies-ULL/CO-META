@@ -46,7 +46,7 @@
 
 ###  https://w3id.org/ontologies-ULL/CO-META/individuals/algorithms/ILS#localsearch_neighbourhood
 :localsearch_neighbourhood rdf:type owl:NamedIndividual ,
-                                    CO-META:NeighbourhoodComponent .
+                                    CO-META:AdaptiveNeighbourhoodComponent .
 
 
 ###  https://w3id.org/ontologies-ULL/CO-META/individuals/algorithms/ILS#parameter_iterations
@@ -65,14 +65,14 @@
 
 ###  https://w3id.org/ontologies-ULL/CO-META/individuals/algorithms/ILS#perturbation
 :perturbation rdf:type owl:NamedIndividual ,
-                       CO-META:AdaptivePerturbationComponent ;
+                       CO-META:RandomMovePerturbationComponent ;
               CO-META:hasOutput :localsearch ;
               CO-META:usesComponent :perturbation_neighbourhood .
 
 
 ###  https://w3id.org/ontologies-ULL/CO-META/individuals/algorithms/ILS#perturbation_neighbourhood
 :perturbation_neighbourhood rdf:type owl:NamedIndividual ,
-                                     CO-META:NeighbourhoodComponent .
+                                     CO-META:AdaptiveNeighbourhoodComponent .
 
 
 ###  https://w3id.org/ontologies-ULL/CO-META/individuals/algorithms/ILS#stop

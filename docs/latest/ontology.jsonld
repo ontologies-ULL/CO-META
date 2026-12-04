@@ -3145,44 +3145,24 @@
     "@id" : "https://w3id.org/ontologies-ULL/CO-META#CrossoverComponent"
   } ]
 }, {
-  "@id" : "https://w3id.org/ontologies-ULL/CO-META#AdaptiveMutationComponent",
+  "@id" : "https://w3id.org/ontologies-ULL/CO-META#AdaptiveNeighbourhoodComponent",
   "@type" : [ "http://www.w3.org/2002/07/owl#Class" ],
   "http://www.w3.org/2000/01/rdf-schema#comment" : [ {
-    "@language" : "es",
-    "@value" : "Componente de mutación que, con la probabilidad de mutación, aplica un movimiento aleatorio del vecindario que usa o, si no usa ninguno, el movimiento aleatorio habitual de la representación de la solución."
-  }, {
     "@language" : "en",
-    "@value" : "Mutation component that, with the mutation probability, applies a random move of the neighbourhood it uses or, if it uses none, the usual random move of the representation of the solution."
+    "@value" : "Neighbourhood of the usual move of the representation of the solution: swaps for permutations, flips for binary vectors, value changes for integers, small steps for reals and replacements for sets."
+  }, {
+    "@language" : "es",
+    "@value" : "Vecindario del movimiento habitual de la representación de la solución: intercambios en permutaciones, cambios de bit en vectores binarios, cambios de valor en enteros, pasos pequeños en reales y reemplazos en conjuntos."
   } ],
   "http://www.w3.org/2000/01/rdf-schema#label" : [ {
     "@language" : "en",
-    "@value" : "Adaptive Mutation Component"
+    "@value" : "Adaptive Neighbourhood Component"
   }, {
     "@language" : "es",
-    "@value" : "Componente de mutación adaptable"
+    "@value" : "Componente de vecindario adaptable"
   } ],
   "http://www.w3.org/2000/01/rdf-schema#subClassOf" : [ {
-    "@id" : "https://w3id.org/ontologies-ULL/CO-META#MutationComponent"
-  } ]
-}, {
-  "@id" : "https://w3id.org/ontologies-ULL/CO-META#AdaptivePerturbationComponent",
-  "@type" : [ "http://www.w3.org/2002/07/owl#Class" ],
-  "http://www.w3.org/2000/01/rdf-schema#comment" : [ {
-    "@language" : "es",
-    "@value" : "Componente de perturbación que aplica siempre un movimiento aleatorio del vecindario que usa o, si no usa ninguno, el movimiento aleatorio habitual de la representación de la solución."
-  }, {
-    "@language" : "en",
-    "@value" : "Perturbation component that always applies a random move of the neighbourhood it uses or, if it uses none, the usual random move of the representation of the solution."
-  } ],
-  "http://www.w3.org/2000/01/rdf-schema#label" : [ {
-    "@language" : "en",
-    "@value" : "Adaptive Perturbation Component"
-  }, {
-    "@language" : "es",
-    "@value" : "Componente de perturbación adaptable"
-  } ],
-  "http://www.w3.org/2000/01/rdf-schema#subClassOf" : [ {
-    "@id" : "https://w3id.org/ontologies-ULL/CO-META#PerturbationComponent"
+    "@id" : "https://w3id.org/ontologies-ULL/CO-META#NeighbourhoodComponent"
   } ]
 }, {
   "@id" : "https://w3id.org/ontologies-ULL/CO-META#AntConstructionComponent",
@@ -6304,6 +6284,46 @@
     "@id" : "https://w3id.org/ontologies-ULL/CO-META#GenerationComponent"
   }, {
     "@id" : "_:genid285"
+  } ]
+}, {
+  "@id" : "https://w3id.org/ontologies-ULL/CO-META#RandomMoveMutationComponent",
+  "@type" : [ "http://www.w3.org/2002/07/owl#Class" ],
+  "http://www.w3.org/2000/01/rdf-schema#comment" : [ {
+    "@language" : "es",
+    "@value" : "Componente de mutación que, con la probabilidad de mutación, aplica un movimiento aleatorio del vecindario que usa (el vecindario adaptable da el movimiento habitual de la representación)."
+  }, {
+    "@language" : "en",
+    "@value" : "Mutation component that, with the mutation probability, applies a random move of the neighbourhood it uses (the adaptive neighbourhood gives the usual move of the representation)."
+  } ],
+  "http://www.w3.org/2000/01/rdf-schema#label" : [ {
+    "@language" : "es",
+    "@value" : "Componente de mutación por movimiento aleatorio"
+  }, {
+    "@language" : "en",
+    "@value" : "Random Move Mutation Component"
+  } ],
+  "http://www.w3.org/2000/01/rdf-schema#subClassOf" : [ {
+    "@id" : "https://w3id.org/ontologies-ULL/CO-META#MutationComponent"
+  } ]
+}, {
+  "@id" : "https://w3id.org/ontologies-ULL/CO-META#RandomMovePerturbationComponent",
+  "@type" : [ "http://www.w3.org/2002/07/owl#Class" ],
+  "http://www.w3.org/2000/01/rdf-schema#comment" : [ {
+    "@language" : "es",
+    "@value" : "Componente de perturbación que aplica siempre un movimiento aleatorio del vecindario que usa."
+  }, {
+    "@language" : "en",
+    "@value" : "Perturbation component that always applies a random move of the neighbourhood it uses."
+  } ],
+  "http://www.w3.org/2000/01/rdf-schema#label" : [ {
+    "@language" : "es",
+    "@value" : "Componente de perturbación por movimiento aleatorio"
+  }, {
+    "@language" : "en",
+    "@value" : "Random Move Perturbation Component"
+  } ],
+  "http://www.w3.org/2000/01/rdf-schema#subClassOf" : [ {
+    "@id" : "https://w3id.org/ontologies-ULL/CO-META#PerturbationComponent"
   } ]
 }, {
   "@id" : "https://w3id.org/ontologies-ULL/CO-META#RandomSelectionComponent",
