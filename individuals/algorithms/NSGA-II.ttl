@@ -53,7 +53,6 @@
 
 ###  https://w3id.org/ontologies-ULL/CO-META/individuals/algorithms/NSGA-II#generate_population
 :generate_population rdf:type owl:NamedIndividual ,
-                              CO-META:PopulationGenerationComponent ,
                               CO-META:RandomGenerationComponent ;
                      CO-META:hasOutput :initial_fitness_assignment_non_dominance ;
                      CO-META:hasParameter :parameter_populationsize .
@@ -116,6 +115,7 @@
 ###  https://w3id.org/ontologies-ULL/CO-META/individuals/algorithms/NSGA-II#parameter_populationsize
 :parameter_populationsize rdf:type owl:NamedIndividual ,
                                    CO-META:ComponentParameter ;
+                          CO-META:hasDefaultValue 50 ;
                           CO-META:hasType CO-META:PopulationSize .
 
 

@@ -71,7 +71,6 @@
 
 ###  https://w3id.org/ontologies-ULL/CO-META/individuals/algorithms/SPEA2#generate_population
 :generate_population rdf:type owl:NamedIndividual ,
-                              CO-META:PopulationGenerationComponent ,
                               CO-META:RandomGenerationComponent ;
                      CO-META:hasOutputStart :stop ;
                      CO-META:hasParameter :parameter_populationsize .
@@ -121,6 +120,7 @@
 ###  https://w3id.org/ontologies-ULL/CO-META/individuals/algorithms/SPEA2#parameter_populationsize
 :parameter_populationsize rdf:type owl:NamedIndividual ,
                                    CO-META:ComponentParameter ;
+                          CO-META:hasDefaultValue 50 ;
                           CO-META:hasType CO-META:PopulationSize .
 
 
