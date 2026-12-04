@@ -6,7 +6,7 @@
 # to qudt:StructuredDatatype are kept, which is enough to use them as superclasses.
 #
 # To update QUDT or add terms, change QUDT_VERSION or TERMS, rerun this script and
-# then scripts/validate.sh.
+# then python scripts/validate.py.
 #
 # Usage: scripts/update-qudt-import.sh
 set -euo pipefail

@@ -81,7 +81,7 @@ External vocabularies are reused as long as CO-META stays in OWL 2 DL. When a vo
 The `catalog-v001.xml` files map the IRIs of the ontology, of its modules and of the problems (imported by the instances) to the local files, so Protégé and the validation scripts use the working copy instead of the published version.
 
 ## Validation
-Run `scripts/validate.sh` before committing changes. It requires Java 11+ and `pip install pyshacl`; ROBOT is downloaded on the first run. It checks that:
+Run `python scripts/validate.py` before committing changes. It requires Java 11+ and `pip install pyshacl`; ROBOT is downloaded on the first run. The checks run in parallel (set `JOBS` to limit them). It checks that:
 
 1. the ontology, its modules and its individuals are in the OWL 2 DL profile;
 2. everything together is consistent and has no unsatisfiable classes (HermiT);
