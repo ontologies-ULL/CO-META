@@ -1201,22 +1201,13 @@ CO-META:AdaptiveCrossoverComponent rdf:type owl:Class ;
                                               "Adaptive Crossover Component"@en .
 
 
-###  https://w3id.org/ontologies-ULL/CO-META#AdaptiveMutationComponent
-CO-META:AdaptiveMutationComponent rdf:type owl:Class ;
-                                  rdfs:subClassOf CO-META:MutationComponent ;
-                                  rdfs:comment "Componente de mutación que, con la probabilidad de mutación, aplica un movimiento aleatorio del vecindario que usa o, si no usa ninguno, el movimiento aleatorio habitual de la representación de la solución."@es ,
-                                               "Mutation component that, with the mutation probability, applies a random move of the neighbourhood it uses or, if it uses none, the usual random move of the representation of the solution."@en ;
-                                  rdfs:label "Componente de mutación adaptable"@es ,
-                                             "Adaptive Mutation Component"@en .
-
-
-###  https://w3id.org/ontologies-ULL/CO-META#AdaptivePerturbationComponent
-CO-META:AdaptivePerturbationComponent rdf:type owl:Class ;
-                                      rdfs:subClassOf CO-META:PerturbationComponent ;
-                                      rdfs:comment "Componente de perturbación que aplica siempre un movimiento aleatorio del vecindario que usa o, si no usa ninguno, el movimiento aleatorio habitual de la representación de la solución."@es ,
-                                                   "Perturbation component that always applies a random move of the neighbourhood it uses or, if it uses none, the usual random move of the representation of the solution."@en ;
-                                      rdfs:label "Componente de perturbación adaptable"@es ,
-                                                 "Adaptive Perturbation Component"@en .
+###  https://w3id.org/ontologies-ULL/CO-META#AdaptiveNeighbourhoodComponent
+CO-META:AdaptiveNeighbourhoodComponent rdf:type owl:Class ;
+                                       rdfs:subClassOf CO-META:NeighbourhoodComponent ;
+                                       rdfs:comment "Vecindario del movimiento habitual de la representación de la solución: intercambios en permutaciones, cambios de bit en vectores binarios, cambios de valor en enteros, pasos pequeños en reales y reemplazos en conjuntos."@es ,
+                                                    "Neighbourhood of the usual move of the representation of the solution: swaps for permutations, flips for binary vectors, value changes for integers, small steps for reals and replacements for sets."@en ;
+                                       rdfs:label "Componente de vecindario adaptable"@es ,
+                                                  "Adaptive Neighbourhood Component"@en .
 
 
 ###  https://w3id.org/ontologies-ULL/CO-META#AntConstructionComponent
@@ -2673,6 +2664,24 @@ CO-META:RandomGenerationComponent rdf:type owl:Class ;
                                                "Generation component that draws each solution uniformly at random from the representation of the decision variables."@en ;
                                   rdfs:label "Componente de generación aleatoria"@es ,
                                              "Random Generation Component"@en .
+
+
+###  https://w3id.org/ontologies-ULL/CO-META#RandomMoveMutationComponent
+CO-META:RandomMoveMutationComponent rdf:type owl:Class ;
+                                    rdfs:subClassOf CO-META:MutationComponent ;
+                                    rdfs:comment "Componente de mutación que, con la probabilidad de mutación, aplica un movimiento aleatorio del vecindario que usa (el vecindario adaptable da el movimiento habitual de la representación)."@es ,
+                                                 "Mutation component that, with the mutation probability, applies a random move of the neighbourhood it uses (the adaptive neighbourhood gives the usual move of the representation)."@en ;
+                                    rdfs:label "Componente de mutación por movimiento aleatorio"@es ,
+                                               "Random Move Mutation Component"@en .
+
+
+###  https://w3id.org/ontologies-ULL/CO-META#RandomMovePerturbationComponent
+CO-META:RandomMovePerturbationComponent rdf:type owl:Class ;
+                                        rdfs:subClassOf CO-META:PerturbationComponent ;
+                                        rdfs:comment "Componente de perturbación que aplica siempre un movimiento aleatorio del vecindario que usa."@es ,
+                                                     "Perturbation component that always applies a random move of the neighbourhood it uses."@en ;
+                                        rdfs:label "Componente de perturbación por movimiento aleatorio"@es ,
+                                                   "Random Move Perturbation Component"@en .
 
 
 ###  https://w3id.org/ontologies-ULL/CO-META#RandomSelectionComponent

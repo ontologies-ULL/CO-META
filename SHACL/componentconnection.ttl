@@ -69,6 +69,17 @@ cm:UsedNeighbourhoodShape
         sh:message "A local search or a variation can only use neighbourhoods." ;
     ] .
 
+# Local searches, shakings and random move variations apply the moves of a neighbourhood, so they
+# need one (the adaptive neighbourhood for the usual move of the representation)
+cm:RequiredNeighbourhoodShape
+    a sh:NodeShape ;
+    sh:targetClass cm:LocalSearchComponent , cm:ShakingComponent , cm:RandomMoveMutationComponent , cm:RandomMovePerturbationComponent ;
+    sh:property [
+        sh:path cm:usesComponent ;
+        sh:minCount 1 ;
+        sh:message "A local search, a shaking or a random move variation needs a neighbourhood: use the adaptive neighbourhood for the usual move of the representation." ;
+    ] .
+
 # Bit flip and Gaussian mutations change values directly, without a neighbourhood
 cm:NoNeighbourhoodShape
     a sh:NodeShape ;
