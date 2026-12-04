@@ -34,7 +34,7 @@
 
 ###  https://w3id.org/ontologies-ULL/CO-META/individuals/algorithms/NSGA-II#crossover
 :crossover rdf:type owl:NamedIndividual ,
-                    CO-META:CrossoverComponent ;
+                    CO-META:AdaptiveCrossoverComponent ;
            CO-META:hasOutput :mutation ;
            CO-META:hasParameter :parameter_crossover .
 
@@ -72,7 +72,7 @@
 
 ###  https://w3id.org/ontologies-ULL/CO-META/individuals/algorithms/NSGA-II#mutation
 :mutation rdf:type owl:NamedIndividual ,
-                   CO-META:MutationComponent ;
+                   CO-META:AdaptiveMutationComponent ;
           CO-META:hasOutput :next_generation ;
           CO-META:hasParameter :parameter_mutation .
 
