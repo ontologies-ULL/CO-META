@@ -1,0 +1,15 @@
+# Expected: SHACL violation (ComponentParameterShape).
+# A component parameter belongs to a single component: the other one takes its value (takesValueOf).
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix CO-META: <https://w3id.org/ontologies-ULL/CO-META#> .
+@prefix t: <http://example.org/co-meta-test#> .
+
+<http://example.org/co-meta-test/component-parameter-shared> a owl:Ontology ;
+    owl:imports <https://w3id.org/ontologies-ULL/CO-META> .
+
+t:generate a owl:NamedIndividual , CO-META:RandomGenerationComponent ;
+    CO-META:hasParameter t:population_size .
+t:next_generation a owl:NamedIndividual , CO-META:PopulationModifierComponent ;
+    CO-META:hasParameter t:population_size .
+t:population_size a owl:NamedIndividual , CO-META:ComponentParameter ;
+    CO-META:hasType CO-META:PopulationSize ; CO-META:hasDefaultValue 20 .

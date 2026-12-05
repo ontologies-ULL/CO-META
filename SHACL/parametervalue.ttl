@@ -18,19 +18,65 @@ cm:ComponentParameterShape
         sh:minCount 1 ;
         sh:message "A component parameter must state its parameter." ;
     ] ;
+    # Several components use the same value with takesValueOf, not by sharing a parameter
+    sh:property [
+        sh:path [ sh:inversePath cm:hasParameter ] ;
+        sh:maxCount 1 ;
+        sh:message "A component parameter belongs to a single component: to use the same value in another one, give it its own parameter that takes the value of this one." ;
+    ] ;
+    sh:property [
+        sh:path cm:takesValueOf ;
+        sh:class cm:ComponentParameter ;
+        sh:message "A component parameter can only take the value of another component parameter." ;
+    ] ;
 
-    # A fixed value or a reference already determine the value, so they exclude each other
+    # A fixed value or the parameter it takes the value of already determine the value, so they exclude each other
     # and leave no room for a default value
     sh:sparql [
         a sh:SPARQLConstraint ;
-        sh:message "{$this} states more than one of a fixed value, a default value and a value reference." ;
+        sh:message "{$this} states more than one of a fixed value, a default value and the parameter whose value it takes." ;
         sh:select """
             PREFIX cm: <https://w3id.org/ontologies-ULL/CO-META#>
             SELECT $this
             WHERE {
                 { $this cm:hasFixedValue ?a ; cm:hasDefaultValue ?b }
-                UNION { $this cm:hasFixedValue ?a ; cm:hasValueReference ?b }
-                UNION { $this cm:hasDefaultValue ?a ; cm:hasValueReference ?b }
+                UNION { $this cm:hasFixedValue ?a ; cm:takesValueOf ?b }
+                UNION { $this cm:hasDefaultValue ?a ; cm:takesValueOf ?b }
+            }
+        """ ;
+    ] ;
+
+    # Taking the value of another parameter cannot lead back to itself
+    sh:sparql [
+        a sh:SPARQLConstraint ;
+        sh:message "{$this} takes its value, through takesValueOf, from itself." ;
+        sh:select """
+            PREFIX cm: <https://w3id.org/ontologies-ULL/CO-META#>
+            SELECT $this
+            WHERE { $this cm:takesValueOf+ $this . }
+        """ ;
+    ] ;
+
+    # A parameter can only take the value of one of the same base type and unit
+    sh:sparql [
+        a sh:SPARQLConstraint ;
+        sh:message "{$this} takes the value of {?source}, whose parameter has another base type or unit." ;
+        sh:select """
+            PREFIX cm: <https://w3id.org/ontologies-ULL/CO-META#>
+            PREFIX qudt: <http://qudt.org/schema/qudt/>
+            SELECT $this ?source
+            WHERE {
+                $this cm:takesValueOf ?source ;
+                      cm:hasType ?type .
+                ?source cm:hasType ?sourceType .
+                OPTIONAL { ?type cm:hasValueDomain/cm:hasBaseType ?base }
+                OPTIONAL { ?sourceType cm:hasValueDomain/cm:hasBaseType ?sourceBase }
+                OPTIONAL { ?type qudt:unit ?unit }
+                OPTIONAL { ?sourceType qudt:unit ?sourceUnit }
+                FILTER (
+                    !sameTerm(COALESCE(?base, cm:none), COALESCE(?sourceBase, cm:none)) ||
+                    !sameTerm(COALESCE(?unit, cm:none), COALESCE(?sourceUnit, cm:none))
+                )
             }
         """ ;
     ] ;
@@ -108,7 +154,7 @@ cm:ParameterValueShape
             SELECT $this ?parameter
             WHERE {
                 $this cm:setsParameter ?parameter .
-                FILTER EXISTS { ?parameter cm:hasFixedValue|cm:hasValueReference ?any }
+                FILTER EXISTS { ?parameter cm:hasFixedValue|cm:takesValueOf ?any }
             }
         """ ;
     ] ;

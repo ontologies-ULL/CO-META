@@ -72,7 +72,7 @@
                              CO-META:PopulationModifierComponent ;
                     CO-META:hasOutput :iterative_selector ;
                     CO-META:hasOutputEnd :stop ;
-                    CO-META:hasParameter :parameter_populationsize .
+                    CO-META:hasParameter :parameter_iterate_population_populationsize .
 
 
 ###  https://w3id.org/ontologies-ULL/CO-META/individuals/algorithms/PSO#iterative_selector
@@ -91,6 +91,13 @@
 :parameter_inertiafactor rdf:type owl:NamedIndividual ,
                                   CO-META:ComponentParameter ;
                          CO-META:hasType CO-META:InertiaFactor .
+
+
+###  https://w3id.org/ontologies-ULL/CO-META/individuals/algorithms/PSO#parameter_iterate_population_populationsize
+:parameter_iterate_population_populationsize rdf:type owl:NamedIndividual ,
+                                                      CO-META:ComponentParameter ;
+                                             CO-META:hasType CO-META:PopulationSize ;
+                                             CO-META:takesValueOf :parameter_populationsize .
 
 
 ###  https://w3id.org/ontologies-ULL/CO-META/individuals/algorithms/PSO#parameter_iterations

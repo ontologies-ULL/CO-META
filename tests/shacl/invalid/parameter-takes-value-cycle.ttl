@@ -1,0 +1,13 @@
+# Expected: SHACL violation (ComponentParameterShape).
+# A parameter cannot take its value from itself, through other parameters.
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix CO-META: <https://w3id.org/ontologies-ULL/CO-META#> .
+@prefix t: <http://example.org/co-meta-test#> .
+
+<http://example.org/co-meta-test/parameter-takes-value-cycle> a owl:Ontology ;
+    owl:imports <https://w3id.org/ontologies-ULL/CO-META> .
+
+t:a a owl:NamedIndividual , CO-META:ComponentParameter ;
+    CO-META:hasType CO-META:PopulationSize ; CO-META:takesValueOf t:b .
+t:b a owl:NamedIndividual , CO-META:ComponentParameter ;
+    CO-META:hasType CO-META:PopulationSize ; CO-META:takesValueOf t:a .

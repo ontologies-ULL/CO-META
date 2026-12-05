@@ -29,7 +29,7 @@ t:population_size a owl:NamedIndividual , CO-META:ComponentParameter ;
     CO-META:hasType CO-META:PopulationSize ; CO-META:hasDefaultValue 20 .
 t:truncation_size a owl:NamedIndividual , CO-META:ComponentParameter ;
     CO-META:hasType CO-META:PopulationSize ;
-    CO-META:hasValueReference [ a CO-META:ParameterReference ; CO-META:refersTo t:population_size ] .
+    CO-META:takesValueOf t:population_size .
 # No value: the default value of Iterations is used.
 t:iterations a owl:NamedIndividual , CO-META:ComponentParameter ;
     CO-META:hasType CO-META:Iterations .

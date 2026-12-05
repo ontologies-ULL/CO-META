@@ -1,0 +1,13 @@
+# Expected: SHACL violation (ComponentParameterShape).
+# A parameter cannot take the value of one of another base type or unit: Time is a real in seconds.
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix CO-META: <https://w3id.org/ontologies-ULL/CO-META#> .
+@prefix t: <http://example.org/co-meta-test#> .
+
+<http://example.org/co-meta-test/parameter-takes-value-incompatible> a owl:Ontology ;
+    owl:imports <https://w3id.org/ontologies-ULL/CO-META> .
+
+t:time a owl:NamedIndividual , CO-META:ComponentParameter ;
+    CO-META:hasType CO-META:Time ; CO-META:hasDefaultValue 10.0 .
+t:iterations a owl:NamedIndividual , CO-META:ComponentParameter ;
+    CO-META:hasType CO-META:Iterations ; CO-META:takesValueOf t:time .
