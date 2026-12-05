@@ -3601,10 +3601,10 @@
   "@type" : [ "http://www.w3.org/2002/07/owl#Class" ],
   "http://www.w3.org/2000/01/rdf-schema#comment" : [ {
     "@language" : "en",
-    "@value" : "Parameter of a component of a metaheuristic. It states the values it can take and its default value, which may narrow those of its parameter; its value is given by each configuration, unless it is fixed or refers to another one."
+    "@value" : "Parameter of a component of a metaheuristic. It states the values it can take and its default value, which may narrow those of its parameter; its value is given by each configuration, unless it is fixed or takes the value of another one (takesValueOf). It belongs to a single component."
   }, {
     "@language" : "es",
-    "@value" : "Parámetro de un componente de una metaheurística. Indica los valores que puede tomar y su valor por defecto, que pueden restringir los de su parámetro; su valor lo da cada configuración, salvo que sea fijo o se refiera a otro."
+    "@value" : "Parámetro de un componente de una metaheurística. Indica los valores que puede tomar y su valor por defecto, que pueden restringir los de su parámetro; su valor lo da cada configuración, salvo que sea fijo o tome el valor de otro (takesValueOf). Pertenece a un solo componente."
   } ],
   "http://www.w3.org/2000/01/rdf-schema#label" : [ {
     "@language" : "en",
@@ -9262,29 +9262,6 @@
     "@id" : "http://www.w3.org/2001/XMLSchema#string"
   } ]
 }, {
-  "@id" : "https://w3id.org/ontologies-ULL/CO-META#hasValueReference",
-  "@type" : [ "http://www.w3.org/2002/07/owl#ObjectProperty", "http://www.w3.org/2002/07/owl#FunctionalProperty" ],
-  "http://www.w3.org/2000/01/rdf-schema#comment" : [ {
-    "@language" : "es",
-    "@value" : "El parámetro del componente toma el valor de otro (p. ej. un truncamiento conserva tantos individuos como el tamaño de población), así que una configuración no le da valor."
-  }, {
-    "@language" : "en",
-    "@value" : "The component parameter takes the value of another one (e.g. a truncation keeps as many individuals as the population size), so a configuration does not give it a value."
-  } ],
-  "http://www.w3.org/2000/01/rdf-schema#domain" : [ {
-    "@id" : "https://w3id.org/ontologies-ULL/CO-META#ComponentParameter"
-  } ],
-  "http://www.w3.org/2000/01/rdf-schema#label" : [ {
-    "@language" : "en",
-    "@value" : "has value reference"
-  }, {
-    "@language" : "es",
-    "@value" : "tiene referencia de valor"
-  } ],
-  "http://www.w3.org/2000/01/rdf-schema#range" : [ {
-    "@id" : "https://w3id.org/ontologies-ULL/CO-META#ParameterReference"
-  } ]
-}, {
   "@id" : "https://w3id.org/ontologies-ULL/CO-META#hasVariableValues",
   "@type" : [ "http://www.w3.org/2002/07/owl#DatatypeProperty", "http://www.w3.org/2002/07/owl#FunctionalProperty" ],
   "http://www.w3.org/2000/01/rdf-schema#comment" : [ {
@@ -9731,6 +9708,29 @@
   } ],
   "http://www.w3.org/2000/01/rdf-schema#range" : [ {
     "@id" : "https://w3id.org/ontologies-ULL/CO-META#DataShape"
+  } ]
+}, {
+  "@id" : "https://w3id.org/ontologies-ULL/CO-META#takesValueOf",
+  "@type" : [ "http://www.w3.org/2002/07/owl#ObjectProperty", "http://www.w3.org/2002/07/owl#FunctionalProperty" ],
+  "http://www.w3.org/2000/01/rdf-schema#comment" : [ {
+    "@language" : "es",
+    "@value" : "El parámetro del componente toma el valor de otro, del mismo tipo base y unidad (p. ej. un truncamiento conserva tantos individuos como el tamaño de población), así que una configuración no le da valor. Es la forma de que varios componentes usen el mismo valor: un parámetro de componente pertenece a un solo componente."
+  }, {
+    "@language" : "en",
+    "@value" : "The component parameter takes the value of another one, of the same base type and unit (e.g. a truncation keeps as many individuals as the population size), so a configuration does not give it a value. It is the way for several components to use the same value: a component parameter belongs to one component."
+  } ],
+  "http://www.w3.org/2000/01/rdf-schema#domain" : [ {
+    "@id" : "https://w3id.org/ontologies-ULL/CO-META#ComponentParameter"
+  } ],
+  "http://www.w3.org/2000/01/rdf-schema#label" : [ {
+    "@language" : "en",
+    "@value" : "takes value of"
+  }, {
+    "@language" : "es",
+    "@value" : "toma el valor de"
+  } ],
+  "http://www.w3.org/2000/01/rdf-schema#range" : [ {
+    "@id" : "https://w3id.org/ontologies-ULL/CO-META#ComponentParameter"
   } ]
 }, {
   "@id" : "https://w3id.org/ontologies-ULL/CO-META#usesComponent",

@@ -17,7 +17,7 @@
 
 
 <!-- SCHEMA.ORG METADATA -->
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","url":"https://w3id.org/ontologies-ULL/CO-META","image":"http://vowl.visualdataweb.org/webvowl/#iri=https://w3id.org/ontologies-ULL/CO-META","name":"https://w3id.org/ontologies-ULL/CO-META", "headline":"This ontology provides a structured framework for the interoperability of data sources and applications in the context of combinatorial optimization metaheuristics.", "dateReleased":"Fri Dec 04 20:40:50 UTC 2026", "license":"http://creativecommons.org/licenses/by-nc-sa/4.0/", "author":[{"@type":"Person","name":"Eduardo Segredo (https://orcid.org/0000-0002-4085-4356)"},{"@type":"Person","name":"Gara Miranda Valladares (http://orcid.org/0000-0002-2181-0067)"},{"@type":"Person","name":"Iván Castilla Rodríguez (http://orcid.org/0000-0003-3933-2582)"},{"@type":"Person","name":"Miguel Luna García (http://orcid.org/0009-0006-6611-4360)"}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","url":"https://w3id.org/ontologies-ULL/CO-META","image":"http://vowl.visualdataweb.org/webvowl/#iri=https://w3id.org/ontologies-ULL/CO-META","name":"https://w3id.org/ontologies-ULL/CO-META", "headline":"This ontology provides a structured framework for the interoperability of data sources and applications in the context of combinatorial optimization metaheuristics.", "dateReleased":"Sat Dec 05 22:49:18 UTC 2026", "license":"http://creativecommons.org/licenses/by-nc-sa/4.0/", "author":[{"@type":"Person","name":"Eduardo Segredo (https://orcid.org/0000-0002-4085-4356)"},{"@type":"Person","name":"Gara Miranda Valladares (http://orcid.org/0000-0002-2181-0067)"},{"@type":"Person","name":"Iván Castilla Rodríguez (http://orcid.org/0000-0003-3933-2582)"},{"@type":"Person","name":"Miguel Luna García (http://orcid.org/0009-0006-6611-4360)"}]}</script>
 
 <script src="resources/jquery.js"></script> 
 <script src="resources/marked.min.js"></script> 
@@ -895,10 +895,6 @@ This ontology has the following classes and properties.</span>
          title="https://w3id.org/ontologies-ULL/CO-META#hasValueDomain">has value domain</a>
    </li>
    <li>
-      <a href="#hasValueReference"
-         title="https://w3id.org/ontologies-ULL/CO-META#hasValueReference">has value reference</a>
-   </li>
-   <li>
       <a href="#isConnectedTo"
          title="https://w3id.org/ontologies-ULL/CO-META#isConnectedTo">
          <span>is Connected To</span>
@@ -943,6 +939,10 @@ This ontology has the following classes and properties.</span>
    <li>
       <a href="#supportsShape"
          title="https://w3id.org/ontologies-ULL/CO-META#supportsShape">supports shape</a>
+   </li>
+   <li>
+      <a href="#takesValueOf"
+         title="https://w3id.org/ontologies-ULL/CO-META#takesValueOf">takes value of</a>
    </li>
    <li>
       <a href="#usesComponent"
@@ -1841,7 +1841,7 @@ This section provides details for each class and property defined by CO-META.
   <h3>Component Parameter<sup class="type-c" title="class">c</sup> <span class="backlink"> back to <a href="#toc">ToC</a> or <a href="#classes">Class ToC</a> </span></h3>
   <p><strong>IRI:</strong> https://w3id.org/ontologies-ULL/CO-META#ComponentParameter</p>
   <div class="comment">
-   <span class="markdown">Parameter of a component of a metaheuristic. It states the values it can take and its default value, which may narrow those of its parameter; its value is given by each configuration, unless it is fixed or refers to another one.</span>
+   <span class="markdown">Parameter of a component of a metaheuristic. It states the values it can take and its default value, which may narrow those of its parameter; its value is given by each configuration, unless it is fixed or takes the value of another one (takesValueOf). It belongs to a single component.</span>
   </div>
   <dl class="description">
    <dt>
@@ -1852,13 +1852,13 @@ This section provides details for each class and property defined by CO-META.
     is in domain of
    </dt>
    <dd>
-    <a href="#hasDefaultValue" title="https://w3id.org/ontologies-ULL/CO-META#hasDefaultValue">has default value</a> <sup class="type-dp" title="data property">dp</sup>, <a href="#hasFixedValue" title="https://w3id.org/ontologies-ULL/CO-META#hasFixedValue">has fixed value</a> <sup class="type-dp" title="data property">dp</sup>, <a href="#hasType" title="https://w3id.org/ontologies-ULL/CO-META#hasType">has type</a> <sup class="type-op" title="object property">op</sup>, <a href="#hasValueDomain" title="https://w3id.org/ontologies-ULL/CO-META#hasValueDomain">has value domain</a> <sup class="type-op" title="object property">op</sup>, <a href="#hasValueReference" title="https://w3id.org/ontologies-ULL/CO-META#hasValueReference">has value reference</a> <sup class="type-op" title="object property">op</sup>
+    <a href="#hasDefaultValue" title="https://w3id.org/ontologies-ULL/CO-META#hasDefaultValue">has default value</a> <sup class="type-dp" title="data property">dp</sup>, <a href="#hasFixedValue" title="https://w3id.org/ontologies-ULL/CO-META#hasFixedValue">has fixed value</a> <sup class="type-dp" title="data property">dp</sup>, <a href="#hasType" title="https://w3id.org/ontologies-ULL/CO-META#hasType">has type</a> <sup class="type-op" title="object property">op</sup>, <a href="#hasValueDomain" title="https://w3id.org/ontologies-ULL/CO-META#hasValueDomain">has value domain</a> <sup class="type-op" title="object property">op</sup>, <a href="#takesValueOf" title="https://w3id.org/ontologies-ULL/CO-META#takesValueOf">takes value of</a> <sup class="type-op" title="object property">op</sup>
    </dd>
    <dt>
     is in range of
    </dt>
    <dd>
-    <a href="#hasParameter" title="https://w3id.org/ontologies-ULL/CO-META#hasParameter">has Parameter</a> <sup class="type-op" title="object property">op</sup>, <a href="#refersTo" title="https://w3id.org/ontologies-ULL/CO-META#refersTo">refers to</a> <sup class="type-op" title="object property">op</sup>, <a href="#setsParameter" title="https://w3id.org/ontologies-ULL/CO-META#setsParameter">sets parameter</a> <sup class="type-op" title="object property">op</sup>
+    <a href="#hasParameter" title="https://w3id.org/ontologies-ULL/CO-META#hasParameter">has Parameter</a> <sup class="type-op" title="object property">op</sup>, <a href="#refersTo" title="https://w3id.org/ontologies-ULL/CO-META#refersTo">refers to</a> <sup class="type-op" title="object property">op</sup>, <a href="#setsParameter" title="https://w3id.org/ontologies-ULL/CO-META#setsParameter">sets parameter</a> <sup class="type-op" title="object property">op</sup>, <a href="#takesValueOf" title="https://w3id.org/ontologies-ULL/CO-META#takesValueOf">takes value of</a> <sup class="type-op" title="object property">op</sup>
    </dd>
    <dt>
     is disjoint with
@@ -3315,12 +3315,6 @@ This section provides details for each class and property defined by CO-META.
     <a href="#refersTo" title="https://w3id.org/ontologies-ULL/CO-META#refersTo">refers to</a> <sup class="type-op" title="object property">op</sup>
    </dd>
    <dt>
-    is in range of
-   </dt>
-   <dd>
-    <a href="#hasValueReference" title="https://w3id.org/ontologies-ULL/CO-META#hasValueReference">has value reference</a> <sup class="type-op" title="object property">op</sup>
-   </dd>
-   <dt>
     is disjoint with
    </dt>
    <dd>
@@ -4746,7 +4740,6 @@ This section provides details for each class and property defined by CO-META.
   <li><a href="#hasType" title="https://w3id.org/ontologies-ULL/CO-META#hasType">has type</a></li>
   <li><a href="#hasUpperBound" title="https://w3id.org/ontologies-ULL/CO-META#hasUpperBound">has upper bound</a></li>
   <li><a href="#hasValueDomain" title="https://w3id.org/ontologies-ULL/CO-META#hasValueDomain">has value domain</a></li>
-  <li><a href="#hasValueReference" title="https://w3id.org/ontologies-ULL/CO-META#hasValueReference">has value reference</a></li>
   <li><a href="#isConnectedTo" title="https://w3id.org/ontologies-ULL/CO-META#isConnectedTo"> <span>is Connected To</span> </a></li>
   <li><a href="#isInstanceOf" title="https://w3id.org/ontologies-ULL/CO-META#isInstanceOf">is instance of</a></li>
   <li><a href="#isStartOf" title="https://w3id.org/ontologies-ULL/CO-META#isStartOf"> <span>is Start Of</span> </a></li>
@@ -4757,6 +4750,7 @@ This section provides details for each class and property defined by CO-META.
   <li><a href="#solvesInstance" title="https://w3id.org/ontologies-ULL/CO-META#solvesInstance">solves instance</a></li>
   <li><a href="#solvesProblem" title="https://w3id.org/ontologies-ULL/CO-META#solvesProblem">solves problem</a></li>
   <li><a href="#supportsShape" title="https://w3id.org/ontologies-ULL/CO-META#supportsShape">supports shape</a></li>
+  <li><a href="#takesValueOf" title="https://w3id.org/ontologies-ULL/CO-META#takesValueOf">takes value of</a></li>
   <li><a href="#usesComponent" title="https://w3id.org/ontologies-ULL/CO-META#usesComponent">uses component</a></li>
   <li><a href="#usesConfiguration" title="https://w3id.org/ontologies-ULL/CO-META#usesConfiguration">uses configuration</a></li>
   <li><a href="#usesMetaheuristic" title="https://w3id.org/ontologies-ULL/CO-META#usesMetaheuristic">uses metaheuristic</a></li>
@@ -5940,30 +5934,6 @@ This section provides details for each class and property defined by CO-META.
    </dl>
   </div>
  </div>
- <div class="entity" id="hasValueReference">
-  <h3>has value reference<sup class="type-op" title="object property">op</sup> <span class="backlink"> back to <a href="#toc">ToC</a> or <a href="#objectproperties">Object Property ToC</a> </span></h3>
-  <p><strong>IRI:</strong> https://w3id.org/ontologies-ULL/CO-META#hasValueReference</p>
-  <div class="comment">
-   <span class="markdown">The component parameter takes the value of another one (e.g. a truncation keeps as many individuals as the population size), so a configuration does not give it a value.</span>
-  </div>
-  <div class="description">
-   <p><strong>has characteristics: </strong> functional</p>
-   <dl>
-    <dt>
-     has domain
-    </dt>
-    <dd>
-     <a href="#ComponentParameter" title="https://w3id.org/ontologies-ULL/CO-META#ComponentParameter">Component Parameter</a> <sup class="type-c" title="class">c</sup>
-    </dd>
-    <dt>
-     has range
-    </dt>
-    <dd>
-     <a href="#ParameterReference" title="https://w3id.org/ontologies-ULL/CO-META#ParameterReference">Parameter Reference</a> <sup class="type-c" title="class">c</sup>
-    </dd>
-   </dl>
-  </div>
- </div>
  <div class="entity" id="isConnectedTo">
   <h3>is Connected To<sup class="type-op" title="object property">op</sup> <span class="backlink"> back to <a href="#toc">ToC</a> or <a href="#objectproperties">Object Property ToC</a> </span></h3>
   <p><strong>IRI:</strong> https://w3id.org/ontologies-ULL/CO-META#isConnectedTo</p>
@@ -6188,6 +6158,30 @@ This section provides details for each class and property defined by CO-META.
     </dt>
     <dd>
      <a href="#DataShape" title="https://w3id.org/ontologies-ULL/CO-META#DataShape">Data Shape</a> <sup class="type-c" title="class">c</sup>
+    </dd>
+   </dl>
+  </div>
+ </div>
+ <div class="entity" id="takesValueOf">
+  <h3>takes value of<sup class="type-op" title="object property">op</sup> <span class="backlink"> back to <a href="#toc">ToC</a> or <a href="#objectproperties">Object Property ToC</a> </span></h3>
+  <p><strong>IRI:</strong> https://w3id.org/ontologies-ULL/CO-META#takesValueOf</p>
+  <div class="comment">
+   <span class="markdown">The component parameter takes the value of another one, of the same base type and unit (e.g. a truncation keeps as many individuals as the population size), so a configuration does not give it a value. It is the way for several components to use the same value: a component parameter belongs to one component.</span>
+  </div>
+  <div class="description">
+   <p><strong>has characteristics: </strong> functional</p>
+   <dl>
+    <dt>
+     has domain
+    </dt>
+    <dd>
+     <a href="#ComponentParameter" title="https://w3id.org/ontologies-ULL/CO-META#ComponentParameter">Component Parameter</a> <sup class="type-c" title="class">c</sup>
+    </dd>
+    <dt>
+     has range
+    </dt>
+    <dd>
+     <a href="#ComponentParameter" title="https://w3id.org/ontologies-ULL/CO-META#ComponentParameter">Component Parameter</a> <sup class="type-c" title="class">c</sup>
     </dd>
    </dl>
   </div>

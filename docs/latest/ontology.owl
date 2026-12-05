@@ -797,21 +797,6 @@
     
 
 
-    <!-- https://w3id.org/ontologies-ULL/CO-META#hasValueReference -->
-
-
-    <owl:ObjectProperty rdf:about="https://w3id.org/ontologies-ULL/CO-META#hasValueReference">
-        <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
-        <rdfs:domain rdf:resource="https://w3id.org/ontologies-ULL/CO-META#ComponentParameter"/>
-        <rdfs:range rdf:resource="https://w3id.org/ontologies-ULL/CO-META#ParameterReference"/>
-        <rdfs:comment xml:lang="es">El parámetro del componente toma el valor de otro (p. ej. un truncamiento conserva tantos individuos como el tamaño de población), así que una configuración no le da valor.</rdfs:comment>
-        <rdfs:comment xml:lang="en">The component parameter takes the value of another one (e.g. a truncation keeps as many individuals as the population size), so a configuration does not give it a value.</rdfs:comment>
-        <rdfs:label xml:lang="en">has value reference</rdfs:label>
-        <rdfs:label xml:lang="es">tiene referencia de valor</rdfs:label>
-    </owl:ObjectProperty>
-    
-
-
     <!-- https://w3id.org/ontologies-ULL/CO-META#isConnectedTo -->
 
 
@@ -979,6 +964,21 @@
         <rdfs:comment xml:lang="en">Shape of the solutions that a metaheuristic or a component can handle. It describes a kind of solution, so its sizes do not need to be stated.</rdfs:comment>
         <rdfs:label xml:lang="es">admite forma</rdfs:label>
         <rdfs:label xml:lang="en">supports shape</rdfs:label>
+    </owl:ObjectProperty>
+    
+
+
+    <!-- https://w3id.org/ontologies-ULL/CO-META#takesValueOf -->
+
+
+    <owl:ObjectProperty rdf:about="https://w3id.org/ontologies-ULL/CO-META#takesValueOf">
+        <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
+        <rdfs:domain rdf:resource="https://w3id.org/ontologies-ULL/CO-META#ComponentParameter"/>
+        <rdfs:range rdf:resource="https://w3id.org/ontologies-ULL/CO-META#ComponentParameter"/>
+        <rdfs:comment xml:lang="es">El parámetro del componente toma el valor de otro, del mismo tipo base y unidad (p. ej. un truncamiento conserva tantos individuos como el tamaño de población), así que una configuración no le da valor. Es la forma de que varios componentes usen el mismo valor: un parámetro de componente pertenece a un solo componente.</rdfs:comment>
+        <rdfs:comment xml:lang="en">The component parameter takes the value of another one, of the same base type and unit (e.g. a truncation keeps as many individuals as the population size), so a configuration does not give it a value. It is the way for several components to use the same value: a component parameter belongs to one component.</rdfs:comment>
+        <rdfs:label xml:lang="en">takes value of</rdfs:label>
+        <rdfs:label xml:lang="es">toma el valor de</rdfs:label>
     </owl:ObjectProperty>
     
 
@@ -2044,8 +2044,8 @@
                 <owl:allValuesFrom rdf:resource="https://w3id.org/ontologies-ULL/CO-META#Parameter"/>
             </owl:Restriction>
         </rdfs:subClassOf>
-        <rdfs:comment xml:lang="en">Parameter of a component of a metaheuristic. It states the values it can take and its default value, which may narrow those of its parameter; its value is given by each configuration, unless it is fixed or refers to another one.</rdfs:comment>
-        <rdfs:comment xml:lang="es">Parámetro de un componente de una metaheurística. Indica los valores que puede tomar y su valor por defecto, que pueden restringir los de su parámetro; su valor lo da cada configuración, salvo que sea fijo o se refiera a otro.</rdfs:comment>
+        <rdfs:comment xml:lang="en">Parameter of a component of a metaheuristic. It states the values it can take and its default value, which may narrow those of its parameter; its value is given by each configuration, unless it is fixed or takes the value of another one (takesValueOf). It belongs to a single component.</rdfs:comment>
+        <rdfs:comment xml:lang="es">Parámetro de un componente de una metaheurística. Indica los valores que puede tomar y su valor por defecto, que pueden restringir los de su parámetro; su valor lo da cada configuración, salvo que sea fijo o tome el valor de otro (takesValueOf). Pertenece a un solo componente.</rdfs:comment>
         <rdfs:label xml:lang="en">Component Parameter</rdfs:label>
         <rdfs:label xml:lang="es">Parámetro de componente</rdfs:label>
     </owl:Class>

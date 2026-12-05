@@ -89,7 +89,7 @@
                  CO-META:hasCandidateOutput :union ;
                  CO-META:hasOutput :binary_tournament_selection ;
                  CO-META:hasOutputEnd :union ;
-                 CO-META:hasParameter :parameter_populationsize .
+                 CO-META:hasParameter :parameter_next_generation_populationsize .
 
 
 ###  https://w3id.org/ontologies-ULL/CO-META/individuals/algorithms/NSGA-II#parameter_crossover
@@ -118,6 +118,13 @@
                     CO-META:hasType CO-META:MutationProbability .
 
 
+###  https://w3id.org/ontologies-ULL/CO-META/individuals/algorithms/NSGA-II#parameter_next_generation_populationsize
+:parameter_next_generation_populationsize rdf:type owl:NamedIndividual ,
+                                                   CO-META:ComponentParameter ;
+                                          CO-META:hasType CO-META:PopulationSize ;
+                                          CO-META:takesValueOf :parameter_populationsize .
+
+
 ###  https://w3id.org/ontologies-ULL/CO-META/individuals/algorithms/NSGA-II#parameter_populationsize
 :parameter_populationsize rdf:type owl:NamedIndividual ,
                                    CO-META:ComponentParameter ;
@@ -132,6 +139,13 @@
                           CO-META:hasDefaultValue 2 .
 
 
+###  https://w3id.org/ontologies-ULL/CO-META/individuals/algorithms/NSGA-II#parameter_truncation_populationsize
+:parameter_truncation_populationsize rdf:type owl:NamedIndividual ,
+                                              CO-META:ComponentParameter ;
+                                     CO-META:hasType CO-META:PopulationSize ;
+                                     CO-META:takesValueOf :parameter_populationsize .
+
+
 ###  https://w3id.org/ontologies-ULL/CO-META/individuals/algorithms/NSGA-II#stop
 :stop rdf:type owl:NamedIndividual ,
                CO-META:StoppingCriterionComponent ;
@@ -144,7 +158,7 @@
 :truncation rdf:type owl:NamedIndividual ,
                      CO-META:TruncationComponent ;
             CO-META:hasOutput :stop ;
-            CO-META:hasParameter :parameter_populationsize .
+            CO-META:hasParameter :parameter_truncation_populationsize .
 
 
 ###  https://w3id.org/ontologies-ULL/CO-META/individuals/algorithms/NSGA-II#union

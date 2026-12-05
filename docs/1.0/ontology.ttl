@@ -548,17 +548,6 @@
                            "tiene dominio de valores"@es .
 
 
-###  https://w3id.org/ontologies-ULL/CO-META#hasValueReference
-:hasValueReference rdf:type owl:ObjectProperty ,
-                            owl:FunctionalProperty ;
-                   rdfs:domain :ComponentParameter ;
-                   rdfs:range :ParameterReference ;
-                   rdfs:comment "El parámetro del componente toma el valor de otro (p. ej. un truncamiento conserva tantos individuos como el tamaño de población), así que una configuración no le da valor."@es ,
-                                "The component parameter takes the value of another one (e.g. a truncation keeps as many individuals as the population size), so a configuration does not give it a value."@en ;
-                   rdfs:label "has value reference"@en ,
-                              "tiene referencia de valor"@es .
-
-
 ###  https://w3id.org/ontologies-ULL/CO-META#isConnectedTo
 :isConnectedTo rdf:type owl:ObjectProperty ,
                         owl:TransitiveProperty ;
@@ -672,6 +661,17 @@
                             "Shape of the solutions that a metaheuristic or a component can handle. It describes a kind of solution, so its sizes do not need to be stated."@en ;
                rdfs:label "admite forma"@es ,
                           "supports shape"@en .
+
+
+###  https://w3id.org/ontologies-ULL/CO-META#takesValueOf
+:takesValueOf rdf:type owl:ObjectProperty ,
+                       owl:FunctionalProperty ;
+              rdfs:domain :ComponentParameter ;
+              rdfs:range :ComponentParameter ;
+              rdfs:comment "El parámetro del componente toma el valor de otro, del mismo tipo base y unidad (p. ej. un truncamiento conserva tantos individuos como el tamaño de población), así que una configuración no le da valor. Es la forma de que varios componentes usen el mismo valor: un parámetro de componente pertenece a un solo componente."@es ,
+                           "The component parameter takes the value of another one, of the same base type and unit (e.g. a truncation keeps as many individuals as the population size), so a configuration does not give it a value. It is the way for several components to use the same value: a component parameter belongs to one component."@en ;
+              rdfs:label "takes value of"@en ,
+                         "toma el valor de"@es .
 
 
 ###  https://w3id.org/ontologies-ULL/CO-META#usesComponent
@@ -1407,8 +1407,8 @@
                                       owl:onProperty :hasType ;
                                       owl:allValuesFrom :Parameter
                                     ] ;
-                    rdfs:comment "Parameter of a component of a metaheuristic. It states the values it can take and its default value, which may narrow those of its parameter; its value is given by each configuration, unless it is fixed or refers to another one."@en ,
-                                 "Parámetro de un componente de una metaheurística. Indica los valores que puede tomar y su valor por defecto, que pueden restringir los de su parámetro; su valor lo da cada configuración, salvo que sea fijo o se refiera a otro."@es ;
+                    rdfs:comment "Parameter of a component of a metaheuristic. It states the values it can take and its default value, which may narrow those of its parameter; its value is given by each configuration, unless it is fixed or takes the value of another one (takesValueOf). It belongs to a single component."@en ,
+                                 "Parámetro de un componente de una metaheurística. Indica los valores que puede tomar y su valor por defecto, que pueden restringir los de su parámetro; su valor lo da cada configuración, salvo que sea fijo o tome el valor de otro (takesValueOf). Pertenece a un solo componente."@es ;
                     rdfs:label "Component Parameter"@en ,
                                "Parámetro de componente"@es .
 
