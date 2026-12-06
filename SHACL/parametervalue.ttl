@@ -29,6 +29,26 @@ cm:ComponentParameterShape
         sh:class cm:ComponentParameter ;
         sh:message "A component parameter can only take the value of another component parameter." ;
     ] ;
+    sh:property [
+        sh:path [ sh:inversePath cm:controlsParameter ] ;
+        sh:maxCount 1 ;
+        sh:message "A component parameter has at most one component that controls it." ;
+    ] ;
+
+    # The component that controls a parameter gives it its value while the algorithm runs: it cannot be fixed
+    # nor take the value of another parameter
+    sh:sparql [
+        a sh:SPARQLConstraint ;
+        sh:message "{$this} is controlled by a component, so it can be neither fixed nor take the value of another parameter." ;
+        sh:select """
+            PREFIX cm: <https://w3id.org/ontologies-ULL/CO-META#>
+            SELECT $this
+            WHERE {
+                ?control cm:controlsParameter $this .
+                FILTER EXISTS { $this cm:hasFixedValue|cm:takesValueOf ?any }
+            }
+        """ ;
+    ] ;
 
     # A fixed value or the parameter it takes the value of already determine the value, so they exclude each other
     # and leave no room for a default value
@@ -145,16 +165,16 @@ cm:ParameterValueShape
         sh:message "A parameter value must state its value." ;
     ] ;
 
-    # A fixed parameter, or one that takes the value of another, cannot be given a value
+    # A fixed parameter, one that takes the value of another or one that a component controls cannot be given a value
     sh:sparql [
         a sh:SPARQLConstraint ;
-        sh:message "{$this} gives a value to {?parameter}, whose value is fixed or taken from another parameter." ;
+        sh:message "{$this} gives a value to {?parameter}, whose value is fixed, taken from another parameter or controlled by a component." ;
         sh:select """
             PREFIX cm: <https://w3id.org/ontologies-ULL/CO-META#>
             SELECT $this ?parameter
             WHERE {
                 $this cm:setsParameter ?parameter .
-                FILTER EXISTS { ?parameter cm:hasFixedValue|cm:takesValueOf ?any }
+                FILTER EXISTS { ?parameter cm:hasFixedValue|cm:takesValueOf|^cm:controlsParameter ?any }
             }
         """ ;
     ] ;

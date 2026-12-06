@@ -2,11 +2,8 @@ PREFIX cm: <https://w3id.org/ontologies-ULL/CO-META#>
 PREFIX t: <http://example.org/co-meta-test#>
 
 ASK {
-    t:temperature a cm:DataStructure ;
-        cm:hasShape cm:Scalar .
-    t:index cm:hasShape cm:Scalar ;
-        cm:hasInitialValue cm:One .
-    t:pheromones cm:hasValueDomain cm:NonNegativeReals ;
+    t:pheromones a cm:DataStructure ;
+        cm:hasValueDomain cm:NonNegativeReals ;
         cm:hasInitialValue cm:One .
     t:velocities cm:hasValueDomain cm:AnyReal ;
         cm:hasInitialValue cm:Zero .

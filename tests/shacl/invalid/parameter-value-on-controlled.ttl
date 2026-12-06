@@ -1,0 +1,28 @@
+# Expected: SHACL violation (ParameterValueShape).
+# A configuration cannot give a value to a parameter that a component controls.
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+@prefix CO-META: <https://w3id.org/ontologies-ULL/CO-META#> .
+@prefix t: <http://example.org/co-meta-test#> .
+
+<http://example.org/co-meta-test/parameter-value-on-controlled> a owl:Ontology ;
+    owl:imports <https://w3id.org/ontologies-ULL/CO-META> .
+
+t:temperature a owl:NamedIndividual , CO-META:ComponentParameter ;
+    CO-META:hasType CO-META:Temperature .
+t:acceptance a owl:NamedIndividual , CO-META:MetropolisAcceptanceComponent ;
+    CO-META:hasParameter t:temperature .
+t:current a owl:NamedIndividual , CO-META:RandomGenerationComponent ;
+    CO-META:hasCurrentOutput t:acceptance .
+t:candidate a owl:NamedIndividual , CO-META:RandomGenerationComponent ;
+    CO-META:hasCandidateOutput t:acceptance .
+t:max_temperature a owl:NamedIndividual , CO-META:ComponentParameter ;
+    CO-META:hasType CO-META:MaxTemperature .
+t:min_temperature a owl:NamedIndividual , CO-META:ComponentParameter ;
+    CO-META:hasType CO-META:MinTemperature .
+t:cooling a owl:NamedIndividual , CO-META:GeometricCoolingComponent ;
+    CO-META:hasParameter t:max_temperature , t:min_temperature ;
+    CO-META:controlsParameter t:temperature .
+t:value a owl:NamedIndividual , CO-META:ParameterValue ;
+    CO-META:setsParameter t:temperature ;
+    CO-META:hasValue 0.5 .

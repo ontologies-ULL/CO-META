@@ -70,6 +70,17 @@ CO-META:bindsQuantity rdf:type owl:ObjectProperty ,
                                  "liga magnitud"@es .
 
 
+###  https://w3id.org/ontologies-ULL/CO-META#controlsParameter
+CO-META:controlsParameter rdf:type owl:ObjectProperty ,
+                                   owl:InverseFunctionalProperty ;
+                          rdfs:domain CO-META:ParameterControlComponent ;
+                          rdfs:range CO-META:ComponentParameter ;
+                          rdfs:comment "Component parameter whose value the component changes while the algorithm runs (parameter control), e.g. the temperature of a Metropolis acceptance, lowered by a cooling schedule. The controlling component sets its value from the start, so a configuration does not give it one. A component parameter has at most one controlling component."@en ,
+                                       "Parámetro de componente cuyo valor cambia el componente mientras se ejecuta el algoritmo (control de parámetros), p. ej. la temperatura de una aceptación de Metropolis, que baja un programa de enfriamiento. El componente que lo controla le da valor desde el principio, así que una configuración no se lo da. Un parámetro de componente tiene como mucho un componente que lo controla."@es ;
+                          rdfs:label "controls parameter"@en ,
+                                     "controla el parámetro"@es .
+
+
 ###  https://w3id.org/ontologies-ULL/CO-META#hasBaseType
 CO-META:hasBaseType rdf:type owl:ObjectProperty ,
                              owl:FunctionalProperty ;
@@ -1210,6 +1221,15 @@ CO-META:AdaptiveNeighbourhoodComponent rdf:type owl:Class ;
                                                   "Adaptive Neighbourhood Component"@en .
 
 
+###  https://w3id.org/ontologies-ULL/CO-META#AdaptiveParameterControlComponent
+CO-META:AdaptiveParameterControlComponent rdf:type owl:Class ;
+                                          rdfs:subClassOf CO-META:ParameterControlComponent ;
+                                          rdfs:comment "Parameter control that changes the value from feedback of the search, such as whether the candidate improved the current solution (e.g. the neighbourhood change of a variable neighbourhood search)."@en ,
+                                                       "Control de parámetros que cambia el valor según información de la búsqueda, como si la candidata mejoró la solución actual (p. ej. el cambio de vecindario de una búsqueda de vecindario variable)."@es ;
+                                          rdfs:label "Adaptive Parameter Control Component"@en ,
+                                                     "Componente de control adaptativo de parámetros"@es .
+
+
 ###  https://w3id.org/ontologies-ULL/CO-META#AntConstructionComponent
 CO-META:AntConstructionComponent rdf:type owl:Class ;
                                  rdfs:subClassOf CO-META:ConstructionComponent ,
@@ -1591,6 +1611,15 @@ CO-META:DecisionVariable rdf:type owl:Class ;
                                     "Variable de decisión"@es .
 
 
+###  https://w3id.org/ontologies-ULL/CO-META#DeterministicParameterControlComponent
+CO-META:DeterministicParameterControlComponent rdf:type owl:Class ;
+                                               rdfs:subClassOf CO-META:ParameterControlComponent ;
+                                               rdfs:comment "Parameter control that changes the value by a fixed rule, without feedback from the search, usually as a function of the time or the iterations spent (e.g. a cooling schedule)."@en ,
+                                                            "Control de parámetros que cambia el valor según una regla fija, sin información de la búsqueda, normalmente en función del tiempo o de las iteraciones consumidas (p. ej. un programa de enfriamiento)."@es ;
+                                               rdfs:label "Deterministic Parameter Control Component"@en ,
+                                                          "Componente de control determinista de parámetros"@es .
+
+
 ###  https://w3id.org/ontologies-ULL/CO-META#DistinctSequenceShape
 CO-META:DistinctSequenceShape rdf:type owl:Class ;
                               owl:equivalentClass [ owl:intersectionOf ( CO-META:CollectionShape
@@ -1726,10 +1755,13 @@ CO-META:GenerationComponent rdf:type owl:Class ;
 
 ###  https://w3id.org/ontologies-ULL/CO-META#GeometricCoolingComponent
 CO-META:GeometricCoolingComponent rdf:type owl:Class ;
-                                  rdfs:subClassOf CO-META:DataHandlerComponent ,
+                                  rdfs:subClassOf CO-META:DeterministicParameterControlComponent ,
                                                   [ rdf:type owl:Restriction ;
-                                                    owl:onProperty CO-META:writesData ;
-                                                    owl:someValuesFrom CO-META:Temperature
+                                                    owl:onProperty CO-META:controlsParameter ;
+                                                    owl:someValuesFrom [ rdf:type owl:Restriction ;
+                                                                         owl:onProperty CO-META:hasType ;
+                                                                         owl:hasValue CO-META:Temperature
+                                                                       ]
                                                   ] ,
                                                   [ rdf:type owl:Restriction ;
                                                     owl:onProperty CO-META:hasParameter ;
@@ -1745,8 +1777,8 @@ CO-META:GeometricCoolingComponent rdf:type owl:Class ;
                                                                          owl:hasValue CO-META:MinTemperature
                                                                        ]
                                                   ] ;
-                                  rdfs:comment "Manejador de datos que reduce de forma geométrica la temperatura que escribe, desde la temperatura máxima al principio hasta la mínima cuando se agota el presupuesto de iteraciones del criterio de parada que lo contiene."@es ,
-                                               "Data handler that lowers the temperature it writes geometrically, from the maximum temperature at the start to the minimum one when the iteration budget of the enclosing stopping criterion is spent."@en ;
+                                  rdfs:comment "Control determinista (programa de enfriamiento) que reduce de forma geométrica la temperatura que controla, desde la temperatura máxima al principio hasta la mínima cuando se agota el presupuesto de iteraciones del criterio de parada que lo contiene."@es ,
+                                               "Deterministic parameter control (cooling schedule) that lowers geometrically the temperature it controls, from the maximum temperature at the start to the minimum one when the iteration budget of the enclosing stopping criterion is spent."@en ;
                                   rdfs:label "Componente de enfriamiento geométrico"@es ,
                                              "Geometric Cooling Component"@en .
 
@@ -2039,11 +2071,14 @@ CO-META:MetaheuristicComponent rdf:type owl:Class ;
 CO-META:MetropolisAcceptanceComponent rdf:type owl:Class ;
                                       rdfs:subClassOf CO-META:AcceptanceComponent ,
                                                       [ rdf:type owl:Restriction ;
-                                                        owl:onProperty CO-META:readsData ;
-                                                        owl:someValuesFrom CO-META:Temperature
+                                                        owl:onProperty CO-META:hasParameter ;
+                                                        owl:someValuesFrom [ rdf:type owl:Restriction ;
+                                                                             owl:onProperty CO-META:hasType ;
+                                                                             owl:hasValue CO-META:Temperature
+                                                                           ]
                                                       ] ;
-                                      rdfs:comment "Componente de aceptación que acepta una candidata peor con probabilidad exp(-d / T), donde d es el empeoramiento relativo (f_candidata - f_actual) / |f_actual| y T la temperatura que lee."@es ,
-                                                   "Acceptance component that accepts a worse candidate with probability exp(-d / T), where d is the relative degradation (f_candidate - f_current) / |f_current| and T the temperature it reads."@en ;
+                                      rdfs:comment "Componente de aceptación que acepta una candidata peor con probabilidad exp(-d / T), donde d es el empeoramiento relativo (f_candidata - f_actual) / |f_actual| y T su temperatura, que normalmente controla un programa de enfriamiento."@es ,
+                                                   "Acceptance component that accepts a worse candidate with probability exp(-d / T), where d is the relative degradation (f_candidate - f_current) / |f_current| and T its temperature, usually controlled by a cooling schedule."@en ;
                                       rdfs:label "Componente de aceptación de Metropolis"@es ,
                                                  "Metropolis Acceptance Component"@en .
 
@@ -2130,13 +2165,16 @@ CO-META:NeighbourhoodChangeComponent rdf:type owl:Class ;
                                                                             owl:hasValue CO-META:NeighbourhoodCount
                                                                           ]
                                                      ] ;
-                                     rdfs:subClassOf CO-META:DataHandlerComponent ,
+                                     rdfs:subClassOf CO-META:AdaptiveParameterControlComponent ,
                                                      [ rdf:type owl:Restriction ;
-                                                       owl:onProperty CO-META:writesData ;
-                                                       owl:someValuesFrom CO-META:NeighbourhoodIndex
+                                                       owl:onProperty CO-META:controlsParameter ;
+                                                       owl:someValuesFrom [ rdf:type owl:Restriction ;
+                                                                            owl:onProperty CO-META:hasType ;
+                                                                            owl:hasValue CO-META:NeighbourhoodIndex
+                                                                          ]
                                                      ] ;
-                                     rdfs:comment "Manejador de datos que reinicia a 1 el índice de vecindario que escribe cuando la candidata mejora la solución actual y lo incrementa en otro caso, volviendo a 1 tras su cota superior."@es ,
-                                                  "Data handler that resets the neighbourhood index it writes to 1 when the candidate improves the current solution and increases it otherwise, back to 1 after its upper bound."@en ;
+                                     rdfs:comment "Control adaptativo que pone a 1 el índice de vecindario que controla cuando la candidata mejora la solución actual y lo incrementa en otro caso, volviendo a 1 tras el número de vecindarios."@es ,
+                                                  "Adaptive parameter control that resets the neighbourhood index it controls to 1 when the candidate improves the current solution and increases it otherwise, back to 1 after the neighbourhood count."@en ;
                                      rdfs:label "Componente de cambio de vecindario"@es ,
                                                 "Neighbourhood Change Component"@en .
 
@@ -2148,55 +2186,6 @@ CO-META:NeighbourhoodComponent rdf:type owl:Class ;
                                             "Modification component that generates neighbouring solutions of a given solution by applying a move operator."@en ;
                                rdfs:label "Componente de vecindario"@es ,
                                           "Neighbourhood Component"@en .
-
-
-###  https://w3id.org/ontologies-ULL/CO-META#NeighbourhoodIndex
-CO-META:NeighbourhoodIndex rdf:type owl:Class ;
-                           rdfs:subClassOf CO-META:DataStructure ,
-                                           [ rdf:type owl:Restriction ;
-                                             owl:onProperty CO-META:hasShape ;
-                                             owl:hasValue CO-META:Scalar
-                                           ] ,
-                                           [ rdf:type owl:Restriction ;
-                                             owl:onProperty CO-META:hasValueDomain ;
-                                             owl:someValuesFrom [ rdf:type owl:Class ;
-                                                                  owl:intersectionOf ( [ rdf:type owl:Restriction ;
-                                                                                         owl:onProperty CO-META:hasBaseType ;
-                                                                                         owl:hasValue CO-META:Integers
-                                                                                       ]
-                                                                                       [ rdf:type owl:Restriction ;
-                                                                                         owl:onProperty CO-META:hasLowerBound ;
-                                                                                         owl:hasValue CO-META:One
-                                                                                       ]
-                                                                                       [ rdf:type owl:Restriction ;
-                                                                                         owl:onProperty CO-META:hasUpperBound ;
-                                                                                         owl:someValuesFrom [ rdf:type owl:Class ;
-                                                                                                              owl:intersectionOf ( CO-META:ParameterReference
-                                                                                                                                   [ rdf:type owl:Restriction ;
-                                                                                                                                     owl:onProperty CO-META:refersTo ;
-                                                                                                                                     owl:someValuesFrom [ rdf:type owl:Class ;
-                                                                                                                                                          owl:intersectionOf ( CO-META:ComponentParameter
-                                                                                                                                                                               [ rdf:type owl:Restriction ;
-                                                                                                                                                                                 owl:onProperty CO-META:hasType ;
-                                                                                                                                                                                 owl:hasValue CO-META:NeighbourhoodCount
-                                                                                                                                                                               ]
-                                                                                                                                                                             )
-                                                                                                                                                        ]
-                                                                                                                                   ]
-                                                                                                                                 )
-                                                                                                            ]
-                                                                                       ]
-                                                                                     )
-                                                                ]
-                                           ] ,
-                                           [ rdf:type owl:Restriction ;
-                                             owl:onProperty CO-META:hasInitialValue ;
-                                             owl:hasValue CO-META:One
-                                           ] ;
-                           rdfs:comment "Position of the neighbourhood in use among the neighbourhoods of a variable neighbourhood search, from 1 to the neighbourhood count."@en ,
-                                        "Posición del vecindario en uso entre los vecindarios de una búsqueda de vecindario variable, de 1 al número de vecindarios."@es ;
-                           rdfs:label "Neighbourhood Index"@en ,
-                                      "Índice de vecindario"@es .
 
 
 ###  https://w3id.org/ontologies-ULL/CO-META#NonDominatedSortingComponent
@@ -2256,6 +2245,15 @@ CO-META:Parameter rdf:type owl:Class ;
                                "Defines the structure of a parameter used by a component, such as its type and its valid range of values."@en ;
                   rdfs:label "Parameter"@en ,
                              "Parámetro"@es .
+
+
+###  https://w3id.org/ontologies-ULL/CO-META#ParameterControlComponent
+CO-META:ParameterControlComponent rdf:type owl:Class ;
+                                  rdfs:subClassOf CO-META:MetaheuristicComponent ;
+                                  rdfs:comment "Component that changes, while the algorithm runs, the value of a parameter of another component (parameter control), instead of keeping the value a configuration gives it."@en ,
+                                               "Componente que cambia, mientras se ejecuta el algoritmo, el valor de un parámetro de otro componente (control de parámetros), en lugar de mantener el valor que le da una configuración."@es ;
+                                  rdfs:label "Parameter Control Component"@en ,
+                                             "Componente de control de parámetros"@es .
 
 
 ###  https://w3id.org/ontologies-ULL/CO-META#ParameterReference
@@ -2879,11 +2877,14 @@ CO-META:SetVariable rdf:type owl:Class ;
 CO-META:ShakingComponent rdf:type owl:Class ;
                          rdfs:subClassOf CO-META:PerturbationComponent ,
                                          [ rdf:type owl:Restriction ;
-                                           owl:onProperty CO-META:readsData ;
-                                           owl:someValuesFrom CO-META:NeighbourhoodIndex
+                                           owl:onProperty CO-META:hasParameter ;
+                                           owl:someValuesFrom [ rdf:type owl:Restriction ;
+                                                                owl:onProperty CO-META:hasType ;
+                                                                owl:hasValue CO-META:NeighbourhoodIndex
+                                                              ]
                                          ] ;
-                         rdfs:comment "Componente de variación que aplica k movimientos aleatorios del vecindario que usa, donde k es el valor de la estructura de datos que lee (el vecindario actual de una búsqueda de vecindario variable)."@es ,
-                                      "Variation component that applies k random moves of the neighbourhood it uses, where k is the value of the data structure it reads (the current neighbourhood of a variable neighbourhood search)."@en ;
+                         rdfs:comment "Componente de variación que aplica k movimientos aleatorios del vecindario que usa, donde k es su índice de vecindario, que normalmente controla un cambio de vecindario (búsqueda de vecindario variable)."@es ,
+                                      "Variation component that applies k random moves of the neighbourhood it uses, where k is its neighbourhood index, usually controlled by a neighbourhood change (variable neighbourhood search)."@en ;
                          rdfs:label "Componente de agitación"@es ,
                                     "Shaking Component"@en .
 
@@ -3115,83 +3116,6 @@ CO-META:TabuListUpdateComponent rdf:type owl:Class ;
                                              "Memory update that keeps in the memory it writes the most recent solutions it receives, without repetitions and up to the storage size, discarding the oldest (the tabu list of a tabu search), and passes them on."@en ;
                                 rdfs:label "Componente de actualización de la lista tabú"@es ,
                                            "Tabu List Update Component"@en .
-
-
-###  https://w3id.org/ontologies-ULL/CO-META#Temperature
-CO-META:Temperature rdf:type owl:Class ;
-                    rdfs:subClassOf CO-META:DataStructure ,
-                                    [ rdf:type owl:Restriction ;
-                                      owl:onProperty CO-META:hasShape ;
-                                      owl:hasValue CO-META:Scalar
-                                    ] ,
-                                    [ rdf:type owl:Restriction ;
-                                      owl:onProperty CO-META:hasValueDomain ;
-                                      owl:someValuesFrom [ rdf:type owl:Class ;
-                                                           owl:intersectionOf ( [ rdf:type owl:Restriction ;
-                                                                                  owl:onProperty CO-META:hasBaseType ;
-                                                                                  owl:hasValue CO-META:Reals
-                                                                                ]
-                                                                                [ rdf:type owl:Restriction ;
-                                                                                  owl:onProperty CO-META:hasLowerBound ;
-                                                                                  owl:someValuesFrom [ rdf:type owl:Class ;
-                                                                                                       owl:intersectionOf ( CO-META:ParameterReference
-                                                                                                                            [ rdf:type owl:Restriction ;
-                                                                                                                              owl:onProperty CO-META:refersTo ;
-                                                                                                                              owl:someValuesFrom [ rdf:type owl:Class ;
-                                                                                                                                                   owl:intersectionOf ( CO-META:ComponentParameter
-                                                                                                                                                                        [ rdf:type owl:Restriction ;
-                                                                                                                                                                          owl:onProperty CO-META:hasType ;
-                                                                                                                                                                          owl:hasValue CO-META:MinTemperature
-                                                                                                                                                                        ]
-                                                                                                                                                                      )
-                                                                                                                                                 ]
-                                                                                                                            ]
-                                                                                                                          )
-                                                                                                     ]
-                                                                                ]
-                                                                                [ rdf:type owl:Restriction ;
-                                                                                  owl:onProperty CO-META:hasUpperBound ;
-                                                                                  owl:someValuesFrom [ rdf:type owl:Class ;
-                                                                                                       owl:intersectionOf ( CO-META:ParameterReference
-                                                                                                                            [ rdf:type owl:Restriction ;
-                                                                                                                              owl:onProperty CO-META:refersTo ;
-                                                                                                                              owl:someValuesFrom [ rdf:type owl:Class ;
-                                                                                                                                                   owl:intersectionOf ( CO-META:ComponentParameter
-                                                                                                                                                                        [ rdf:type owl:Restriction ;
-                                                                                                                                                                          owl:onProperty CO-META:hasType ;
-                                                                                                                                                                          owl:hasValue CO-META:MaxTemperature
-                                                                                                                                                                        ]
-                                                                                                                                                                      )
-                                                                                                                                                 ]
-                                                                                                                            ]
-                                                                                                                          )
-                                                                                                     ]
-                                                                                ]
-                                                                              )
-                                                         ]
-                                    ] ,
-                                    [ rdf:type owl:Restriction ;
-                                      owl:onProperty CO-META:hasInitialValue ;
-                                      owl:someValuesFrom [ rdf:type owl:Class ;
-                                                           owl:intersectionOf ( CO-META:ParameterReference
-                                                                                [ rdf:type owl:Restriction ;
-                                                                                  owl:onProperty CO-META:refersTo ;
-                                                                                  owl:someValuesFrom [ rdf:type owl:Class ;
-                                                                                                       owl:intersectionOf ( CO-META:ComponentParameter
-                                                                                                                            [ rdf:type owl:Restriction ;
-                                                                                                                              owl:onProperty CO-META:hasType ;
-                                                                                                                              owl:hasValue CO-META:MaxTemperature
-                                                                                                                            ]
-                                                                                                                          )
-                                                                                                     ]
-                                                                                ]
-                                                                              )
-                                                         ]
-                                    ] ;
-                    rdfs:comment "Temperature of a simulated annealing: it starts at the maximum temperature and is lowered towards the minimum one."@en ,
-                                 "Temperatura de un recocido simulado: empieza en la temperatura máxima y se va bajando hacia la mínima."@es ;
-                    rdfs:label "Temperature"@en ,
-                               "Temperatura"@es .
 
 
 ###  https://w3id.org/ontologies-ULL/CO-META#TournamentSelectionComponent
@@ -3782,6 +3706,17 @@ CO-META:NeighbourhoodCount rdf:type owl:NamedIndividual ,
                                       "Número de vecindarios"@es .
 
 
+###  https://w3id.org/ontologies-ULL/CO-META#NeighbourhoodIndex
+CO-META:NeighbourhoodIndex rdf:type owl:NamedIndividual ,
+                                    CO-META:Parameter ;
+                           CO-META:hasDefaultValue 1 ;
+                           CO-META:hasValueDomain CO-META:PositiveIntegers ;
+                           rdfs:comment "Index k of the neighbourhood of a variable neighbourhood search that a shaking uses: it applies k random moves. A neighbourhood change usually controls it."@en ,
+                                        "Índice k del vecindario de una búsqueda de vecindario variable que usa una agitación: aplica k movimientos aleatorios. Normalmente lo controla un cambio de vecindario."@es ;
+                           rdfs:label "Neighbourhood Index"@en ,
+                                      "Índice de vecindario"@es .
+
+
 ###  https://w3id.org/ontologies-ULL/CO-META#NoTrace
 CO-META:NoTrace rdf:type owl:NamedIndividual ,
                          CO-META:TraceLevel ;
@@ -4004,6 +3939,17 @@ CO-META:TargetValue rdf:type owl:NamedIndividual ,
                                  "Value of the (weighted) objective that, once reached by a feasible solution, stops the loop."@en ;
                     rdfs:label "Target Value"@en ,
                                "Valor objetivo"@es .
+
+
+###  https://w3id.org/ontologies-ULL/CO-META#Temperature
+CO-META:Temperature rdf:type owl:NamedIndividual ,
+                             CO-META:Parameter ;
+                    CO-META:hasDefaultValue "0.1"^^xsd:decimal ;
+                    CO-META:hasValueDomain CO-META:PositiveReals ;
+                    rdfs:comment "Temperature of a Metropolis acceptance: the higher, the likelier it accepts a worse candidate. It is a fraction of the current objective value, since the acceptance uses relative degradations. A cooling schedule usually controls it."@en ,
+                                 "Temperatura de una aceptación de Metropolis: cuanto más alta, más probable es que acepte una candidata peor. Es una fracción del valor actual del objetivo, ya que la aceptación usa empeoramientos relativos. Normalmente la controla un programa de enfriamiento."@es ;
+                    rdfs:label "Temperature"@en ,
+                               "Temperatura"@es .
 
 
 ###  https://w3id.org/ontologies-ULL/CO-META#Time

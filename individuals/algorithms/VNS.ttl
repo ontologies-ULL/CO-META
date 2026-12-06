@@ -19,7 +19,6 @@
 :VariableNeighbourhoodSearch rdf:type owl:NamedIndividual ,
                                       CO-META:Metaheuristic ;
                              CO-META:hasConstraintHandling CO-META:FeasibilityFirstHandling ;
-                             CO-META:hasDataStructure :neighbourhood ;
                              CO-META:hasStart :generate ;
                              rdfs:label "Búsqueda de vecindario variable"@es ,
                                         "Variable Neighbourhood Search"@en .
@@ -34,9 +33,9 @@
 ###  https://w3id.org/ontologies-ULL/CO-META/individuals/algorithms/VNS#change_neighbourhood
 :change_neighbourhood rdf:type owl:NamedIndividual ,
                                CO-META:NeighbourhoodChangeComponent ;
+                      CO-META:controlsParameter :parameter_neighbourhoodindex ;
                       CO-META:hasOutput :stop ;
-                      CO-META:hasParameter :parameter_neighbourhoodcount ;
-                      CO-META:writesData :neighbourhood .
+                      CO-META:hasParameter :parameter_neighbourhoodcount .
 
 
 ###  https://w3id.org/ontologies-ULL/CO-META/individuals/algorithms/VNS#generate
@@ -58,23 +57,6 @@
                                     CO-META:AdaptiveNeighbourhoodComponent .
 
 
-###  https://w3id.org/ontologies-ULL/CO-META/individuals/algorithms/VNS#neighbourhood
-:neighbourhood rdf:type owl:NamedIndividual ,
-                        CO-META:DataStructure ,
-                        CO-META:NeighbourhoodIndex ;
-               CO-META:hasInitialValue CO-META:One ;
-               CO-META:hasShape CO-META:Scalar ;
-               CO-META:hasValueDomain :neighbourhood_domain .
-
-
-###  https://w3id.org/ontologies-ULL/CO-META/individuals/algorithms/VNS#neighbourhood_domain
-:neighbourhood_domain rdf:type owl:NamedIndividual ,
-                               CO-META:ValueDomain ;
-                      CO-META:hasBaseType CO-META:Integers ;
-                      CO-META:hasLowerBound CO-META:One ;
-                      CO-META:hasUpperBound :parameter_neighbourhoodcount_reference .
-
-
 ###  https://w3id.org/ontologies-ULL/CO-META/individuals/algorithms/VNS#parameter_iterations
 :parameter_iterations rdf:type owl:NamedIndividual ,
                                CO-META:ComponentParameter ;
@@ -87,10 +69,10 @@
                               CO-META:hasType CO-META:NeighbourhoodCount .
 
 
-###  https://w3id.org/ontologies-ULL/CO-META/individuals/algorithms/VNS#parameter_neighbourhoodcount_reference
-:parameter_neighbourhoodcount_reference rdf:type owl:NamedIndividual ,
-                                                 CO-META:ParameterReference ;
-                                        CO-META:refersTo :parameter_neighbourhoodcount .
+###  https://w3id.org/ontologies-ULL/CO-META/individuals/algorithms/VNS#parameter_neighbourhoodindex
+:parameter_neighbourhoodindex rdf:type owl:NamedIndividual ,
+                                       CO-META:ComponentParameter ;
+                              CO-META:hasType CO-META:NeighbourhoodIndex .
 
 
 ###  https://w3id.org/ontologies-ULL/CO-META/individuals/algorithms/VNS#parameter_populationsize
@@ -104,7 +86,7 @@
 :perturbation rdf:type owl:NamedIndividual ,
                        CO-META:ShakingComponent ;
               CO-META:hasOutput :localsearch ;
-              CO-META:readsData :neighbourhood ;
+              CO-META:hasParameter :parameter_neighbourhoodindex ;
               CO-META:usesComponent :shaking_neighbourhood .
 
 
