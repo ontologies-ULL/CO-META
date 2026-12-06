@@ -1,6 +1,7 @@
 # Expected: consistent (and SHACL-conforming).
 # Algorithm data structures are sized independently of any problem: by the size of the
-# solution, by the value of a parameter of the algorithm, or both.
+# solution, by the value of a parameter of the algorithm, or both. A solution memory states neither
+# shape nor domain: its size is that of the memory update that writes it.
 @prefix owl: <http://www.w3.org/2002/07/owl#> .
 @prefix CO-META: <https://w3id.org/ontologies-ULL/CO-META#> .
 @prefix t: <http://example.org/co-meta-test#> .
@@ -35,3 +36,14 @@ t:archive a owl:NamedIndividual , CO-META:DataStructure ;
                        CO-META:isDistinct true ;
                        CO-META:hasLength [ a CO-META:ParameterReference ; CO-META:refersTo t:population_size ] ] ;
     CO-META:hasValueDomain [ a CO-META:ValueDomain ; CO-META:hasBaseType CO-META:Solutions ] .
+
+# Tabu list: a solution memory kept by the tabu list update that writes it
+t:storage_size a owl:NamedIndividual , CO-META:ComponentParameter ;
+    CO-META:hasType CO-META:StorageSize ;
+    CO-META:hasDefaultValue 10 .
+
+t:tabu_list a owl:NamedIndividual , CO-META:DataStructure , CO-META:SolutionMemory .
+
+t:tabu_list_update a owl:NamedIndividual , CO-META:TabuListUpdateComponent ;
+    CO-META:hasParameter t:storage_size ;
+    CO-META:writesData t:tabu_list .

@@ -1246,13 +1246,9 @@ CO-META:ArchiveUpdateComponent rdf:type owl:Class ;
                                                                       owl:hasValue CO-META:StorageSize
                                                                     ]
                                                ] ;
-                               rdfs:subClassOf CO-META:DataHandlerComponent ,
-                                               [ rdf:type owl:Restriction ;
-                                                 owl:onProperty CO-META:writesData ;
-                                                 owl:someValuesFrom CO-META:SolutionArchive
-                                               ] ;
-                               rdfs:comment "Manejador de datos que sustituye el contenido del archivo que escribe por las soluciones que recibe, y las deja pasar."@es ,
-                                            "Data handler that replaces the content of the archive it writes with the solutions it receives, and passes them on."@en ;
+                               rdfs:subClassOf CO-META:MemoryUpdateComponent ;
+                               rdfs:comment "Actualización de memoria que sustituye el contenido de la memoria que escribe por las soluciones que recibe, hasta el tamaño de almacenamiento (p. ej. el archivo externo de SPEA2), y las deja pasar."@es ,
+                                            "Memory update that replaces the content of the memory it writes with the solutions it receives, up to the storage size (e.g. the external archive of SPEA2), and passes them on."@en ;
                                rdfs:label "Componente de actualización del archivo"@es ,
                                           "Archive Update Component"@en .
 
@@ -2008,6 +2004,19 @@ CO-META:MemeticAlgorithm rdf:type owl:Class ;
                                       "Evolutionary algorithm that employs local search processes."@en ;
                          rdfs:label "Algoritmo memético"@es ,
                                     "Memetic Algorithm"@en .
+
+
+###  https://w3id.org/ontologies-ULL/CO-META#MemoryUpdateComponent
+CO-META:MemoryUpdateComponent rdf:type owl:Class ;
+                              rdfs:subClassOf CO-META:DataHandlerComponent ,
+                                              [ rdf:type owl:Restriction ;
+                                                owl:onProperty CO-META:writesData ;
+                                                owl:someValuesFrom CO-META:SolutionMemory
+                                              ] ;
+                              rdfs:comment "Data handler that stores the solutions it receives in the solution memory it writes, and passes them on. Each subclass states how the memory changes: which solutions it keeps and which it discards."@en ,
+                                           "Manejador de datos que guarda las soluciones que recibe en la memoria de soluciones que escribe, y las deja pasar. Cada subclase indica cómo cambia la memoria: qué soluciones conserva y cuáles descarta."@es ;
+                              rdfs:label "Memory Update Component"@en ,
+                                         "Componente de actualización de memoria"@es .
 
 
 ###  https://w3id.org/ontologies-ULL/CO-META#Metaheuristic
@@ -2973,50 +2982,13 @@ CO-META:SingleSolutionMetaheuristic rdf:type owl:Class ;
                                                "Single Solution Based Metaheuristic"@en .
 
 
-###  https://w3id.org/ontologies-ULL/CO-META#SolutionArchive
-CO-META:SolutionArchive rdf:type owl:Class ;
-                        rdfs:subClassOf CO-META:DataStructure ,
-                                        [ rdf:type owl:Restriction ;
-                                          owl:onProperty CO-META:hasShape ;
-                                          owl:someValuesFrom [ rdf:type owl:Class ;
-                                                               owl:intersectionOf ( CO-META:CollectionShape
-                                                                                    [ rdf:type owl:Restriction ;
-                                                                                      owl:onProperty CO-META:hasLength ;
-                                                                                      owl:someValuesFrom [ rdf:type owl:Class ;
-                                                                                                           owl:intersectionOf ( CO-META:ParameterReference
-                                                                                                                                [ rdf:type owl:Restriction ;
-                                                                                                                                  owl:onProperty CO-META:refersTo ;
-                                                                                                                                  owl:someValuesFrom [ rdf:type owl:Class ;
-                                                                                                                                                       owl:intersectionOf ( CO-META:ComponentParameter
-                                                                                                                                                                            [ rdf:type owl:Restriction ;
-                                                                                                                                                                              owl:onProperty CO-META:hasType ;
-                                                                                                                                                                              owl:hasValue CO-META:StorageSize
-                                                                                                                                                                            ]
-                                                                                                                                                                          )
-                                                                                                                                                     ]
-                                                                                                                                ]
-                                                                                                                              )
-                                                                                                         ]
-                                                                                    ]
-                                                                                    [ rdf:type owl:Restriction ;
-                                                                                      owl:onProperty CO-META:isOrdered ;
-                                                                                      owl:hasValue "false"^^xsd:boolean
-                                                                                    ]
-                                                                                    [ rdf:type owl:Restriction ;
-                                                                                      owl:onProperty CO-META:isDistinct ;
-                                                                                      owl:hasValue "true"^^xsd:boolean
-                                                                                    ]
-                                                                                  )
-                                                             ]
-                                        ] ,
-                                        [ rdf:type owl:Restriction ;
-                                          owl:onProperty CO-META:hasValueDomain ;
-                                          owl:hasValue CO-META:AnySolution
-                                        ] ;
-                        rdfs:comment "Set of solutions kept across iterations, without repetitions (e.g. the archive of SPEA2)."@en ,
-                                     "Conjunto de soluciones que se conserva entre iteraciones, sin repeticiones (p. ej. el archivo de SPEA2)."@es ;
-                        rdfs:label "Solution Archive"@en ,
-                                   "Archivo de soluciones"@es .
+###  https://w3id.org/ontologies-ULL/CO-META#SolutionMemory
+CO-META:SolutionMemory rdf:type owl:Class ;
+                       rdfs:subClassOf CO-META:DataStructure ;
+                       rdfs:comment "Solutions that the algorithm keeps across iterations and that several of its components share, such as the tabu list of a tabu search or the external archive of a multi-objective algorithm (adaptive memory). Which solutions it holds depends on the memory update component that writes it."@en ,
+                                    "Soluciones que el algoritmo conserva entre iteraciones y que comparten varios de sus componentes, como la lista tabú de una búsqueda tabú o el archivo externo de un algoritmo multiobjetivo (memoria adaptativa). Qué soluciones guarda depende del componente de actualización de memoria que la escribe."@es ;
+                       rdfs:label "Solution Memory"@en ,
+                                  "Memoria de soluciones"@es .
 
 
 ###  https://w3id.org/ontologies-ULL/CO-META#SolutionRecord
@@ -3075,8 +3047,8 @@ CO-META:StrengthFitnessComponent rdf:type owl:Class ;
 ###  https://w3id.org/ontologies-ULL/CO-META#SubtractionComponent
 CO-META:SubtractionComponent rdf:type owl:Class ;
                              rdfs:subClassOf CO-META:PopulationOperatorComponent ;
-                             rdfs:comment "Operador de población que elimina de su entrada las soluciones almacenadas en las estructuras de datos que lee (p. ej. una lista tabú)."@es ,
-                                          "Population operator that removes from its input the solutions stored in the data structures it reads (e.g. a tabu list)."@en ;
+                             rdfs:comment "Operador de población que elimina de su entrada las soluciones guardadas en las memorias de soluciones que lee (p. ej. una lista tabú)."@es ,
+                                          "Population operator that removes from its input the solutions stored in the solution memories it reads (e.g. a tabu list)."@en ;
                              rdfs:label "Componente de sustracción"@es ,
                                         "Subtraction Component"@en .
 
@@ -3129,59 +3101,9 @@ CO-META:TableShape rdf:type owl:Class ;
                               "Forma de tabla"@es .
 
 
-###  https://w3id.org/ontologies-ULL/CO-META#TabuList
-CO-META:TabuList rdf:type owl:Class ;
-                 rdfs:subClassOf CO-META:DataStructure ,
-                                 [ rdf:type owl:Restriction ;
-                                   owl:onProperty CO-META:hasShape ;
-                                   owl:someValuesFrom [ rdf:type owl:Class ;
-                                                        owl:intersectionOf ( CO-META:CollectionShape
-                                                                             [ rdf:type owl:Restriction ;
-                                                                               owl:onProperty CO-META:hasLength ;
-                                                                               owl:someValuesFrom [ rdf:type owl:Class ;
-                                                                                                    owl:intersectionOf ( CO-META:ParameterReference
-                                                                                                                         [ rdf:type owl:Restriction ;
-                                                                                                                           owl:onProperty CO-META:refersTo ;
-                                                                                                                           owl:someValuesFrom [ rdf:type owl:Class ;
-                                                                                                                                                owl:intersectionOf ( CO-META:ComponentParameter
-                                                                                                                                                                     [ rdf:type owl:Restriction ;
-                                                                                                                                                                       owl:onProperty CO-META:hasType ;
-                                                                                                                                                                       owl:hasValue CO-META:StorageSize
-                                                                                                                                                                     ]
-                                                                                                                                                                   )
-                                                                                                                                              ]
-                                                                                                                         ]
-                                                                                                                       )
-                                                                                                  ]
-                                                                             ]
-                                                                             [ rdf:type owl:Restriction ;
-                                                                               owl:onProperty CO-META:isOrdered ;
-                                                                               owl:hasValue "true"^^xsd:boolean
-                                                                             ]
-                                                                             [ rdf:type owl:Restriction ;
-                                                                               owl:onProperty CO-META:isDistinct ;
-                                                                               owl:hasValue "true"^^xsd:boolean
-                                                                             ]
-                                                                           )
-                                                      ]
-                                 ] ,
-                                 [ rdf:type owl:Restriction ;
-                                   owl:onProperty CO-META:hasValueDomain ;
-                                   owl:hasValue CO-META:AnySolution
-                                 ] ;
-                 rdfs:comment "Recently visited solutions, in the order they were visited and without repetitions, which a tabu search excludes from its candidates."@en ,
-                              "Soluciones visitadas recientemente, en el orden en que se visitaron y sin repeticiones, que una búsqueda tabú excluye de sus candidatas."@es ;
-                 rdfs:label "Tabu List"@en ,
-                            "Lista tabú"@es .
-
-
 ###  https://w3id.org/ontologies-ULL/CO-META#TabuListUpdateComponent
 CO-META:TabuListUpdateComponent rdf:type owl:Class ;
-                                rdfs:subClassOf CO-META:DataHandlerComponent ,
-                                                [ rdf:type owl:Restriction ;
-                                                  owl:onProperty CO-META:writesData ;
-                                                  owl:someValuesFrom CO-META:TabuList
-                                                ] ,
+                                rdfs:subClassOf CO-META:MemoryUpdateComponent ,
                                                 [ rdf:type owl:Restriction ;
                                                   owl:onProperty CO-META:hasParameter ;
                                                   owl:someValuesFrom [ rdf:type owl:Restriction ;
@@ -3189,8 +3111,8 @@ CO-META:TabuListUpdateComponent rdf:type owl:Class ;
                                                                        owl:hasValue CO-META:StorageSize
                                                                      ]
                                                 ] ;
-                                rdfs:comment "Manejador de datos que almacena las soluciones que recibe en la lista que escribe, descartando las más antiguas por encima del tamaño de almacenamiento, y las deja pasar."@es ,
-                                             "Data handler that stores the solutions it receives in the list it writes, discarding the oldest beyond the storage size, and passes them on."@en ;
+                                rdfs:comment "Actualización de memoria que conserva en la memoria que escribe las soluciones más recientes que recibe, sin repeticiones y hasta el tamaño de almacenamiento, descartando las más antiguas (la lista tabú de una búsqueda tabú), y las deja pasar."@es ,
+                                             "Memory update that keeps in the memory it writes the most recent solutions it receives, without repetitions and up to the storage size, discarding the oldest (the tabu list of a tabu search), and passes them on."@en ;
                                 rdfs:label "Componente de actualización de la lista tabú"@es ,
                                            "Tabu List Update Component"@en .
 
@@ -3355,8 +3277,8 @@ CO-META:TwoOptNeighbourhoodComponent rdf:type owl:Class ;
 ###  https://w3id.org/ontologies-ULL/CO-META#UnionComponent
 CO-META:UnionComponent rdf:type owl:Class ;
                        rdfs:subClassOf CO-META:PopulationOperatorComponent ;
-                       rdfs:comment "Operador de población que une, sin repeticiones, las poblaciones que recibe y las soluciones de las estructuras de datos que lee."@es ,
-                                    "Population operator that joins, without repetitions, the populations it receives and the solutions of the data structures it reads."@en ;
+                       rdfs:comment "Operador de población que une, sin repeticiones, las poblaciones que recibe y las soluciones de las memorias de soluciones que lee."@es ,
+                                    "Population operator that joins, without repetitions, the populations it receives and the solutions of the solution memories it reads."@en ;
                        rdfs:label "Componente de unión"@es ,
                                   "Union Component"@en .
 

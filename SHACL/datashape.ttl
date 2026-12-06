@@ -18,19 +18,19 @@ cm:DecisionVariableShape
         sh:message "A decision variable must state its shape (use cm:Scalar for single values)." ;
     ] .
 
+# A solution memory holds solutions and its size is that of the memory update that writes it:
+# it states neither shape nor value domain.
 cm:DataStructureShape
     a sh:NodeShape ;
     sh:targetClass cm:DataStructure ;
-    sh:property [
-        sh:path cm:hasShape ;
-        sh:minCount 1 ;
-        sh:message "A data structure must state its shape (use cm:Scalar for single values)." ;
-    ] ;
-    sh:property [
-        sh:path cm:hasValueDomain ;
-        sh:minCount 1 ;
-        sh:message "A data structure must state the domain of the values it stores." ;
-    ] .
+    sh:or (
+        [ sh:class cm:SolutionMemory ]
+        [
+            sh:property [ sh:path cm:hasShape ; sh:minCount 1 ] ;
+            sh:property [ sh:path cm:hasValueDomain ; sh:minCount 1 ] ;
+        ]
+    ) ;
+    sh:message "A data structure that is not a solution memory must state its shape (use cm:Scalar for single values) and the domain of the values it stores." .
 
 cm:CollectionShapeShape
     a sh:NodeShape ;
