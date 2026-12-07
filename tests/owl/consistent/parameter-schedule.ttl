@@ -1,0 +1,24 @@
+# Expected: consistent (and SHACL-conforming).
+# A linear schedule lowers the inertia factor of a velocity update (decreasing inertia weight).
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+@prefix CO-META: <https://w3id.org/ontologies-ULL/CO-META#> .
+@prefix t: <http://example.org/co-meta-test#> .
+
+<http://example.org/co-meta-test/parameter-schedule> a owl:Ontology ;
+    owl:imports <https://w3id.org/ontologies-ULL/CO-META> .
+
+t:inertia a owl:NamedIndividual , CO-META:ComponentParameter ;
+    CO-META:hasType CO-META:InertiaFactor .
+t:velocity a owl:NamedIndividual , CO-META:VelocityUpdateComponent ;
+    CO-META:hasParameter t:inertia .
+t:initial a owl:NamedIndividual , CO-META:ComponentParameter ;
+    CO-META:hasType CO-META:InitialValue ;
+    CO-META:hasDefaultValue "0.9"^^xsd:double .
+t:final a owl:NamedIndividual , CO-META:ComponentParameter ;
+    CO-META:hasType CO-META:FinalValue ;
+    CO-META:hasDefaultValue "0.4"^^xsd:double .
+t:schedule a owl:NamedIndividual , CO-META:LinearScheduleComponent ;
+    CO-META:hasParameter t:initial , t:final ;
+    CO-META:controlsParameter t:inertia ;
+    CO-META:hasOutput t:velocity .

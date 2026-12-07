@@ -1,5 +1,6 @@
 # Expected inferences: see parameter-control.rq.
-# A cooling schedule is a deterministic parameter control and a neighbourhood change an adaptive one;
+# Cooling schedules and linear and geometric schedules are deterministic parameter controls, and a
+# neighbourhood change an adaptive one;
 # whatever controls a parameter is a parameter control.
 @prefix owl: <http://www.w3.org/2002/07/owl#> .
 @prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
@@ -10,6 +11,8 @@
     owl:imports <https://w3id.org/ontologies-ULL/CO-META> .
 
 t:cooling a owl:NamedIndividual , CO-META:GeometricCoolingComponent .
+t:linear a owl:NamedIndividual , CO-META:LinearScheduleComponent .
+t:geometric a owl:NamedIndividual , CO-META:GeometricScheduleComponent .
 t:change a owl:NamedIndividual , CO-META:NeighbourhoodChangeComponent .
 t:index a owl:NamedIndividual , CO-META:ComponentParameter ;
     CO-META:hasType CO-META:NeighbourhoodIndex .

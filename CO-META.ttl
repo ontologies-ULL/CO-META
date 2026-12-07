@@ -1776,6 +1776,50 @@ CO-META:GeometricCoolingComponent rdf:type owl:Class ;
                                              "Geometric Cooling Component"@en .
 
 
+###  https://w3id.org/ontologies-ULL/CO-META#GeometricScheduleComponent
+CO-META:GeometricScheduleComponent rdf:type owl:Class ;
+                                   rdfs:subClassOf CO-META:DeterministicParameterControlComponent ,
+                                                   [ rdf:type owl:Restriction ;
+                                                     owl:onProperty CO-META:controlsParameter ;
+                                                     owl:someValuesFrom [ rdf:type owl:Restriction ;
+                                                                          owl:onProperty CO-META:hasType ;
+                                                                          owl:someValuesFrom [ rdf:type owl:Class ;
+                                                                                               owl:oneOf ( CO-META:BlendAlpha
+                                                                                                           CO-META:CrossoverProbability
+                                                                                                           CO-META:GlobalBestInfluence
+                                                                                                           CO-META:HeuristicInfluence
+                                                                                                           CO-META:InertiaFactor
+                                                                                                           CO-META:MutationProbability
+                                                                                                           CO-META:MutationStrength
+                                                                                                           CO-META:PersonalBestInfluence
+                                                                                                           CO-META:PheromoneEvaporation
+                                                                                                           CO-META:PheromoneInfluence
+                                                                                                           CO-META:RCLRandomness
+                                                                                                           CO-META:Temperature
+                                                                                                         )
+                                                                                             ]
+                                                                        ]
+                                                   ] ,
+                                                   [ rdf:type owl:Restriction ;
+                                                     owl:onProperty CO-META:hasParameter ;
+                                                     owl:someValuesFrom [ rdf:type owl:Restriction ;
+                                                                          owl:onProperty CO-META:hasType ;
+                                                                          owl:hasValue CO-META:FinalValue
+                                                                        ]
+                                                   ] ,
+                                                   [ rdf:type owl:Restriction ;
+                                                     owl:onProperty CO-META:hasParameter ;
+                                                     owl:someValuesFrom [ rdf:type owl:Restriction ;
+                                                                          owl:onProperty CO-META:hasType ;
+                                                                          owl:hasValue CO-META:InitialValue
+                                                                        ]
+                                                   ] ;
+                                   rdfs:comment "Control determinista que cambia de forma geométrica el parámetro que controla, desde su valor inicial al principio hasta su valor final cuando se agota el presupuesto del criterio de parada que lo contiene. Los dos valores deben ser positivos."@es ,
+                                                "Deterministic parameter control that changes geometrically the parameter it controls, from its initial value at the start to its final value when the budget of the enclosing stopping criterion is spent. Both values must be positive."@en ;
+                                   rdfs:label "Componente de programa geométrico"@es ,
+                                              "Geometric Schedule Component"@en .
+
+
 ###  https://w3id.org/ontologies-ULL/CO-META#GreedyRandomizedConstructionComponent
 CO-META:GreedyRandomizedConstructionComponent rdf:type owl:Class ;
                                               rdfs:subClassOf CO-META:ConstructionComponent ,
@@ -1879,6 +1923,50 @@ CO-META:KPointCrossoverComponent rdf:type owl:Class ;
                                               "Crossover component that splits the parents at k cut points and exchanges the resulting segments. It has a parameter for the number of cut points."@en ;
                                  rdfs:label "Componente de cruce de k puntos"@es ,
                                             "K-Point Crossover Component"@en .
+
+
+###  https://w3id.org/ontologies-ULL/CO-META#LinearScheduleComponent
+CO-META:LinearScheduleComponent rdf:type owl:Class ;
+                                rdfs:subClassOf CO-META:DeterministicParameterControlComponent ,
+                                                [ rdf:type owl:Restriction ;
+                                                  owl:onProperty CO-META:controlsParameter ;
+                                                  owl:someValuesFrom [ rdf:type owl:Restriction ;
+                                                                       owl:onProperty CO-META:hasType ;
+                                                                       owl:someValuesFrom [ rdf:type owl:Class ;
+                                                                                            owl:oneOf ( CO-META:BlendAlpha
+                                                                                                        CO-META:CrossoverProbability
+                                                                                                        CO-META:GlobalBestInfluence
+                                                                                                        CO-META:HeuristicInfluence
+                                                                                                        CO-META:InertiaFactor
+                                                                                                        CO-META:MutationProbability
+                                                                                                        CO-META:MutationStrength
+                                                                                                        CO-META:PersonalBestInfluence
+                                                                                                        CO-META:PheromoneEvaporation
+                                                                                                        CO-META:PheromoneInfluence
+                                                                                                        CO-META:RCLRandomness
+                                                                                                        CO-META:Temperature
+                                                                                                      )
+                                                                                          ]
+                                                                     ]
+                                                ] ,
+                                                [ rdf:type owl:Restriction ;
+                                                  owl:onProperty CO-META:hasParameter ;
+                                                  owl:someValuesFrom [ rdf:type owl:Restriction ;
+                                                                       owl:onProperty CO-META:hasType ;
+                                                                       owl:hasValue CO-META:FinalValue
+                                                                     ]
+                                                ] ,
+                                                [ rdf:type owl:Restriction ;
+                                                  owl:onProperty CO-META:hasParameter ;
+                                                  owl:someValuesFrom [ rdf:type owl:Restriction ;
+                                                                       owl:onProperty CO-META:hasType ;
+                                                                       owl:hasValue CO-META:InitialValue
+                                                                     ]
+                                                ] ;
+                                rdfs:comment "Control determinista que cambia de forma lineal el parámetro que controla, desde su valor inicial al principio hasta su valor final cuando se agota el presupuesto del criterio de parada que lo contiene (p. ej. el factor de inercia decreciente de un enjambre de partículas)."@es ,
+                                             "Deterministic parameter control that changes linearly the parameter it controls, from its initial value at the start to its final value when the budget of the enclosing stopping criterion is spent (e.g. the decreasing inertia factor of a particle swarm)."@en ;
+                                rdfs:label "Componente de programa lineal"@es ,
+                                           "Linear Schedule Component"@en .
 
 
 ###  https://w3id.org/ontologies-ULL/CO-META#LiteralValue
@@ -3418,6 +3506,16 @@ CO-META:FeasibilityFirstHandling rdf:type owl:NamedIndividual ,
                                             "Feasibility First"@en .
 
 
+###  https://w3id.org/ontologies-ULL/CO-META#FinalValue
+CO-META:FinalValue rdf:type owl:NamedIndividual ,
+                            CO-META:Parameter ;
+                   CO-META:hasValueDomain CO-META:AnyReal ;
+                   rdfs:comment "Value that a schedule gives the parameter it controls when the budget of the enclosing stopping criterion is spent."@en ,
+                                "Valor que da un programa al parámetro que controla cuando se agota el presupuesto del criterio de parada que lo contiene."@es ;
+                   rdfs:label "Final Value"@en ,
+                              "Valor final"@es .
+
+
 ###  https://w3id.org/ontologies-ULL/CO-META#GlobalBestInfluence
 CO-META:GlobalBestInfluence rdf:type owl:NamedIndividual ,
                                      CO-META:Parameter ;
@@ -3460,6 +3558,16 @@ CO-META:InitialPheromone rdf:type owl:NamedIndividual ,
                                       "Feromona inicial (tau0) en cada par de elementos del modelo de feromonas."@es ;
                          rdfs:label "Feromona inicial"@es ,
                                     "Initial Pheromone"@en .
+
+
+###  https://w3id.org/ontologies-ULL/CO-META#InitialValue
+CO-META:InitialValue rdf:type owl:NamedIndividual ,
+                              CO-META:Parameter ;
+                     CO-META:hasValueDomain CO-META:AnyReal ;
+                     rdfs:comment "Value that a schedule gives the parameter it controls at the start of the run."@en ,
+                                  "Valor que da un programa al parámetro que controla al empezar la ejecución."@es ;
+                     rdfs:label "Initial Value"@en ,
+                                "Valor inicial"@es .
 
 
 ###  https://w3id.org/ontologies-ULL/CO-META#InlineFormat
