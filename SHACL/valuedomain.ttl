@@ -35,20 +35,6 @@ cm:ValueDomainShape
                         (?lowerProperty = cm:hasExclusiveLowerBound || ?upperProperty = cm:hasExclusiveUpperBound)))
             }
         """ ;
-    ] ;
-
-    # Candidate solutions are not numbers, so they cannot be bounded
-    sh:sparql [
-        a sh:SPARQLConstraint ;
-        sh:message "Domain {$this} of solutions cannot have numeric bounds." ;
-        sh:select """
-            PREFIX cm: <https://w3id.org/ontologies-ULL/CO-META#>
-            SELECT $this
-            WHERE {
-                $this cm:hasBaseType cm:Solutions .
-                FILTER EXISTS { $this cm:hasLowerBound|cm:hasUpperBound|cm:hasExclusiveLowerBound|cm:hasExclusiveUpperBound ?bound }
-            }
-        """ ;
     ] .
 
 cm:LiteralValueShape

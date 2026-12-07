@@ -1273,11 +1273,10 @@ CO-META:BaseType rdf:type owl:Class ;
                                        owl:oneOf ( CO-META:Booleans
                                                    CO-META:Integers
                                                    CO-META:Reals
-                                                   CO-META:Solutions
                                                  )
                                      ] ;
-                 rdfs:comment "Set on which a value domain is based: booleans, integers, reals or candidate solutions."@en ,
-                              "Conjunto en el que se basa un dominio de valores: booleanos, enteros, reales o soluciones candidatas."@es ;
+                 rdfs:comment "Set on which a value domain is based: booleans, integers or reals."@en ,
+                              "Conjunto en el que se basa un dominio de valores: booleanos, enteros o reales."@es ;
                  rdfs:label "Base Type"@en ,
                             "Tipo base"@es .
 
@@ -3299,16 +3298,6 @@ CO-META:AnyReal rdf:type owl:NamedIndividual ,
                            "Cualquier real"@es .
 
 
-###  https://w3id.org/ontologies-ULL/CO-META#AnySolution
-CO-META:AnySolution rdf:type owl:NamedIndividual ,
-                             CO-META:ValueDomain ;
-                    CO-META:hasBaseType CO-META:Solutions ;
-                    rdfs:comment "Value domain of all candidate solutions of the problem being solved."@en ,
-                                 "Dominio de valores con todas las soluciones candidatas del problema que se resuelve."@es ;
-                    rdfs:label "Any Solution"@en ,
-                               "Cualquier solución"@es .
-
-
 ###  https://w3id.org/ontologies-ULL/CO-META#BinaryIntegers
 CO-META:BinaryIntegers rdf:type owl:NamedIndividual ,
                                 CO-META:ValueDomain ;
@@ -3790,15 +3779,6 @@ CO-META:SolutionSecondDimensionSize rdf:type owl:NamedIndividual ,
                                                "Tamaño de la segunda dimensión de la solución"@es .
 
 
-###  https://w3id.org/ontologies-ULL/CO-META#Solutions
-CO-META:Solutions rdf:type owl:NamedIndividual ,
-                           CO-META:BaseType ;
-                  rdfs:comment "Set of candidate solutions of the problem being solved. It is the base type of data structures that store solutions (e.g. archives or tabu lists)."@en ,
-                               "Conjunto de soluciones candidatas del problema que se resuelve. Es el tipo base de las estructuras de datos que almacenan soluciones (p. ej., archivos o listas tabú)."@es ;
-                  rdfs:label "Solutions"@en ,
-                             "Soluciones"@es .
-
-
 ###  https://w3id.org/ontologies-ULL/CO-META#StorageSize
 CO-META:StorageSize rdf:type owl:NamedIndividual ,
                              CO-META:Parameter ;
@@ -3950,7 +3930,6 @@ CO-META:Zero rdf:type owl:NamedIndividual ,
   owl:distinctMembers ( CO-META:Booleans
                         CO-META:Integers
                         CO-META:Reals
-                        CO-META:Solutions
                       )
 ] .
 
