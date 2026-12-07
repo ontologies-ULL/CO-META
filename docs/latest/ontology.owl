@@ -4493,6 +4493,18 @@
 
     <owl:Class rdf:about="https://w3id.org/ontologies-ULL/CO-META#SubtractionComponent">
         <rdfs:subClassOf rdf:resource="https://w3id.org/ontologies-ULL/CO-META#PopulationOperatorComponent"/>
+        <rdfs:subClassOf>
+            <owl:Restriction>
+                <owl:onProperty rdf:resource="https://w3id.org/ontologies-ULL/CO-META#readsData"/>
+                <owl:someValuesFrom rdf:resource="https://w3id.org/ontologies-ULL/CO-META#SolutionMemory"/>
+            </owl:Restriction>
+        </rdfs:subClassOf>
+        <rdfs:subClassOf>
+            <owl:Restriction>
+                <owl:onProperty rdf:resource="https://w3id.org/ontologies-ULL/CO-META#readsData"/>
+                <owl:allValuesFrom rdf:resource="https://w3id.org/ontologies-ULL/CO-META#SolutionMemory"/>
+            </owl:Restriction>
+        </rdfs:subClassOf>
         <rdfs:comment xml:lang="es">Operador de población que elimina de su entrada las soluciones guardadas en las memorias de soluciones que lee (p. ej. una lista tabú).</rdfs:comment>
         <rdfs:comment xml:lang="en">Population operator that removes from its input the solutions stored in the solution memories it reads (e.g. a tabu list).</rdfs:comment>
         <rdfs:label xml:lang="es">Componente de sustracción</rdfs:label>
@@ -4718,6 +4730,12 @@
 
     <owl:Class rdf:about="https://w3id.org/ontologies-ULL/CO-META#UnionComponent">
         <rdfs:subClassOf rdf:resource="https://w3id.org/ontologies-ULL/CO-META#PopulationOperatorComponent"/>
+        <rdfs:subClassOf>
+            <owl:Restriction>
+                <owl:onProperty rdf:resource="https://w3id.org/ontologies-ULL/CO-META#readsData"/>
+                <owl:allValuesFrom rdf:resource="https://w3id.org/ontologies-ULL/CO-META#SolutionMemory"/>
+            </owl:Restriction>
+        </rdfs:subClassOf>
         <rdfs:comment xml:lang="es">Operador de población que une, sin repeticiones, las poblaciones que recibe y las soluciones de las memorias de soluciones que lee.</rdfs:comment>
         <rdfs:comment xml:lang="en">Population operator that joins, without repetitions, the populations it receives and the solutions of the solution memories it reads.</rdfs:comment>
         <rdfs:label xml:lang="es">Componente de unión</rdfs:label>
