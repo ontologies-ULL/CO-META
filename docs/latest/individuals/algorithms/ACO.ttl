@@ -31,6 +31,7 @@
                                   CO-META:AntConstructionComponent ;
                          CO-META:hasOutput :evaporate_pheromones ;
                          CO-META:hasParameter :parameter_heuristic_influence ,
+                                              :parameter_initial_pheromone ,
                                               :parameter_pheromone_influence ,
                                               :parameter_populationsize ;
                          CO-META:readsData :pheromones .
@@ -62,6 +63,12 @@
 :parameter_heuristic_influence rdf:type owl:NamedIndividual ,
                                         CO-META:ComponentParameter ;
                                CO-META:hasType CO-META:HeuristicInfluence .
+
+
+###  https://w3id.org/ontologies-ULL/CO-META/individuals/algorithms/ACO#parameter_initial_pheromone
+:parameter_initial_pheromone rdf:type owl:NamedIndividual ,
+                                      CO-META:ComponentParameter ;
+                             CO-META:hasType CO-META:InitialPheromone .
 
 
 ###  https://w3id.org/ontologies-ULL/CO-META/individuals/algorithms/ACO#parameter_iterate_population_populationsize
@@ -106,17 +113,7 @@
 ###  https://w3id.org/ontologies-ULL/CO-META/individuals/algorithms/ACO#pheromones
 :pheromones rdf:type owl:NamedIndividual ,
                      CO-META:DataStructure ,
-                     CO-META:PheromoneMatrix ;
-            CO-META:hasInitialValue CO-META:One ;
-            CO-META:hasShape :pheromones_shape ;
-            CO-META:hasValueDomain CO-META:NonNegativeReals .
-
-
-###  https://w3id.org/ontologies-ULL/CO-META/individuals/algorithms/ACO#pheromones_shape
-:pheromones_shape rdf:type owl:NamedIndividual ,
-                           CO-META:MatrixShape ;
-                  CO-META:hasColumnCount CO-META:SolutionFirstDimensionSize ;
-                  CO-META:hasRowCount CO-META:SolutionFirstDimensionSize .
+                     CO-META:PheromoneModel .
 
 
 ###  https://w3id.org/ontologies-ULL/CO-META/individuals/algorithms/ACO#place_pheromones

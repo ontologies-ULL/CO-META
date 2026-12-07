@@ -19,10 +19,6 @@
 :ParticleSwarmOptimization rdf:type owl:NamedIndividual ,
                                     CO-META:Metaheuristic ;
                            CO-META:hasConstraintHandling CO-META:FeasibilityFirstHandling ;
-                           CO-META:hasDataStructure :archive_global_best ,
-                                                    :archive_local_best ,
-                                                    :velocities ;
-                           CO-META:hasResult :archive_global_best ;
                            CO-META:hasStart :generate_population ;
                            CO-META:supportsShape :solution_shape ;
                            rdfs:label "Optimización por enjambre de partículas"@es ,
@@ -32,38 +28,13 @@
 ###  https://w3id.org/ontologies-ULL/CO-META/individuals/algorithms/PSO#apply_velocity
 :apply_velocity rdf:type owl:NamedIndividual ,
                          CO-META:VelocityApplicationComponent ;
-                CO-META:hasOutput :update_local_best ;
-                CO-META:readsData :velocities .
-
-
-###  https://w3id.org/ontologies-ULL/CO-META/individuals/algorithms/PSO#archive_global_best
-:archive_global_best rdf:type owl:NamedIndividual ,
-                              CO-META:DataStructure ,
-                              CO-META:GlobalBest ;
-                     CO-META:hasShape CO-META:Scalar ;
-                     CO-META:hasValueDomain CO-META:AnySolution .
-
-
-###  https://w3id.org/ontologies-ULL/CO-META/individuals/algorithms/PSO#archive_local_best
-:archive_local_best rdf:type owl:NamedIndividual ,
-                             CO-META:DataStructure ,
-                             CO-META:PersonalBests ;
-                    CO-META:hasShape :archive_local_best_shape ;
-                    CO-META:hasValueDomain CO-META:AnySolution .
-
-
-###  https://w3id.org/ontologies-ULL/CO-META/individuals/algorithms/PSO#archive_local_best_shape
-:archive_local_best_shape rdf:type owl:NamedIndividual ,
-                                   CO-META:CollectionShape ;
-                          CO-META:hasLength :parameter_populationsize_reference ;
-                          CO-META:isDistinct "false"^^xsd:boolean ;
-                          CO-META:isOrdered "true"^^xsd:boolean .
+                CO-META:hasOutput :iterate_population .
 
 
 ###  https://w3id.org/ontologies-ULL/CO-META/individuals/algorithms/PSO#generate_population
 :generate_population rdf:type owl:NamedIndividual ,
                               CO-META:RandomGenerationComponent ;
-                     CO-META:hasOutput :store_local_best ;
+                     CO-META:hasOutputStart :stop ;
                      CO-META:hasParameter :parameter_populationsize .
 
 
@@ -120,12 +91,6 @@
                           CO-META:hasDefaultValue 30 .
 
 
-###  https://w3id.org/ontologies-ULL/CO-META/individuals/algorithms/PSO#parameter_populationsize_reference
-:parameter_populationsize_reference rdf:type owl:NamedIndividual ,
-                                             CO-META:ParameterReference ;
-                                    CO-META:refersTo :parameter_populationsize .
-
-
 ###  https://w3id.org/ontologies-ULL/CO-META/individuals/algorithms/PSO#solution_shape
 :solution_shape rdf:type owl:NamedIndividual ,
                          CO-META:CollectionShape ;
@@ -140,60 +105,13 @@
       CO-META:hasParameter :parameter_iterations .
 
 
-###  https://w3id.org/ontologies-ULL/CO-META/individuals/algorithms/PSO#store_global_best
-:store_global_best rdf:type owl:NamedIndividual ,
-                            CO-META:UpdateBestComponent ;
-                   CO-META:hasOutputStart :stop ;
-                   CO-META:writesData :archive_global_best .
-
-
-###  https://w3id.org/ontologies-ULL/CO-META/individuals/algorithms/PSO#store_local_best
-:store_local_best rdf:type owl:NamedIndividual ,
-                           CO-META:UpdateBestComponent ;
-                  CO-META:hasOutput :store_global_best ;
-                  CO-META:writesData :archive_local_best .
-
-
-###  https://w3id.org/ontologies-ULL/CO-META/individuals/algorithms/PSO#update_global_best
-:update_global_best rdf:type owl:NamedIndividual ,
-                             CO-META:UpdateBestComponent ;
-                    CO-META:hasOutput :iterate_population ;
-                    CO-META:writesData :archive_global_best .
-
-
-###  https://w3id.org/ontologies-ULL/CO-META/individuals/algorithms/PSO#update_local_best
-:update_local_best rdf:type owl:NamedIndividual ,
-                            CO-META:UpdateBestComponent ;
-                   CO-META:hasOutput :update_global_best ;
-                   CO-META:writesData :archive_local_best .
-
-
 ###  https://w3id.org/ontologies-ULL/CO-META/individuals/algorithms/PSO#update_velocity
 :update_velocity rdf:type owl:NamedIndividual ,
                           CO-META:VelocityUpdateComponent ;
                  CO-META:hasOutput :apply_velocity ;
                  CO-META:hasParameter :parameter_globalbestinfluence ,
                                       :parameter_inertiafactor ,
-                                      :parameter_personalbestinfluence ;
-                 CO-META:readsData :archive_global_best ,
-                                   :archive_local_best ;
-                 CO-META:writesData :velocities .
-
-
-###  https://w3id.org/ontologies-ULL/CO-META/individuals/algorithms/PSO#velocities
-:velocities rdf:type owl:NamedIndividual ,
-                     CO-META:DataStructure ,
-                     CO-META:VelocityMatrix ;
-            CO-META:hasInitialValue CO-META:Zero ;
-            CO-META:hasShape :velocities_shape ;
-            CO-META:hasValueDomain CO-META:AnyReal .
-
-
-###  https://w3id.org/ontologies-ULL/CO-META/individuals/algorithms/PSO#velocities_shape
-:velocities_shape rdf:type owl:NamedIndividual ,
-                           CO-META:MatrixShape ;
-                  CO-META:hasColumnCount CO-META:SolutionFirstDimensionSize ;
-                  CO-META:hasRowCount :parameter_populationsize_reference .
+                                      :parameter_personalbestinfluence .
 
 
 ###  Generated by the OWL API (version 4.5.29) https://github.com/owlcs/owlapi

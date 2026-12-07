@@ -17,7 +17,7 @@
 
 
 <!-- SCHEMA.ORG METADATA -->
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","url":"https://w3id.org/ontologies-ULL/CO-META","image":"http://vowl.visualdataweb.org/webvowl/#iri=https://w3id.org/ontologies-ULL/CO-META","name":"https://w3id.org/ontologies-ULL/CO-META", "headline":"This ontology provides a structured framework for the interoperability of data sources and applications in the context of combinatorial optimization metaheuristics.", "dateReleased":"Sat Dec 05 22:49:18 UTC 2026", "license":"http://creativecommons.org/licenses/by-nc-sa/4.0/", "author":[{"@type":"Person","name":"Eduardo Segredo (https://orcid.org/0000-0002-4085-4356)"},{"@type":"Person","name":"Gara Miranda Valladares (http://orcid.org/0000-0002-2181-0067)"},{"@type":"Person","name":"Iván Castilla Rodríguez (http://orcid.org/0000-0003-3933-2582)"},{"@type":"Person","name":"Miguel Luna García (http://orcid.org/0009-0006-6611-4360)"}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","url":"https://w3id.org/ontologies-ULL/CO-META","image":"http://vowl.visualdataweb.org/webvowl/#iri=https://w3id.org/ontologies-ULL/CO-META","name":"https://w3id.org/ontologies-ULL/CO-META", "headline":"This ontology provides a structured framework for the interoperability of data sources and applications in the context of combinatorial optimization metaheuristics.", "dateReleased":"Mon Dec 07 13:47:16 UTC 2026", "license":"http://creativecommons.org/licenses/by-nc-sa/4.0/", "author":[{"@type":"Person","name":"Eduardo Segredo (https://orcid.org/0000-0002-4085-4356)"},{"@type":"Person","name":"Gara Miranda Valladares (http://orcid.org/0000-0002-2181-0067)"},{"@type":"Person","name":"Iván Castilla Rodríguez (http://orcid.org/0000-0003-3933-2582)"},{"@type":"Person","name":"Miguel Luna García (http://orcid.org/0009-0006-6611-4360)"}]}</script>
 
 <script src="resources/jquery.js"></script> 
 <script src="resources/marked.min.js"></script> 
@@ -122,6 +122,10 @@ This ontology has the following classes and properties.</span>
    <li>
       <a href="#AdaptiveNeighbourhoodComponent"
          title="https://w3id.org/ontologies-ULL/CO-META#AdaptiveNeighbourhoodComponent">Adaptive Neighbourhood Component</a>
+   </li>
+   <li>
+      <a href="#AdaptiveParameterControlComponent"
+         title="https://w3id.org/ontologies-ULL/CO-META#AdaptiveParameterControlComponent">Adaptive Parameter Control Component</a>
    </li>
    <li>
       <a href="#AntConstructionComponent"
@@ -239,6 +243,10 @@ This ontology has the following classes and properties.</span>
          title="https://w3id.org/ontologies-ULL/CO-META#DecisionVariable">Decision Variable</a>
    </li>
    <li>
+      <a href="#DeterministicParameterControlComponent"
+         title="https://w3id.org/ontologies-ULL/CO-META#DeterministicParameterControlComponent">Deterministic Parameter Control Component</a>
+   </li>
+   <li>
       <a href="#DistinctSequenceShape"
          title="https://w3id.org/ontologies-ULL/CO-META#DistinctSequenceShape">Distinct Sequence Shape</a>
    </li>
@@ -283,8 +291,8 @@ This ontology has the following classes and properties.</span>
          title="https://w3id.org/ontologies-ULL/CO-META#GeometricCoolingComponent">Geometric Cooling Component</a>
    </li>
    <li>
-      <a href="#GlobalBest"
-         title="https://w3id.org/ontologies-ULL/CO-META#GlobalBest">Global Best</a>
+      <a href="#GeometricScheduleComponent"
+         title="https://w3id.org/ontologies-ULL/CO-META#GeometricScheduleComponent">Geometric Schedule Component</a>
    </li>
    <li>
       <a href="#GreedyRandomizedConstructionComponent"
@@ -317,6 +325,10 @@ This ontology has the following classes and properties.</span>
    <li>
       <a href="#KPointCrossoverComponent"
          title="https://w3id.org/ontologies-ULL/CO-META#KPointCrossoverComponent">K-Point Crossover Component</a>
+   </li>
+   <li>
+      <a href="#LinearScheduleComponent"
+         title="https://w3id.org/ontologies-ULL/CO-META#LinearScheduleComponent">Linear Schedule Component</a>
    </li>
    <li>
       <a href="#LiteralValue"
@@ -355,6 +367,10 @@ This ontology has the following classes and properties.</span>
          title="https://w3id.org/ontologies-ULL/CO-META#MemeticAlgorithm">Memetic Algorithm</a>
    </li>
    <li>
+      <a href="#MemoryUpdateComponent"
+         title="https://w3id.org/ontologies-ULL/CO-META#MemoryUpdateComponent">Memory Update Component</a>
+   </li>
+   <li>
       <a href="#Metaheuristic"
          title="https://w3id.org/ontologies-ULL/CO-META#Metaheuristic">Metaheuristic</a>
    </li>
@@ -369,6 +385,10 @@ This ontology has the following classes and properties.</span>
    <li>
       <a href="#MinimizationObjective"
          title="https://w3id.org/ontologies-ULL/CO-META#MinimizationObjective">Minimization Objective</a>
+   </li>
+   <li>
+      <a href="#ModelBasedConstructionComponent"
+         title="https://w3id.org/ontologies-ULL/CO-META#ModelBasedConstructionComponent">Model-Based Construction Component</a>
    </li>
    <li>
       <a href="#ModificationComponent"
@@ -399,10 +419,6 @@ This ontology has the following classes and properties.</span>
          title="https://w3id.org/ontologies-ULL/CO-META#NeighbourhoodComponent">Neighbourhood Component</a>
    </li>
    <li>
-      <a href="#NeighbourhoodIndex"
-         title="https://w3id.org/ontologies-ULL/CO-META#NeighbourhoodIndex">Neighbourhood Index</a>
-   </li>
-   <li>
       <a href="#NonDominatedSortingComponent"
          title="https://w3id.org/ontologies-ULL/CO-META#NonDominatedSortingComponent">Non-Dominated Sorting Component</a>
    </li>
@@ -423,6 +439,10 @@ This ontology has the following classes and properties.</span>
          title="https://w3id.org/ontologies-ULL/CO-META#Parameter">Parameter</a>
    </li>
    <li>
+      <a href="#ParameterControlComponent"
+         title="https://w3id.org/ontologies-ULL/CO-META#ParameterControlComponent">Parameter Control Component</a>
+   </li>
+   <li>
       <a href="#ParameterReference"
          title="https://w3id.org/ontologies-ULL/CO-META#ParameterReference">Parameter Reference</a>
    </li>
@@ -437,10 +457,6 @@ This ontology has the following classes and properties.</span>
    <li>
       <a href="#PermutationVariable"
          title="https://w3id.org/ontologies-ULL/CO-META#PermutationVariable">Permutation Variable</a>
-   </li>
-   <li>
-      <a href="#PersonalBests"
-         title="https://w3id.org/ontologies-ULL/CO-META#PersonalBests">Personal Bests</a>
    </li>
    <li>
       <a href="#PerturbationComponent"
@@ -459,8 +475,8 @@ This ontology has the following classes and properties.</span>
          title="https://w3id.org/ontologies-ULL/CO-META#PheromoneEvaporationComponent">Pheromone Evaporation Component</a>
    </li>
    <li>
-      <a href="#PheromoneMatrix"
-         title="https://w3id.org/ontologies-ULL/CO-META#PheromoneMatrix">Pheromone Matrix</a>
+      <a href="#PheromoneModel"
+         title="https://w3id.org/ontologies-ULL/CO-META#PheromoneModel">Pheromone Model</a>
    </li>
    <li>
       <a href="#PopulationBasedMetaheuristic"
@@ -481,6 +497,10 @@ This ontology has the following classes and properties.</span>
    <li>
       <a href="#PopulationOperatorComponent"
          title="https://w3id.org/ontologies-ULL/CO-META#PopulationOperatorComponent">Population Operator Component</a>
+   </li>
+   <li>
+      <a href="#ProbabilisticModel"
+         title="https://w3id.org/ontologies-ULL/CO-META#ProbabilisticModel">Probabilistic Model</a>
    </li>
    <li>
       <a href="#Problem" title="https://w3id.org/ontologies-ULL/CO-META#Problem">Problem</a>
@@ -585,8 +605,8 @@ This ontology has the following classes and properties.</span>
          title="https://w3id.org/ontologies-ULL/CO-META#SingleSolutionGenerationComponent">Single Solution Generation Component</a>
    </li>
    <li>
-      <a href="#SolutionArchive"
-         title="https://w3id.org/ontologies-ULL/CO-META#SolutionArchive">Solution Archive</a>
+      <a href="#SolutionMemory"
+         title="https://w3id.org/ontologies-ULL/CO-META#SolutionMemory">Solution Memory</a>
    </li>
    <li>
       <a href="#SolutionRecord"
@@ -621,16 +641,8 @@ This ontology has the following classes and properties.</span>
          title="https://w3id.org/ontologies-ULL/CO-META#TableShape">Table Shape</a>
    </li>
    <li>
-      <a href="#TabuList"
-         title="https://w3id.org/ontologies-ULL/CO-META#TabuList">Tabu List</a>
-   </li>
-   <li>
       <a href="#TabuListUpdateComponent"
          title="https://w3id.org/ontologies-ULL/CO-META#TabuListUpdateComponent">Tabu List Update Component</a>
-   </li>
-   <li>
-      <a href="#Temperature"
-         title="https://w3id.org/ontologies-ULL/CO-META#Temperature">Temperature</a>
    </li>
    <li>
       <a href="#TournamentSelectionComponent"
@@ -677,10 +689,6 @@ This ontology has the following classes and properties.</span>
          title="https://w3id.org/ontologies-ULL/CO-META#VelocityApplicationComponent">Velocity Application Component</a>
    </li>
    <li>
-      <a href="#VelocityMatrix"
-         title="https://w3id.org/ontologies-ULL/CO-META#VelocityMatrix">Velocity Matrix</a>
-   </li>
-   <li>
       <a href="#VelocityUpdateComponent"
          title="https://w3id.org/ontologies-ULL/CO-META#VelocityUpdateComponent">Velocity Update Component</a>
    </li>
@@ -690,6 +698,10 @@ This ontology has the following classes and properties.</span>
    <li>
       <a href="#bindsQuantity"
          title="https://w3id.org/ontologies-ULL/CO-META#bindsQuantity">binds quantity</a>
+   </li>
+   <li>
+      <a href="#controlsParameter"
+         title="https://w3id.org/ontologies-ULL/CO-META#controlsParameter">controls parameter</a>
    </li>
    <li>
       <a href="#hasBaseType"
@@ -770,10 +782,6 @@ This ontology has the following classes and properties.</span>
    <li>
       <a href="#hasHeuristic"
          title="https://w3id.org/ontologies-ULL/CO-META#hasHeuristic">has heuristic</a>
-   </li>
-   <li>
-      <a href="#hasInitialValue"
-         title="https://w3id.org/ontologies-ULL/CO-META#hasInitialValue">has initial value</a>
    </li>
    <li>
       <a href="#hasInput" title="https://w3id.org/ontologies-ULL/CO-META#hasInput">
@@ -1179,10 +1187,6 @@ This ontology has the following classes and properties.</span>
       <a href="#AnyReal" title="https://w3id.org/ontologies-ULL/CO-META#AnyReal">Any Real</a>
    </li>
    <li>
-      <a href="#AnySolution"
-         title="https://w3id.org/ontologies-ULL/CO-META#AnySolution">Any Solution</a>
-   </li>
-   <li>
       <a href="#BinaryIntegers"
          title="https://w3id.org/ontologies-ULL/CO-META#BinaryIntegers">Binary Integers</a>
    </li>
@@ -1229,6 +1233,10 @@ This ontology has the following classes and properties.</span>
          title="https://w3id.org/ontologies-ULL/CO-META#FeasibilityFirstHandling">Feasibility First</a>
    </li>
    <li>
+      <a href="#FinalValue"
+         title="https://w3id.org/ontologies-ULL/CO-META#FinalValue">Final Value</a>
+   </li>
+   <li>
       <a href="#GlobalBestInfluence"
          title="https://w3id.org/ontologies-ULL/CO-META#GlobalBestInfluence">Global Best Influence</a>
    </li>
@@ -1239,6 +1247,14 @@ This ontology has the following classes and properties.</span>
    <li>
       <a href="#InertiaFactor"
          title="https://w3id.org/ontologies-ULL/CO-META#InertiaFactor">Inertia Factor</a>
+   </li>
+   <li>
+      <a href="#InitialPheromone"
+         title="https://w3id.org/ontologies-ULL/CO-META#InitialPheromone">Initial Pheromone</a>
+   </li>
+   <li>
+      <a href="#InitialValue"
+         title="https://w3id.org/ontologies-ULL/CO-META#InitialValue">Initial Value</a>
    </li>
    <li>
       <a href="#InlineFormat"
@@ -1283,6 +1299,10 @@ This ontology has the following classes and properties.</span>
    <li>
       <a href="#NeighbourhoodCount"
          title="https://w3id.org/ontologies-ULL/CO-META#NeighbourhoodCount">Neighbourhood Count</a>
+   </li>
+   <li>
+      <a href="#NeighbourhoodIndex"
+         title="https://w3id.org/ontologies-ULL/CO-META#NeighbourhoodIndex">Neighbourhood Index</a>
    </li>
    <li>
       <a href="#NoTrace" title="https://w3id.org/ontologies-ULL/CO-META#NoTrace">No trace</a>
@@ -1356,16 +1376,16 @@ This ontology has the following classes and properties.</span>
          title="https://w3id.org/ontologies-ULL/CO-META#SolutionSecondDimensionSize">Solution Second Dimension Size</a>
    </li>
    <li>
-      <a href="#Solutions"
-         title="https://w3id.org/ontologies-ULL/CO-META#Solutions">Solutions</a>
-   </li>
-   <li>
       <a href="#StorageSize"
          title="https://w3id.org/ontologies-ULL/CO-META#StorageSize">Storage Size</a>
    </li>
    <li>
       <a href="#TargetValue"
          title="https://w3id.org/ontologies-ULL/CO-META#TargetValue">Target Value</a>
+   </li>
+   <li>
+      <a href="#Temperature"
+         title="https://w3id.org/ontologies-ULL/CO-META#Temperature">Temperature</a>
    </li>
    <li>
       <a href="#Time" title="https://w3id.org/ontologies-ULL/CO-META#Time">Time</a>
@@ -1404,6 +1424,7 @@ This section provides details for each class and property defined by CO-META.
   <li><a href="#AcceptanceComponent" title="https://w3id.org/ontologies-ULL/CO-META#AcceptanceComponent">Acceptance Component</a></li>
   <li><a href="#AdaptiveCrossoverComponent" title="https://w3id.org/ontologies-ULL/CO-META#AdaptiveCrossoverComponent">Adaptive Crossover Component</a></li>
   <li><a href="#AdaptiveNeighbourhoodComponent" title="https://w3id.org/ontologies-ULL/CO-META#AdaptiveNeighbourhoodComponent">Adaptive Neighbourhood Component</a></li>
+  <li><a href="#AdaptiveParameterControlComponent" title="https://w3id.org/ontologies-ULL/CO-META#AdaptiveParameterControlComponent">Adaptive Parameter Control Component</a></li>
   <li><a href="#AntConstructionComponent" title="https://w3id.org/ontologies-ULL/CO-META#AntConstructionComponent">Ant Construction Component</a></li>
   <li><a href="#ArchiveUpdateComponent" title="https://w3id.org/ontologies-ULL/CO-META#ArchiveUpdateComponent">Archive Update Component</a></li>
   <li><a href="#BaseType" title="https://w3id.org/ontologies-ULL/CO-META#BaseType">Base Type</a></li>
@@ -1433,6 +1454,7 @@ This section provides details for each class and property defined by CO-META.
   <li><a href="#DataShape" title="https://w3id.org/ontologies-ULL/CO-META#DataShape">Data Shape</a></li>
   <li><a href="#DataStructure" title="https://w3id.org/ontologies-ULL/CO-META#DataStructure">Data Structure</a></li>
   <li><a href="#DecisionVariable" title="https://w3id.org/ontologies-ULL/CO-META#DecisionVariable">Decision Variable</a></li>
+  <li><a href="#DeterministicParameterControlComponent" title="https://w3id.org/ontologies-ULL/CO-META#DeterministicParameterControlComponent">Deterministic Parameter Control Component</a></li>
   <li><a href="#DistinctSequenceShape" title="https://w3id.org/ontologies-ULL/CO-META#DistinctSequenceShape">Distinct Sequence Shape</a></li>
   <li><a href="#DiversityPreservationComponent" title="https://w3id.org/ontologies-ULL/CO-META#DiversityPreservationComponent">Diversity Preservation Component</a></li>
   <li><a href="#ElementChangeNeighbourhoodComponent" title="https://w3id.org/ontologies-ULL/CO-META#ElementChangeNeighbourhoodComponent">Element Change Neighbourhood Component</a></li>
@@ -1444,7 +1466,7 @@ This section provides details for each class and property defined by CO-META.
   <li><a href="#GaussianMutationComponent" title="https://w3id.org/ontologies-ULL/CO-META#GaussianMutationComponent">Gaussian Mutation Component</a></li>
   <li><a href="#GenerationComponent" title="https://w3id.org/ontologies-ULL/CO-META#GenerationComponent">Generation Component</a></li>
   <li><a href="#GeometricCoolingComponent" title="https://w3id.org/ontologies-ULL/CO-META#GeometricCoolingComponent">Geometric Cooling Component</a></li>
-  <li><a href="#GlobalBest" title="https://w3id.org/ontologies-ULL/CO-META#GlobalBest">Global Best</a></li>
+  <li><a href="#GeometricScheduleComponent" title="https://w3id.org/ontologies-ULL/CO-META#GeometricScheduleComponent">Geometric Schedule Component</a></li>
   <li><a href="#GreedyRandomizedConstructionComponent" title="https://w3id.org/ontologies-ULL/CO-META#GreedyRandomizedConstructionComponent">Greedy Randomized Construction Component</a></li>
   <li><a href="#GreedyRepairComponent" title="https://w3id.org/ontologies-ULL/CO-META#GreedyRepairComponent">Greedy Repair Component</a></li>
   <li><a href="#HeuristicInformation" title="https://w3id.org/ontologies-ULL/CO-META#HeuristicInformation">Heuristic Information</a></li>
@@ -1453,6 +1475,7 @@ This section provides details for each class and property defined by CO-META.
   <li><a href="#InsertionNeighbourhoodComponent" title="https://w3id.org/ontologies-ULL/CO-META#InsertionNeighbourhoodComponent">Insertion Neighbourhood Component</a></li>
   <li><a href="#IterativeSelectionComponent" title="https://w3id.org/ontologies-ULL/CO-META#IterativeSelectionComponent">Iterative Selection Component</a></li>
   <li><a href="#KPointCrossoverComponent" title="https://w3id.org/ontologies-ULL/CO-META#KPointCrossoverComponent">K-Point Crossover Component</a></li>
+  <li><a href="#LinearScheduleComponent" title="https://w3id.org/ontologies-ULL/CO-META#LinearScheduleComponent">Linear Schedule Component</a></li>
   <li><a href="#LiteralValue" title="https://w3id.org/ontologies-ULL/CO-META#LiteralValue">Literal Value</a></li>
   <li><a href="#LocalSearchComponent" title="https://w3id.org/ontologies-ULL/CO-META#LocalSearchComponent">Local Search Component</a></li>
   <li><a href="#LocalSearchMetaheuristic" title="https://w3id.org/ontologies-ULL/CO-META#LocalSearchMetaheuristic">Local Search Metaheuristic</a></li>
@@ -1462,10 +1485,12 @@ This section provides details for each class and property defined by CO-META.
   <li><a href="#MatrixVariable" title="https://w3id.org/ontologies-ULL/CO-META#MatrixVariable">Matrix Variable</a></li>
   <li><a href="#MaximizationObjective" title="https://w3id.org/ontologies-ULL/CO-META#MaximizationObjective">Maximization Objective</a></li>
   <li><a href="#MemeticAlgorithm" title="https://w3id.org/ontologies-ULL/CO-META#MemeticAlgorithm">Memetic Algorithm</a></li>
+  <li><a href="#MemoryUpdateComponent" title="https://w3id.org/ontologies-ULL/CO-META#MemoryUpdateComponent">Memory Update Component</a></li>
   <li><a href="#Metaheuristic" title="https://w3id.org/ontologies-ULL/CO-META#Metaheuristic">Metaheuristic</a></li>
   <li><a href="#MetaheuristicComponent" title="https://w3id.org/ontologies-ULL/CO-META#MetaheuristicComponent">Metaheuristic Component</a></li>
   <li><a href="#MetropolisAcceptanceComponent" title="https://w3id.org/ontologies-ULL/CO-META#MetropolisAcceptanceComponent">Metropolis Acceptance Component</a></li>
   <li><a href="#MinimizationObjective" title="https://w3id.org/ontologies-ULL/CO-META#MinimizationObjective">Minimization Objective</a></li>
+  <li><a href="#ModelBasedConstructionComponent" title="https://w3id.org/ontologies-ULL/CO-META#ModelBasedConstructionComponent">Model-Based Construction Component</a></li>
   <li><a href="#ModificationComponent" title="https://w3id.org/ontologies-ULL/CO-META#ModificationComponent">Modification Component</a></li>
   <li><a href="#MultiobjectiveComponent" title="https://w3id.org/ontologies-ULL/CO-META#MultiobjectiveComponent">Multiobjective Component</a></li>
   <li><a href="#MultiSetShape" title="https://w3id.org/ontologies-ULL/CO-META#MultiSetShape">Multiset Shape</a></li>
@@ -1473,27 +1498,27 @@ This section provides details for each class and property defined by CO-META.
   <li><a href="#NearestNeighbourDensityComponent" title="https://w3id.org/ontologies-ULL/CO-META#NearestNeighbourDensityComponent">Nearest Neighbour Density Component</a></li>
   <li><a href="#NeighbourhoodChangeComponent" title="https://w3id.org/ontologies-ULL/CO-META#NeighbourhoodChangeComponent">Neighbourhood Change Component</a></li>
   <li><a href="#NeighbourhoodComponent" title="https://w3id.org/ontologies-ULL/CO-META#NeighbourhoodComponent">Neighbourhood Component</a></li>
-  <li><a href="#NeighbourhoodIndex" title="https://w3id.org/ontologies-ULL/CO-META#NeighbourhoodIndex">Neighbourhood Index</a></li>
   <li><a href="#NonDominatedSortingComponent" title="https://w3id.org/ontologies-ULL/CO-META#NonDominatedSortingComponent">Non-Dominated Sorting Component</a></li>
   <li><a href="#Objective" title="https://w3id.org/ontologies-ULL/CO-META#Objective">Objective</a></li>
   <li><a href="#ObjectiveValue" title="https://w3id.org/ontologies-ULL/CO-META#ObjectiveValue">Objective Value</a></li>
   <li><a href="#OrderCrossoverComponent" title="https://w3id.org/ontologies-ULL/CO-META#OrderCrossoverComponent">Order Crossover Component</a></li>
   <li><a href="#Parameter" title="https://w3id.org/ontologies-ULL/CO-META#Parameter">Parameter</a></li>
+  <li><a href="#ParameterControlComponent" title="https://w3id.org/ontologies-ULL/CO-META#ParameterControlComponent">Parameter Control Component</a></li>
   <li><a href="#ParameterReference" title="https://w3id.org/ontologies-ULL/CO-META#ParameterReference">Parameter Reference</a></li>
   <li><a href="#ParameterValue" title="https://w3id.org/ontologies-ULL/CO-META#ParameterValue">Parameter Value</a></li>
   <li><a href="#PartiallyMappedCrossoverComponent" title="https://w3id.org/ontologies-ULL/CO-META#PartiallyMappedCrossoverComponent">Partially Mapped Crossover Component</a></li>
   <li><a href="#PermutationVariable" title="https://w3id.org/ontologies-ULL/CO-META#PermutationVariable">Permutation Variable</a></li>
-  <li><a href="#PersonalBests" title="https://w3id.org/ontologies-ULL/CO-META#PersonalBests">Personal Bests</a></li>
   <li><a href="#PerturbationComponent" title="https://w3id.org/ontologies-ULL/CO-META#PerturbationComponent">Perturbation Component</a></li>
   <li><a href="#PerturbativeMetaheuristic" title="https://w3id.org/ontologies-ULL/CO-META#PerturbativeMetaheuristic">Perturbative Metaheuristic</a></li>
   <li><a href="#PheromoneDepositComponent" title="https://w3id.org/ontologies-ULL/CO-META#PheromoneDepositComponent">Pheromone Deposit Component</a></li>
   <li><a href="#PheromoneEvaporationComponent" title="https://w3id.org/ontologies-ULL/CO-META#PheromoneEvaporationComponent">Pheromone Evaporation Component</a></li>
-  <li><a href="#PheromoneMatrix" title="https://w3id.org/ontologies-ULL/CO-META#PheromoneMatrix">Pheromone Matrix</a></li>
+  <li><a href="#PheromoneModel" title="https://w3id.org/ontologies-ULL/CO-META#PheromoneModel">Pheromone Model</a></li>
   <li><a href="#PopulationBasedMetaheuristic" title="https://w3id.org/ontologies-ULL/CO-META#PopulationBasedMetaheuristic">Population Based Metaheuristic</a></li>
   <li><a href="#PopulationConstructionComponent" title="https://w3id.org/ontologies-ULL/CO-META#PopulationConstructionComponent">Population Construction Component</a></li>
   <li><a href="#PopulationGenerationComponent" title="https://w3id.org/ontologies-ULL/CO-META#PopulationGenerationComponent">Population Generation Component</a></li>
   <li><a href="#PopulationModifierComponent" title="https://w3id.org/ontologies-ULL/CO-META#PopulationModifierComponent">Population Modifier Component</a></li>
   <li><a href="#PopulationOperatorComponent" title="https://w3id.org/ontologies-ULL/CO-META#PopulationOperatorComponent">Population Operator Component</a></li>
+  <li><a href="#ProbabilisticModel" title="https://w3id.org/ontologies-ULL/CO-META#ProbabilisticModel">Probabilistic Model</a></li>
   <li><a href="#Problem" title="https://w3id.org/ontologies-ULL/CO-META#Problem">Problem</a></li>
   <li><a href="#ProblemData" title="https://w3id.org/ontologies-ULL/CO-META#ProblemData">Problem Data</a></li>
   <li><a href="#ProblemElement" title="https://w3id.org/ontologies-ULL/CO-META#ProblemElement">Problem Element</a></li>
@@ -1520,7 +1545,7 @@ This section provides details for each class and property defined by CO-META.
   <li><a href="#SingleSolutionMetaheuristic" title="https://w3id.org/ontologies-ULL/CO-META#SingleSolutionMetaheuristic">Single Solution Based Metaheuristic</a></li>
   <li><a href="#SingleSolutionConstructionComponent" title="https://w3id.org/ontologies-ULL/CO-META#SingleSolutionConstructionComponent">Single Solution Construction Component</a></li>
   <li><a href="#SingleSolutionGenerationComponent" title="https://w3id.org/ontologies-ULL/CO-META#SingleSolutionGenerationComponent">Single Solution Generation Component</a></li>
-  <li><a href="#SolutionArchive" title="https://w3id.org/ontologies-ULL/CO-META#SolutionArchive">Solution Archive</a></li>
+  <li><a href="#SolutionMemory" title="https://w3id.org/ontologies-ULL/CO-META#SolutionMemory">Solution Memory</a></li>
   <li><a href="#SolutionRecord" title="https://w3id.org/ontologies-ULL/CO-META#SolutionRecord">Solution Record</a></li>
   <li><a href="#SolutionSizeReference" title="https://w3id.org/ontologies-ULL/CO-META#SolutionSizeReference">Solution Size Reference</a></li>
   <li><a href="#StoppingCriterionComponent" title="https://w3id.org/ontologies-ULL/CO-META#StoppingCriterionComponent">Stopping Criterion Component</a></li>
@@ -1529,9 +1554,7 @@ This section provides details for each class and property defined by CO-META.
   <li><a href="#SwapNeighbourhoodComponent" title="https://w3id.org/ontologies-ULL/CO-META#SwapNeighbourhoodComponent">Swap Neighbourhood Component</a></li>
   <li><a href="#TableData" title="https://w3id.org/ontologies-ULL/CO-META#TableData">Table Data</a></li>
   <li><a href="#TableShape" title="https://w3id.org/ontologies-ULL/CO-META#TableShape">Table Shape</a></li>
-  <li><a href="#TabuList" title="https://w3id.org/ontologies-ULL/CO-META#TabuList">Tabu List</a></li>
   <li><a href="#TabuListUpdateComponent" title="https://w3id.org/ontologies-ULL/CO-META#TabuListUpdateComponent">Tabu List Update Component</a></li>
-  <li><a href="#Temperature" title="https://w3id.org/ontologies-ULL/CO-META#Temperature">Temperature</a></li>
   <li><a href="#TournamentSelectionComponent" title="https://w3id.org/ontologies-ULL/CO-META#TournamentSelectionComponent">Tournament Selection Component</a></li>
   <li><a href="#TraceLevel" title="https://w3id.org/ontologies-ULL/CO-META#TraceLevel">Trace Level</a></li>
   <li><a href="#TransitionHeuristic" title="https://w3id.org/ontologies-ULL/CO-META#TransitionHeuristic">Transition Heuristic</a></li>
@@ -1543,7 +1566,6 @@ This section provides details for each class and property defined by CO-META.
   <li><a href="#ValueSpecification" title="https://w3id.org/ontologies-ULL/CO-META#ValueSpecification">Value Specification</a></li>
   <li><a href="#VariationComponent" title="https://w3id.org/ontologies-ULL/CO-META#VariationComponent">Variation Component</a></li>
   <li><a href="#VelocityApplicationComponent" title="https://w3id.org/ontologies-ULL/CO-META#VelocityApplicationComponent">Velocity Application Component</a></li>
-  <li><a href="#VelocityMatrix" title="https://w3id.org/ontologies-ULL/CO-META#VelocityMatrix">Velocity Matrix</a></li>
   <li><a href="#VelocityUpdateComponent" title="https://w3id.org/ontologies-ULL/CO-META#VelocityUpdateComponent">Velocity Update Component</a></li>
  </ul>
  <div class="entity" id="TwoOptNeighbourhoodComponent">
@@ -1612,18 +1634,39 @@ This section provides details for each class and property defined by CO-META.
    </dd>
   </dl>
  </div>
- <div class="entity" id="AntConstructionComponent">
-  <h3>Ant Construction Component<sup class="type-c" title="class">c</sup> <span class="backlink"> back to <a href="#toc">ToC</a> or <a href="#classes">Class ToC</a> </span></h3>
-  <p><strong>IRI:</strong> https://w3id.org/ontologies-ULL/CO-META#AntConstructionComponent</p>
+ <div class="entity" id="AdaptiveParameterControlComponent">
+  <h3>Adaptive Parameter Control Component<sup class="type-c" title="class">c</sup> <span class="backlink"> back to <a href="#toc">ToC</a> or <a href="#classes">Class ToC</a> </span></h3>
+  <p><strong>IRI:</strong> https://w3id.org/ontologies-ULL/CO-META#AdaptiveParameterControlComponent</p>
   <div class="comment">
-   <span class="markdown">Construction component that builds each solution by choosing the next element with probability proportional to pheromone^alpha · heuristic^beta, where the pheromones are the matrix the component reads, and alpha and beta its pheromone and heuristic influence parameters.</span>
+   <span class="markdown">Parameter control that changes the value from feedback of the search, such as whether the candidate improved the current solution (e.g. the neighbourhood change of a variable neighbourhood search).</span>
   </div>
   <dl class="description">
    <dt>
     has super-classes
    </dt>
    <dd>
-    <a href="#ConstructionComponent" title="https://w3id.org/ontologies-ULL/CO-META#ConstructionComponent">Construction Component</a> <sup class="type-c" title="class">c</sup>
+    <a href="#ParameterControlComponent" title="https://w3id.org/ontologies-ULL/CO-META#ParameterControlComponent">Parameter Control Component</a> <sup class="type-c" title="class">c</sup>
+   </dd>
+   <dt>
+    has sub-classes
+   </dt>
+   <dd>
+    <a href="#NeighbourhoodChangeComponent" title="https://w3id.org/ontologies-ULL/CO-META#NeighbourhoodChangeComponent">Neighbourhood Change Component</a> <sup class="type-c" title="class">c</sup>
+   </dd>
+  </dl>
+ </div>
+ <div class="entity" id="AntConstructionComponent">
+  <h3>Ant Construction Component<sup class="type-c" title="class">c</sup> <span class="backlink"> back to <a href="#toc">ToC</a> or <a href="#classes">Class ToC</a> </span></h3>
+  <p><strong>IRI:</strong> https://w3id.org/ontologies-ULL/CO-META#AntConstructionComponent</p>
+  <div class="comment">
+   <span class="markdown">Model-based construction of ant colony optimization: it builds each solution by choosing the next element with probability proportional to pheromone^alpha · heuristic^beta, where the pheromones are the pheromone model the component reads, which it initializes with the initial pheromone (tau0), and alpha and beta are its pheromone and heuristic influence parameters.</span>
+  </div>
+  <dl class="description">
+   <dt>
+    has super-classes
+   </dt>
+   <dd>
+    <a href="#ModelBasedConstructionComponent" title="https://w3id.org/ontologies-ULL/CO-META#ModelBasedConstructionComponent">Model-Based Construction Component</a> <sup class="type-c" title="class">c</sup>
    </dd>
   </dl>
  </div>
@@ -1631,14 +1674,14 @@ This section provides details for each class and property defined by CO-META.
   <h3>Archive Update Component<sup class="type-c" title="class">c</sup> <span class="backlink"> back to <a href="#toc">ToC</a> or <a href="#classes">Class ToC</a> </span></h3>
   <p><strong>IRI:</strong> https://w3id.org/ontologies-ULL/CO-META#ArchiveUpdateComponent</p>
   <div class="comment">
-   <span class="markdown">Data handler that replaces the content of the archive it writes with the solutions it receives, and passes them on.</span>
+   <span class="markdown">Memory update that replaces the content of the memory it writes with the solutions it receives, up to the storage size (e.g. the external archive of SPEA2), and passes them on.</span>
   </div>
   <dl class="description">
    <dt>
     has super-classes
    </dt>
    <dd>
-    <a href="#DataHandlerComponent" title="https://w3id.org/ontologies-ULL/CO-META#DataHandlerComponent">Data Handler Component</a> <sup class="type-c" title="class">c</sup>
+    <a href="#MemoryUpdateComponent" title="https://w3id.org/ontologies-ULL/CO-META#MemoryUpdateComponent">Memory Update Component</a> <sup class="type-c" title="class">c</sup>
    </dd>
   </dl>
  </div>
@@ -1646,14 +1689,14 @@ This section provides details for each class and property defined by CO-META.
   <h3>Base Type<sup class="type-c" title="class">c</sup> <span class="backlink"> back to <a href="#toc">ToC</a> or <a href="#classes">Class ToC</a> </span></h3>
   <p><strong>IRI:</strong> https://w3id.org/ontologies-ULL/CO-META#BaseType</p>
   <div class="comment">
-   <span class="markdown">Set on which a value domain is based: booleans, integers, reals or candidate solutions.</span>
+   <span class="markdown">Set on which a value domain is based: booleans, integers or reals.</span>
   </div>
   <dl class="description">
    <dt>
     is equivalent to
    </dt>
    <dd>
-    { <a href="#Booleans" title="https://w3id.org/ontologies-ULL/CO-META#Booleans">Booleans</a> <sup class="type-ni" title="named individual">ni</sup> , <a href="#Integers" title="https://w3id.org/ontologies-ULL/CO-META#Integers">Integers</a> <sup class="type-ni" title="named individual">ni</sup> , <a href="#Reals" title="https://w3id.org/ontologies-ULL/CO-META#Reals">Reals</a> <sup class="type-ni" title="named individual">ni</sup> , <a href="#Solutions" title="https://w3id.org/ontologies-ULL/CO-META#Solutions">Solutions</a> <sup class="type-ni" title="named individual">ni</sup> }
+    { <a href="#Booleans" title="https://w3id.org/ontologies-ULL/CO-META#Booleans">Booleans</a> <sup class="type-ni" title="named individual">ni</sup> , <a href="#Integers" title="https://w3id.org/ontologies-ULL/CO-META#Integers">Integers</a> <sup class="type-ni" title="named individual">ni</sup> , <a href="#Reals" title="https://w3id.org/ontologies-ULL/CO-META#Reals">Reals</a> <sup class="type-ni" title="named individual">ni</sup> }
    </dd>
    <dt>
     is in range of
@@ -1665,7 +1708,7 @@ This section provides details for each class and property defined by CO-META.
     has members
    </dt>
    <dd>
-    <a href="#Booleans" title="https://w3id.org/ontologies-ULL/CO-META#Booleans">Booleans</a> <sup class="type-ni" title="named individual">ni</sup>, <a href="#Integers" title="https://w3id.org/ontologies-ULL/CO-META#Integers">Integers</a> <sup class="type-ni" title="named individual">ni</sup>, <a href="#Reals" title="https://w3id.org/ontologies-ULL/CO-META#Reals">Reals</a> <sup class="type-ni" title="named individual">ni</sup>, <a href="#Solutions" title="https://w3id.org/ontologies-ULL/CO-META#Solutions">Solutions</a> <sup class="type-ni" title="named individual">ni</sup>
+    <a href="#Booleans" title="https://w3id.org/ontologies-ULL/CO-META#Booleans">Booleans</a> <sup class="type-ni" title="named individual">ni</sup>, <a href="#Integers" title="https://w3id.org/ontologies-ULL/CO-META#Integers">Integers</a> <sup class="type-ni" title="named individual">ni</sup>, <a href="#Reals" title="https://w3id.org/ontologies-ULL/CO-META#Reals">Reals</a> <sup class="type-ni" title="named individual">ni</sup>
    </dd>
    <dt>
     is disjoint with
@@ -1858,7 +1901,7 @@ This section provides details for each class and property defined by CO-META.
     is in range of
    </dt>
    <dd>
-    <a href="#hasParameter" title="https://w3id.org/ontologies-ULL/CO-META#hasParameter">has Parameter</a> <sup class="type-op" title="object property">op</sup>, <a href="#refersTo" title="https://w3id.org/ontologies-ULL/CO-META#refersTo">refers to</a> <sup class="type-op" title="object property">op</sup>, <a href="#setsParameter" title="https://w3id.org/ontologies-ULL/CO-META#setsParameter">sets parameter</a> <sup class="type-op" title="object property">op</sup>, <a href="#takesValueOf" title="https://w3id.org/ontologies-ULL/CO-META#takesValueOf">takes value of</a> <sup class="type-op" title="object property">op</sup>
+    <a href="#controlsParameter" title="https://w3id.org/ontologies-ULL/CO-META#controlsParameter">controls parameter</a> <sup class="type-op" title="object property">op</sup>, <a href="#hasParameter" title="https://w3id.org/ontologies-ULL/CO-META#hasParameter">has Parameter</a> <sup class="type-op" title="object property">op</sup>, <a href="#refersTo" title="https://w3id.org/ontologies-ULL/CO-META#refersTo">refers to</a> <sup class="type-op" title="object property">op</sup>, <a href="#setsParameter" title="https://w3id.org/ontologies-ULL/CO-META#setsParameter">sets parameter</a> <sup class="type-op" title="object property">op</sup>, <a href="#takesValueOf" title="https://w3id.org/ontologies-ULL/CO-META#takesValueOf">takes value of</a> <sup class="type-op" title="object property">op</sup>
    </dd>
    <dt>
     is disjoint with
@@ -2069,7 +2112,7 @@ This section provides details for each class and property defined by CO-META.
     has sub-classes
    </dt>
    <dd>
-    <a href="#AntConstructionComponent" title="https://w3id.org/ontologies-ULL/CO-META#AntConstructionComponent">Ant Construction Component</a> <sup class="type-c" title="class">c</sup>, <a href="#GreedyRandomizedConstructionComponent" title="https://w3id.org/ontologies-ULL/CO-META#GreedyRandomizedConstructionComponent">Greedy Randomized Construction Component</a> <sup class="type-c" title="class">c</sup>, <a href="#PopulationConstructionComponent" title="https://w3id.org/ontologies-ULL/CO-META#PopulationConstructionComponent">Population Construction Component</a> <sup class="type-c" title="class">c</sup>, <a href="#SingleSolutionConstructionComponent" title="https://w3id.org/ontologies-ULL/CO-META#SingleSolutionConstructionComponent">Single Solution Construction Component</a> <sup class="type-c" title="class">c</sup>
+    <a href="#GreedyRandomizedConstructionComponent" title="https://w3id.org/ontologies-ULL/CO-META#GreedyRandomizedConstructionComponent">Greedy Randomized Construction Component</a> <sup class="type-c" title="class">c</sup>, <a href="#ModelBasedConstructionComponent" title="https://w3id.org/ontologies-ULL/CO-META#ModelBasedConstructionComponent">Model-Based Construction Component</a> <sup class="type-c" title="class">c</sup>, <a href="#PopulationConstructionComponent" title="https://w3id.org/ontologies-ULL/CO-META#PopulationConstructionComponent">Population Construction Component</a> <sup class="type-c" title="class">c</sup>, <a href="#SingleSolutionConstructionComponent" title="https://w3id.org/ontologies-ULL/CO-META#SingleSolutionConstructionComponent">Single Solution Construction Component</a> <sup class="type-c" title="class">c</sup>
    </dd>
   </dl>
  </div>
@@ -2216,7 +2259,7 @@ This section provides details for each class and property defined by CO-META.
     has sub-classes
    </dt>
    <dd>
-    <a href="#ArchiveUpdateComponent" title="https://w3id.org/ontologies-ULL/CO-META#ArchiveUpdateComponent">Archive Update Component</a> <sup class="type-c" title="class">c</sup>, <a href="#GeometricCoolingComponent" title="https://w3id.org/ontologies-ULL/CO-META#GeometricCoolingComponent">Geometric Cooling Component</a> <sup class="type-c" title="class">c</sup>, <a href="#NeighbourhoodChangeComponent" title="https://w3id.org/ontologies-ULL/CO-META#NeighbourhoodChangeComponent">Neighbourhood Change Component</a> <sup class="type-c" title="class">c</sup>, <a href="#PheromoneDepositComponent" title="https://w3id.org/ontologies-ULL/CO-META#PheromoneDepositComponent">Pheromone Deposit Component</a> <sup class="type-c" title="class">c</sup>, <a href="#PheromoneEvaporationComponent" title="https://w3id.org/ontologies-ULL/CO-META#PheromoneEvaporationComponent">Pheromone Evaporation Component</a> <sup class="type-c" title="class">c</sup>, <a href="#TabuListUpdateComponent" title="https://w3id.org/ontologies-ULL/CO-META#TabuListUpdateComponent">Tabu List Update Component</a> <sup class="type-c" title="class">c</sup>, <a href="#UpdateBestComponent" title="https://w3id.org/ontologies-ULL/CO-META#UpdateBestComponent">Update Best Component</a> <sup class="type-c" title="class">c</sup>, <a href="#VelocityUpdateComponent" title="https://w3id.org/ontologies-ULL/CO-META#VelocityUpdateComponent">Velocity Update Component</a> <sup class="type-c" title="class">c</sup>
+    <a href="#MemoryUpdateComponent" title="https://w3id.org/ontologies-ULL/CO-META#MemoryUpdateComponent">Memory Update Component</a> <sup class="type-c" title="class">c</sup>, <a href="#PheromoneDepositComponent" title="https://w3id.org/ontologies-ULL/CO-META#PheromoneDepositComponent">Pheromone Deposit Component</a> <sup class="type-c" title="class">c</sup>, <a href="#PheromoneEvaporationComponent" title="https://w3id.org/ontologies-ULL/CO-META#PheromoneEvaporationComponent">Pheromone Evaporation Component</a> <sup class="type-c" title="class">c</sup>
    </dd>
    <dt>
     is in domain of
@@ -2257,26 +2300,20 @@ This section provides details for each class and property defined by CO-META.
   <h3>Data Structure<sup class="type-c" title="class">c</sup> <span class="backlink"> back to <a href="#toc">ToC</a> or <a href="#classes">Class ToC</a> </span></h3>
   <p><strong>IRI:</strong> https://w3id.org/ontologies-ULL/CO-META#DataStructure</p>
   <div class="comment">
-   <span class="markdown">Data structure that stores information used by the algorithm during its execution.</span>
+   <span class="markdown">Memory of the algorithm: information that it keeps across iterations and that several of its components read and write (adaptive memory), such as a solution memory or a probabilistic model.</span>
   </div>
   <dl class="description">
    <dt>
     has sub-classes
    </dt>
    <dd>
-    <a href="#GlobalBest" title="https://w3id.org/ontologies-ULL/CO-META#GlobalBest">Global Best</a> <sup class="type-c" title="class">c</sup>, <a href="#NeighbourhoodIndex" title="https://w3id.org/ontologies-ULL/CO-META#NeighbourhoodIndex">Neighbourhood Index</a> <sup class="type-c" title="class">c</sup>, <a href="#PersonalBests" title="https://w3id.org/ontologies-ULL/CO-META#PersonalBests">Personal Bests</a> <sup class="type-c" title="class">c</sup>, <a href="#PheromoneMatrix" title="https://w3id.org/ontologies-ULL/CO-META#PheromoneMatrix">Pheromone Matrix</a> <sup class="type-c" title="class">c</sup>, <a href="#SolutionArchive" title="https://w3id.org/ontologies-ULL/CO-META#SolutionArchive">Solution Archive</a> <sup class="type-c" title="class">c</sup>, <a href="#TabuList" title="https://w3id.org/ontologies-ULL/CO-META#TabuList">Tabu List</a> <sup class="type-c" title="class">c</sup>, <a href="#Temperature" title="https://w3id.org/ontologies-ULL/CO-META#Temperature">Temperature</a> <sup class="type-c" title="class">c</sup>, <a href="#VelocityMatrix" title="https://w3id.org/ontologies-ULL/CO-META#VelocityMatrix">Velocity Matrix</a> <sup class="type-c" title="class">c</sup>
-   </dd>
-   <dt>
-    is in domain of
-   </dt>
-   <dd>
-    <a href="#hasInitialValue" title="https://w3id.org/ontologies-ULL/CO-META#hasInitialValue">has initial value</a> <sup class="type-op" title="object property">op</sup>, <a href="#hasShape" title="https://w3id.org/ontologies-ULL/CO-META#hasShape">has shape</a> <sup class="type-op" title="object property">op</sup>, <a href="#hasValueDomain" title="https://w3id.org/ontologies-ULL/CO-META#hasValueDomain">has value domain</a> <sup class="type-op" title="object property">op</sup>
+    <a href="#ProbabilisticModel" title="https://w3id.org/ontologies-ULL/CO-META#ProbabilisticModel">Probabilistic Model</a> <sup class="type-c" title="class">c</sup>, <a href="#SolutionMemory" title="https://w3id.org/ontologies-ULL/CO-META#SolutionMemory">Solution Memory</a> <sup class="type-c" title="class">c</sup>
    </dd>
    <dt>
     is in range of
    </dt>
    <dd>
-    <a href="#hasDataStructure" title="https://w3id.org/ontologies-ULL/CO-META#hasDataStructure">has Data Structure</a> <sup class="type-op" title="object property">op</sup>, <a href="#hasResult" title="https://w3id.org/ontologies-ULL/CO-META#hasResult">has result</a> <sup class="type-op" title="object property">op</sup>, <a href="#readsData" title="https://w3id.org/ontologies-ULL/CO-META#readsData">reads Data</a> <sup class="type-op" title="object property">op</sup>, <a href="#writesData" title="https://w3id.org/ontologies-ULL/CO-META#writesData">writes Data</a> <sup class="type-op" title="object property">op</sup>
+    <a href="#hasDataStructure" title="https://w3id.org/ontologies-ULL/CO-META#hasDataStructure">has Data Structure</a> <sup class="type-op" title="object property">op</sup>, <a href="#readsData" title="https://w3id.org/ontologies-ULL/CO-META#readsData">reads Data</a> <sup class="type-op" title="object property">op</sup>, <a href="#writesData" title="https://w3id.org/ontologies-ULL/CO-META#writesData">writes Data</a> <sup class="type-op" title="object property">op</sup>
    </dd>
    <dt>
     is disjoint with
@@ -2316,6 +2353,27 @@ This section provides details for each class and property defined by CO-META.
    </dt>
    <dd>
     <a href="#ProblemData" title="https://w3id.org/ontologies-ULL/CO-META#ProblemData">Problem Data</a> <sup class="type-c" title="class">c</sup>
+   </dd>
+  </dl>
+ </div>
+ <div class="entity" id="DeterministicParameterControlComponent">
+  <h3>Deterministic Parameter Control Component<sup class="type-c" title="class">c</sup> <span class="backlink"> back to <a href="#toc">ToC</a> or <a href="#classes">Class ToC</a> </span></h3>
+  <p><strong>IRI:</strong> https://w3id.org/ontologies-ULL/CO-META#DeterministicParameterControlComponent</p>
+  <div class="comment">
+   <span class="markdown">Parameter control that changes the value by a fixed rule, without feedback from the search, usually as a function of the time or the iterations spent (e.g. a cooling schedule).</span>
+  </div>
+  <dl class="description">
+   <dt>
+    has super-classes
+   </dt>
+   <dd>
+    <a href="#ParameterControlComponent" title="https://w3id.org/ontologies-ULL/CO-META#ParameterControlComponent">Parameter Control Component</a> <sup class="type-c" title="class">c</sup>
+   </dd>
+   <dt>
+    has sub-classes
+   </dt>
+   <dd>
+    <a href="#GeometricCoolingComponent" title="https://w3id.org/ontologies-ULL/CO-META#GeometricCoolingComponent">Geometric Cooling Component</a> <sup class="type-c" title="class">c</sup>, <a href="#GeometricScheduleComponent" title="https://w3id.org/ontologies-ULL/CO-META#GeometricScheduleComponent">Geometric Schedule Component</a> <sup class="type-c" title="class">c</sup>, <a href="#LinearScheduleComponent" title="https://w3id.org/ontologies-ULL/CO-META#LinearScheduleComponent">Linear Schedule Component</a> <sup class="type-c" title="class">c</sup>
    </dd>
   </dl>
  </div>
@@ -2521,29 +2579,29 @@ This section provides details for each class and property defined by CO-META.
   <h3>Geometric Cooling Component<sup class="type-c" title="class">c</sup> <span class="backlink"> back to <a href="#toc">ToC</a> or <a href="#classes">Class ToC</a> </span></h3>
   <p><strong>IRI:</strong> https://w3id.org/ontologies-ULL/CO-META#GeometricCoolingComponent</p>
   <div class="comment">
-   <span class="markdown">Data handler that lowers the temperature it writes geometrically, from the maximum temperature at the start to the minimum one when the iteration budget of the enclosing stopping criterion is spent.</span>
+   <span class="markdown">Deterministic parameter control (cooling schedule) that lowers geometrically the temperature it controls, from the maximum temperature at the start to the minimum one when the iteration budget of the enclosing stopping criterion is spent.</span>
   </div>
   <dl class="description">
    <dt>
     has super-classes
    </dt>
    <dd>
-    <a href="#DataHandlerComponent" title="https://w3id.org/ontologies-ULL/CO-META#DataHandlerComponent">Data Handler Component</a> <sup class="type-c" title="class">c</sup>
+    <a href="#DeterministicParameterControlComponent" title="https://w3id.org/ontologies-ULL/CO-META#DeterministicParameterControlComponent">Deterministic Parameter Control Component</a> <sup class="type-c" title="class">c</sup>
    </dd>
   </dl>
  </div>
- <div class="entity" id="GlobalBest">
-  <h3>Global Best<sup class="type-c" title="class">c</sup> <span class="backlink"> back to <a href="#toc">ToC</a> or <a href="#classes">Class ToC</a> </span></h3>
-  <p><strong>IRI:</strong> https://w3id.org/ontologies-ULL/CO-META#GlobalBest</p>
+ <div class="entity" id="GeometricScheduleComponent">
+  <h3>Geometric Schedule Component<sup class="type-c" title="class">c</sup> <span class="backlink"> back to <a href="#toc">ToC</a> or <a href="#classes">Class ToC</a> </span></h3>
+  <p><strong>IRI:</strong> https://w3id.org/ontologies-ULL/CO-META#GeometricScheduleComponent</p>
   <div class="comment">
-   <span class="markdown">Best solution found so far by the whole population (e.g. in particle swarm optimization).</span>
+   <span class="markdown">Deterministic parameter control that changes geometrically the parameter it controls, from its initial value at the start to its final value when the budget of the enclosing stopping criterion is spent. Both values must be positive.</span>
   </div>
   <dl class="description">
    <dt>
     has super-classes
    </dt>
    <dd>
-    <a href="#DataStructure" title="https://w3id.org/ontologies-ULL/CO-META#DataStructure">Data Structure</a> <sup class="type-c" title="class">c</sup>
+    <a href="#DeterministicParameterControlComponent" title="https://w3id.org/ontologies-ULL/CO-META#DeterministicParameterControlComponent">Deterministic Parameter Control Component</a> <sup class="type-c" title="class">c</sup>
    </dd>
   </dl>
  </div>
@@ -2706,6 +2764,21 @@ This section provides details for each class and property defined by CO-META.
    </dt>
    <dd>
     <a href="#CrossoverComponent" title="https://w3id.org/ontologies-ULL/CO-META#CrossoverComponent">Crossover Component</a> <sup class="type-c" title="class">c</sup>
+   </dd>
+  </dl>
+ </div>
+ <div class="entity" id="LinearScheduleComponent">
+  <h3>Linear Schedule Component<sup class="type-c" title="class">c</sup> <span class="backlink"> back to <a href="#toc">ToC</a> or <a href="#classes">Class ToC</a> </span></h3>
+  <p><strong>IRI:</strong> https://w3id.org/ontologies-ULL/CO-META#LinearScheduleComponent</p>
+  <div class="comment">
+   <span class="markdown">Deterministic parameter control that changes linearly the parameter it controls, from its initial value at the start to its final value when the budget of the enclosing stopping criterion is spent (e.g. the decreasing inertia factor of a particle swarm).</span>
+  </div>
+  <dl class="description">
+   <dt>
+    has super-classes
+   </dt>
+   <dd>
+    <a href="#DeterministicParameterControlComponent" title="https://w3id.org/ontologies-ULL/CO-META#DeterministicParameterControlComponent">Deterministic Parameter Control Component</a> <sup class="type-c" title="class">c</sup>
    </dd>
   </dl>
  </div>
@@ -2916,6 +2989,27 @@ This section provides details for each class and property defined by CO-META.
    </dd>
   </dl>
  </div>
+ <div class="entity" id="MemoryUpdateComponent">
+  <h3>Memory Update Component<sup class="type-c" title="class">c</sup> <span class="backlink"> back to <a href="#toc">ToC</a> or <a href="#classes">Class ToC</a> </span></h3>
+  <p><strong>IRI:</strong> https://w3id.org/ontologies-ULL/CO-META#MemoryUpdateComponent</p>
+  <div class="comment">
+   <span class="markdown">Data handler that stores the solutions it receives in the solution memory it writes, and passes them on. Each subclass states how the memory changes: which solutions it keeps and which it discards.</span>
+  </div>
+  <dl class="description">
+   <dt>
+    has super-classes
+   </dt>
+   <dd>
+    <a href="#DataHandlerComponent" title="https://w3id.org/ontologies-ULL/CO-META#DataHandlerComponent">Data Handler Component</a> <sup class="type-c" title="class">c</sup>
+   </dd>
+   <dt>
+    has sub-classes
+   </dt>
+   <dd>
+    <a href="#ArchiveUpdateComponent" title="https://w3id.org/ontologies-ULL/CO-META#ArchiveUpdateComponent">Archive Update Component</a> <sup class="type-c" title="class">c</sup>, <a href="#TabuListUpdateComponent" title="https://w3id.org/ontologies-ULL/CO-META#TabuListUpdateComponent">Tabu List Update Component</a> <sup class="type-c" title="class">c</sup>, <a href="#UpdateBestComponent" title="https://w3id.org/ontologies-ULL/CO-META#UpdateBestComponent">Update Best Component</a> <sup class="type-c" title="class">c</sup>
+   </dd>
+  </dl>
+ </div>
  <div class="entity" id="Metaheuristic">
   <h3>Metaheuristic<sup class="type-c" title="class">c</sup> <span class="backlink"> back to <a href="#toc">ToC</a> or <a href="#classes">Class ToC</a> </span></h3>
   <p><strong>IRI:</strong> https://w3id.org/ontologies-ULL/CO-META#Metaheuristic</p>
@@ -2954,7 +3048,7 @@ This section provides details for each class and property defined by CO-META.
     has sub-classes
    </dt>
    <dd>
-    <a href="#AcceptanceComponent" title="https://w3id.org/ontologies-ULL/CO-META#AcceptanceComponent">Acceptance Component</a> <sup class="type-c" title="class">c</sup>, <a href="#ConstructionComponent" title="https://w3id.org/ontologies-ULL/CO-META#ConstructionComponent">Construction Component</a> <sup class="type-c" title="class">c</sup>, <a href="#DataHandlerComponent" title="https://w3id.org/ontologies-ULL/CO-META#DataHandlerComponent">Data Handler Component</a> <sup class="type-c" title="class">c</sup>, <a href="#GenerationComponent" title="https://w3id.org/ontologies-ULL/CO-META#GenerationComponent">Generation Component</a> <sup class="type-c" title="class">c</sup>, <a href="#LoopComponent" title="https://w3id.org/ontologies-ULL/CO-META#LoopComponent">Loop Component</a> <sup class="type-c" title="class">c</sup>, <a href="#ModificationComponent" title="https://w3id.org/ontologies-ULL/CO-META#ModificationComponent">Modification Component</a> <sup class="type-c" title="class">c</sup>, <a href="#MultiobjectiveComponent" title="https://w3id.org/ontologies-ULL/CO-META#MultiobjectiveComponent">Multiobjective Component</a> <sup class="type-c" title="class">c</sup>
+    <a href="#AcceptanceComponent" title="https://w3id.org/ontologies-ULL/CO-META#AcceptanceComponent">Acceptance Component</a> <sup class="type-c" title="class">c</sup>, <a href="#ConstructionComponent" title="https://w3id.org/ontologies-ULL/CO-META#ConstructionComponent">Construction Component</a> <sup class="type-c" title="class">c</sup>, <a href="#DataHandlerComponent" title="https://w3id.org/ontologies-ULL/CO-META#DataHandlerComponent">Data Handler Component</a> <sup class="type-c" title="class">c</sup>, <a href="#GenerationComponent" title="https://w3id.org/ontologies-ULL/CO-META#GenerationComponent">Generation Component</a> <sup class="type-c" title="class">c</sup>, <a href="#LoopComponent" title="https://w3id.org/ontologies-ULL/CO-META#LoopComponent">Loop Component</a> <sup class="type-c" title="class">c</sup>, <a href="#ModificationComponent" title="https://w3id.org/ontologies-ULL/CO-META#ModificationComponent">Modification Component</a> <sup class="type-c" title="class">c</sup>, <a href="#MultiobjectiveComponent" title="https://w3id.org/ontologies-ULL/CO-META#MultiobjectiveComponent">Multiobjective Component</a> <sup class="type-c" title="class">c</sup>, <a href="#ParameterControlComponent" title="https://w3id.org/ontologies-ULL/CO-META#ParameterControlComponent">Parameter Control Component</a> <sup class="type-c" title="class">c</sup>
    </dd>
    <dt>
     is in domain of
@@ -2980,7 +3074,7 @@ This section provides details for each class and property defined by CO-META.
   <h3>Metropolis Acceptance Component<sup class="type-c" title="class">c</sup> <span class="backlink"> back to <a href="#toc">ToC</a> or <a href="#classes">Class ToC</a> </span></h3>
   <p><strong>IRI:</strong> https://w3id.org/ontologies-ULL/CO-META#MetropolisAcceptanceComponent</p>
   <div class="comment">
-   <span class="markdown">Acceptance component that accepts a worse candidate with probability exp(-d / T), where d is the relative degradation (f_candidate - f_current) / |f_current| and T the temperature it reads.</span>
+   <span class="markdown">Acceptance component that accepts a worse candidate with probability exp(-d / T), where d is the relative degradation (f_candidate - f_current) / |f_current| and T its temperature, usually controlled by a cooling schedule.</span>
   </div>
   <dl class="description">
    <dt>
@@ -3012,6 +3106,27 @@ This section provides details for each class and property defined by CO-META.
    </dd>
   </dl>
  </div>
+ <div class="entity" id="ModelBasedConstructionComponent">
+  <h3>Model-Based Construction Component<sup class="type-c" title="class">c</sup> <span class="backlink"> back to <a href="#toc">ToC</a> or <a href="#classes">Class ToC</a> </span></h3>
+  <p><strong>IRI:</strong> https://w3id.org/ontologies-ULL/CO-META#ModelBasedConstructionComponent</p>
+  <div class="comment">
+   <span class="markdown">Construction component that builds each solution by sampling the probabilistic model it reads (model-based search, e.g. the construction of the ants in ant colony optimization).</span>
+  </div>
+  <dl class="description">
+   <dt>
+    has super-classes
+   </dt>
+   <dd>
+    <a href="#ConstructionComponent" title="https://w3id.org/ontologies-ULL/CO-META#ConstructionComponent">Construction Component</a> <sup class="type-c" title="class">c</sup>
+   </dd>
+   <dt>
+    has sub-classes
+   </dt>
+   <dd>
+    <a href="#AntConstructionComponent" title="https://w3id.org/ontologies-ULL/CO-META#AntConstructionComponent">Ant Construction Component</a> <sup class="type-c" title="class">c</sup>
+   </dd>
+  </dl>
+ </div>
  <div class="entity" id="ModificationComponent">
   <h3>Modification Component<sup class="type-c" title="class">c</sup> <span class="backlink"> back to <a href="#toc">ToC</a> or <a href="#classes">Class ToC</a> </span></h3>
   <p><strong>IRI:</strong> https://w3id.org/ontologies-ULL/CO-META#ModificationComponent</p>
@@ -3029,7 +3144,7 @@ This section provides details for each class and property defined by CO-META.
     has sub-classes
    </dt>
    <dd>
-    <a href="#CrossoverComponent" title="https://w3id.org/ontologies-ULL/CO-META#CrossoverComponent">Crossover Component</a> <sup class="type-c" title="class">c</sup>, <a href="#LocalSearchComponent" title="https://w3id.org/ontologies-ULL/CO-META#LocalSearchComponent">Local Search Component</a> <sup class="type-c" title="class">c</sup>, <a href="#NeighbourhoodComponent" title="https://w3id.org/ontologies-ULL/CO-META#NeighbourhoodComponent">Neighbourhood Component</a> <sup class="type-c" title="class">c</sup>, <a href="#PopulationOperatorComponent" title="https://w3id.org/ontologies-ULL/CO-META#PopulationOperatorComponent">Population Operator Component</a> <sup class="type-c" title="class">c</sup>, <a href="#RepairComponent" title="https://w3id.org/ontologies-ULL/CO-META#RepairComponent">Repair Component</a> <sup class="type-c" title="class">c</sup>, <a href="#SelectionComponent" title="https://w3id.org/ontologies-ULL/CO-META#SelectionComponent">Selection Component</a> <sup class="type-c" title="class">c</sup>, <a href="#VariationComponent" title="https://w3id.org/ontologies-ULL/CO-META#VariationComponent">Variation Component</a> <sup class="type-c" title="class">c</sup>, <a href="#VelocityApplicationComponent" title="https://w3id.org/ontologies-ULL/CO-META#VelocityApplicationComponent">Velocity Application Component</a> <sup class="type-c" title="class">c</sup>
+    <a href="#CrossoverComponent" title="https://w3id.org/ontologies-ULL/CO-META#CrossoverComponent">Crossover Component</a> <sup class="type-c" title="class">c</sup>, <a href="#LocalSearchComponent" title="https://w3id.org/ontologies-ULL/CO-META#LocalSearchComponent">Local Search Component</a> <sup class="type-c" title="class">c</sup>, <a href="#NeighbourhoodComponent" title="https://w3id.org/ontologies-ULL/CO-META#NeighbourhoodComponent">Neighbourhood Component</a> <sup class="type-c" title="class">c</sup>, <a href="#PopulationOperatorComponent" title="https://w3id.org/ontologies-ULL/CO-META#PopulationOperatorComponent">Population Operator Component</a> <sup class="type-c" title="class">c</sup>, <a href="#RepairComponent" title="https://w3id.org/ontologies-ULL/CO-META#RepairComponent">Repair Component</a> <sup class="type-c" title="class">c</sup>, <a href="#SelectionComponent" title="https://w3id.org/ontologies-ULL/CO-META#SelectionComponent">Selection Component</a> <sup class="type-c" title="class">c</sup>, <a href="#VariationComponent" title="https://w3id.org/ontologies-ULL/CO-META#VariationComponent">Variation Component</a> <sup class="type-c" title="class">c</sup>, <a href="#VelocityApplicationComponent" title="https://w3id.org/ontologies-ULL/CO-META#VelocityApplicationComponent">Velocity Application Component</a> <sup class="type-c" title="class">c</sup>, <a href="#VelocityUpdateComponent" title="https://w3id.org/ontologies-ULL/CO-META#VelocityUpdateComponent">Velocity Update Component</a> <sup class="type-c" title="class">c</sup>
    </dd>
   </dl>
  </div>
@@ -3115,14 +3230,14 @@ This section provides details for each class and property defined by CO-META.
   <h3>Neighbourhood Change Component<sup class="type-c" title="class">c</sup> <span class="backlink"> back to <a href="#toc">ToC</a> or <a href="#classes">Class ToC</a> </span></h3>
   <p><strong>IRI:</strong> https://w3id.org/ontologies-ULL/CO-META#NeighbourhoodChangeComponent</p>
   <div class="comment">
-   <span class="markdown">Data handler that resets the neighbourhood index it writes to 1 when the candidate improves the current solution and increases it otherwise, back to 1 after its upper bound.</span>
+   <span class="markdown">Adaptive parameter control that resets the neighbourhood index it controls to 1 when the candidate improves the current solution and increases it otherwise, back to 1 after the neighbourhood count.</span>
   </div>
   <dl class="description">
    <dt>
     has super-classes
    </dt>
    <dd>
-    <a href="#DataHandlerComponent" title="https://w3id.org/ontologies-ULL/CO-META#DataHandlerComponent">Data Handler Component</a> <sup class="type-c" title="class">c</sup>
+    <a href="#AdaptiveParameterControlComponent" title="https://w3id.org/ontologies-ULL/CO-META#AdaptiveParameterControlComponent">Adaptive Parameter Control Component</a> <sup class="type-c" title="class">c</sup>
    </dd>
   </dl>
  </div>
@@ -3144,21 +3259,6 @@ This section provides details for each class and property defined by CO-META.
    </dt>
    <dd>
     <a href="#TwoOptNeighbourhoodComponent" title="https://w3id.org/ontologies-ULL/CO-META#TwoOptNeighbourhoodComponent">2-opt Neighbourhood Component</a> <sup class="type-c" title="class">c</sup>, <a href="#AdaptiveNeighbourhoodComponent" title="https://w3id.org/ontologies-ULL/CO-META#AdaptiveNeighbourhoodComponent">Adaptive Neighbourhood Component</a> <sup class="type-c" title="class">c</sup>, <a href="#BitFlipNeighbourhoodComponent" title="https://w3id.org/ontologies-ULL/CO-META#BitFlipNeighbourhoodComponent">Bit Flip Neighbourhood Component</a> <sup class="type-c" title="class">c</sup>, <a href="#ElementChangeNeighbourhoodComponent" title="https://w3id.org/ontologies-ULL/CO-META#ElementChangeNeighbourhoodComponent">Element Change Neighbourhood Component</a> <sup class="type-c" title="class">c</sup>, <a href="#InsertionNeighbourhoodComponent" title="https://w3id.org/ontologies-ULL/CO-META#InsertionNeighbourhoodComponent">Insertion Neighbourhood Component</a> <sup class="type-c" title="class">c</sup>, <a href="#SwapNeighbourhoodComponent" title="https://w3id.org/ontologies-ULL/CO-META#SwapNeighbourhoodComponent">Swap Neighbourhood Component</a> <sup class="type-c" title="class">c</sup>
-   </dd>
-  </dl>
- </div>
- <div class="entity" id="NeighbourhoodIndex">
-  <h3>Neighbourhood Index<sup class="type-c" title="class">c</sup> <span class="backlink"> back to <a href="#toc">ToC</a> or <a href="#classes">Class ToC</a> </span></h3>
-  <p><strong>IRI:</strong> https://w3id.org/ontologies-ULL/CO-META#NeighbourhoodIndex</p>
-  <div class="comment">
-   <span class="markdown">Position of the neighbourhood in use among the neighbourhoods of a variable neighbourhood search, from 1 to the neighbourhood count.</span>
-  </div>
-  <dl class="description">
-   <dt>
-    has super-classes
-   </dt>
-   <dd>
-    <a href="#DataStructure" title="https://w3id.org/ontologies-ULL/CO-META#DataStructure">Data Structure</a> <sup class="type-c" title="class">c</sup>
    </dd>
   </dl>
  </div>
@@ -3285,13 +3385,40 @@ This section provides details for each class and property defined by CO-META.
     has members
    </dt>
    <dd>
-    <a href="#BlendAlpha" title="https://w3id.org/ontologies-ULL/CO-META#BlendAlpha">Blend Alpha</a> <sup class="type-ni" title="named individual">ni</sup>, <a href="#CrossoverKPoints" title="https://w3id.org/ontologies-ULL/CO-META#CrossoverKPoints">Crossover K Points</a> <sup class="type-ni" title="named individual">ni</sup>, <a href="#CrossoverProbability" title="https://w3id.org/ontologies-ULL/CO-META#CrossoverProbability">Crossover Probability</a> <sup class="type-ni" title="named individual">ni</sup>, <a href="#Elitism" title="https://w3id.org/ontologies-ULL/CO-META#Elitism">Elitism</a> <sup class="type-ni" title="named individual">ni</sup>, <a href="#Evaluations" title="https://w3id.org/ontologies-ULL/CO-META#Evaluations">Evaluations</a> <sup class="type-ni" title="named individual">ni</sup>, <a href="#GlobalBestInfluence" title="https://w3id.org/ontologies-ULL/CO-META#GlobalBestInfluence">Global Best Influence</a> <sup class="type-ni" title="named individual">ni</sup>, <a href="#HeuristicInfluence" title="https://w3id.org/ontologies-ULL/CO-META#HeuristicInfluence">Heuristic Influence</a> <sup class="type-ni" title="named individual">ni</sup>, <a href="#InertiaFactor" title="https://w3id.org/ontologies-ULL/CO-META#InertiaFactor">Inertia Factor</a> <sup class="type-ni" title="named individual">ni</sup>, <a href="#Iterations" title="https://w3id.org/ontologies-ULL/CO-META#Iterations">Iterations</a> <sup class="type-ni" title="named individual">ni</sup>, <a href="#IterationsWithoutImprovement" title="https://w3id.org/ontologies-ULL/CO-META#IterationsWithoutImprovement">Iterations Without Improvement</a> <sup class="type-ni" title="named individual">ni</sup>, <a href="#MaxTemperature" title="https://w3id.org/ontologies-ULL/CO-META#MaxTemperature">Maximum Temperature</a> <sup class="type-ni" title="named individual">ni</sup>, <a href="#MinTemperature" title="https://w3id.org/ontologies-ULL/CO-META#MinTemperature">Minimum Temperature</a> <sup class="type-ni" title="named individual">ni</sup>, <a href="#MutationProbability" title="https://w3id.org/ontologies-ULL/CO-META#MutationProbability">Mutation Probability</a> <sup class="type-ni" title="named individual">ni</sup>, <a href="#MutationStrength" title="https://w3id.org/ontologies-ULL/CO-META#MutationStrength">Mutation Strength</a> <sup class="type-ni" title="named individual">ni</sup>, <a href="#NeighbourhoodCount" title="https://w3id.org/ontologies-ULL/CO-META#NeighbourhoodCount">Neighbourhood Count</a> <sup class="type-ni" title="named individual">ni</sup>, <a href="#PersonalBestInfluence" title="https://w3id.org/ontologies-ULL/CO-META#PersonalBestInfluence">Personal Best Influence</a> <sup class="type-ni" title="named individual">ni</sup>, <a href="#PheromoneAddition" title="https://w3id.org/ontologies-ULL/CO-META#PheromoneAddition">Pheromone Addition</a> <sup class="type-ni" title="named individual">ni</sup>, <a href="#PheromoneEvaporation" title="https://w3id.org/ontologies-ULL/CO-META#PheromoneEvaporation">Pheromone Evaporation</a> <sup class="type-ni" title="named individual">ni</sup>, <a href="#PheromoneInfluence" title="https://w3id.org/ontologies-ULL/CO-META#PheromoneInfluence">Pheromone Influence</a> <sup class="type-ni" title="named individual">ni</sup>, <a href="#PopulationSize" title="https://w3id.org/ontologies-ULL/CO-META#PopulationSize">Population Size</a> <sup class="type-ni" title="named individual">ni</sup>, <a href="#RCLRandomness" title="https://w3id.org/ontologies-ULL/CO-META#RCLRandomness">RCL Randomness</a> <sup class="type-ni" title="named individual">ni</sup>, <a href="#StorageSize" title="https://w3id.org/ontologies-ULL/CO-META#StorageSize">Storage Size</a> <sup class="type-ni" title="named individual">ni</sup>, <a href="#TargetValue" title="https://w3id.org/ontologies-ULL/CO-META#TargetValue">Target Value</a> <sup class="type-ni" title="named individual">ni</sup>, <a href="#Time" title="https://w3id.org/ontologies-ULL/CO-META#Time">Time</a> <sup class="type-ni" title="named individual">ni</sup>, <a href="#TournamentSize" title="https://w3id.org/ontologies-ULL/CO-META#TournamentSize">Tournament Size</a> <sup class="type-ni" title="named individual">ni</sup>
+    <a href="#BlendAlpha" title="https://w3id.org/ontologies-ULL/CO-META#BlendAlpha">Blend Alpha</a> <sup class="type-ni" title="named individual">ni</sup>, <a href="#CrossoverKPoints" title="https://w3id.org/ontologies-ULL/CO-META#CrossoverKPoints">Crossover K Points</a> <sup class="type-ni" title="named individual">ni</sup>, <a href="#CrossoverProbability" title="https://w3id.org/ontologies-ULL/CO-META#CrossoverProbability">Crossover Probability</a> <sup class="type-ni" title="named individual">ni</sup>, <a href="#Elitism" title="https://w3id.org/ontologies-ULL/CO-META#Elitism">Elitism</a> <sup class="type-ni" title="named individual">ni</sup>, <a href="#Evaluations" title="https://w3id.org/ontologies-ULL/CO-META#Evaluations">Evaluations</a> <sup class="type-ni" title="named individual">ni</sup>, <a href="#FinalValue" title="https://w3id.org/ontologies-ULL/CO-META#FinalValue">Final Value</a> <sup class="type-ni" title="named individual">ni</sup>, <a href="#GlobalBestInfluence" title="https://w3id.org/ontologies-ULL/CO-META#GlobalBestInfluence">Global Best Influence</a> <sup class="type-ni" title="named individual">ni</sup>, <a href="#HeuristicInfluence" title="https://w3id.org/ontologies-ULL/CO-META#HeuristicInfluence">Heuristic Influence</a> <sup class="type-ni" title="named individual">ni</sup>, <a href="#InertiaFactor" title="https://w3id.org/ontologies-ULL/CO-META#InertiaFactor">Inertia Factor</a> <sup class="type-ni" title="named individual">ni</sup>, <a href="#InitialPheromone" title="https://w3id.org/ontologies-ULL/CO-META#InitialPheromone">Initial Pheromone</a> <sup class="type-ni" title="named individual">ni</sup>, <a href="#InitialValue" title="https://w3id.org/ontologies-ULL/CO-META#InitialValue">Initial Value</a> <sup class="type-ni" title="named individual">ni</sup>, <a href="#Iterations" title="https://w3id.org/ontologies-ULL/CO-META#Iterations">Iterations</a> <sup class="type-ni" title="named individual">ni</sup>, <a href="#IterationsWithoutImprovement" title="https://w3id.org/ontologies-ULL/CO-META#IterationsWithoutImprovement">Iterations Without Improvement</a> <sup class="type-ni" title="named individual">ni</sup>, <a href="#MaxTemperature" title="https://w3id.org/ontologies-ULL/CO-META#MaxTemperature">Maximum Temperature</a> <sup class="type-ni" title="named individual">ni</sup>, <a href="#MinTemperature" title="https://w3id.org/ontologies-ULL/CO-META#MinTemperature">Minimum Temperature</a> <sup class="type-ni" title="named individual">ni</sup>, <a href="#MutationProbability" title="https://w3id.org/ontologies-ULL/CO-META#MutationProbability">Mutation Probability</a> <sup class="type-ni" title="named individual">ni</sup>, <a href="#MutationStrength" title="https://w3id.org/ontologies-ULL/CO-META#MutationStrength">Mutation Strength</a> <sup class="type-ni" title="named individual">ni</sup>, <a href="#NeighbourhoodCount" title="https://w3id.org/ontologies-ULL/CO-META#NeighbourhoodCount">Neighbourhood Count</a> <sup class="type-ni" title="named individual">ni</sup>, <a href="#NeighbourhoodIndex" title="https://w3id.org/ontologies-ULL/CO-META#NeighbourhoodIndex">Neighbourhood Index</a> <sup class="type-ni" title="named individual">ni</sup>, <a href="#PersonalBestInfluence" title="https://w3id.org/ontologies-ULL/CO-META#PersonalBestInfluence">Personal Best Influence</a> <sup class="type-ni" title="named individual">ni</sup>, <a href="#PheromoneAddition" title="https://w3id.org/ontologies-ULL/CO-META#PheromoneAddition">Pheromone Addition</a> <sup class="type-ni" title="named individual">ni</sup>, <a href="#PheromoneEvaporation" title="https://w3id.org/ontologies-ULL/CO-META#PheromoneEvaporation">Pheromone Evaporation</a> <sup class="type-ni" title="named individual">ni</sup>, <a href="#PheromoneInfluence" title="https://w3id.org/ontologies-ULL/CO-META#PheromoneInfluence">Pheromone Influence</a> <sup class="type-ni" title="named individual">ni</sup>, <a href="#PopulationSize" title="https://w3id.org/ontologies-ULL/CO-META#PopulationSize">Population Size</a> <sup class="type-ni" title="named individual">ni</sup>, <a href="#RCLRandomness" title="https://w3id.org/ontologies-ULL/CO-META#RCLRandomness">RCL Randomness</a> <sup class="type-ni" title="named individual">ni</sup>, <a href="#StorageSize" title="https://w3id.org/ontologies-ULL/CO-META#StorageSize">Storage Size</a> <sup class="type-ni" title="named individual">ni</sup>, <a href="#TargetValue" title="https://w3id.org/ontologies-ULL/CO-META#TargetValue">Target Value</a> <sup class="type-ni" title="named individual">ni</sup>, <a href="#Temperature" title="https://w3id.org/ontologies-ULL/CO-META#Temperature">Temperature</a> <sup class="type-ni" title="named individual">ni</sup>, <a href="#Time" title="https://w3id.org/ontologies-ULL/CO-META#Time">Time</a> <sup class="type-ni" title="named individual">ni</sup>, <a href="#TournamentSize" title="https://w3id.org/ontologies-ULL/CO-META#TournamentSize">Tournament Size</a> <sup class="type-ni" title="named individual">ni</sup>
    </dd>
    <dt>
     is disjoint with
    </dt>
    <dd>
     <a href="#BaseType" title="https://w3id.org/ontologies-ULL/CO-META#BaseType">Base Type</a> <sup class="type-c" title="class">c</sup>, <a href="#ColumnMapping" title="https://w3id.org/ontologies-ULL/CO-META#ColumnMapping">Column Mapping</a> <sup class="type-c" title="class">c</sup>, <a href="#ComponentParameter" title="https://w3id.org/ontologies-ULL/CO-META#ComponentParameter">Component Parameter</a> <sup class="type-c" title="class">c</sup>, <a href="#ComponentSafety" title="https://w3id.org/ontologies-ULL/CO-META#ComponentSafety">Component Safety</a> <sup class="type-c" title="class">c</sup>, <a href="#Configuration" title="https://w3id.org/ontologies-ULL/CO-META#Configuration">Configuration</a> <sup class="type-c" title="class">c</sup>, <a href="#ConstraintHandling" title="https://w3id.org/ontologies-ULL/CO-META#ConstraintHandling">Constraint Handling</a> <sup class="type-c" title="class">c</sup>, <a href="#ConstraintValue" title="https://w3id.org/ontologies-ULL/CO-META#ConstraintValue">Constraint Value</a> <sup class="type-c" title="class">c</sup>, <a href="#DataBinding" title="https://w3id.org/ontologies-ULL/CO-META#DataBinding">Data Binding</a> <sup class="type-c" title="class">c</sup>, <a href="#DataFormat" title="https://w3id.org/ontologies-ULL/CO-META#DataFormat">Data Format</a> <sup class="type-c" title="class">c</sup>, <a href="#DataShape" title="https://w3id.org/ontologies-ULL/CO-META#DataShape">Data Shape</a> <sup class="type-c" title="class">c</sup>, <a href="#DataStructure" title="https://w3id.org/ontologies-ULL/CO-META#DataStructure">Data Structure</a> <sup class="type-c" title="class">c</sup>, <a href="#Execution" title="https://w3id.org/ontologies-ULL/CO-META#Execution">Execution</a> <sup class="type-c" title="class">c</sup>, <a href="#Experiment" title="https://w3id.org/ontologies-ULL/CO-META#Experiment">Experiment</a> <sup class="type-c" title="class">c</sup>, <a href="#HeuristicInformation" title="https://w3id.org/ontologies-ULL/CO-META#HeuristicInformation">Heuristic Information</a> <sup class="type-c" title="class">c</sup>, <a href="#Metaheuristic" title="https://w3id.org/ontologies-ULL/CO-META#Metaheuristic">Metaheuristic</a> <sup class="type-c" title="class">c</sup>, <a href="#MetaheuristicComponent" title="https://w3id.org/ontologies-ULL/CO-META#MetaheuristicComponent">Metaheuristic Component</a> <sup class="type-c" title="class">c</sup>, <a href="#ObjectiveValue" title="https://w3id.org/ontologies-ULL/CO-META#ObjectiveValue">Objective Value</a> <sup class="type-c" title="class">c</sup>, <a href="#ParameterValue" title="https://w3id.org/ontologies-ULL/CO-META#ParameterValue">Parameter Value</a> <sup class="type-c" title="class">c</sup>, <a href="#Problem" title="https://w3id.org/ontologies-ULL/CO-META#Problem">Problem</a> <sup class="type-c" title="class">c</sup>, <a href="#ProblemElement" title="https://w3id.org/ontologies-ULL/CO-META#ProblemElement">Problem Element</a> <sup class="type-c" title="class">c</sup>, <a href="#ProblemInstance" title="https://w3id.org/ontologies-ULL/CO-META#ProblemInstance">Problem Instance</a> <sup class="type-c" title="class">c</sup>, <a href="#Run" title="https://w3id.org/ontologies-ULL/CO-META#Run">Run</a> <sup class="type-c" title="class">c</sup>, <a href="#SolutionRecord" title="https://w3id.org/ontologies-ULL/CO-META#SolutionRecord">Solution Record</a> <sup class="type-c" title="class">c</sup>, <a href="#TraceLevel" title="https://w3id.org/ontologies-ULL/CO-META#TraceLevel">Trace Level</a> <sup class="type-c" title="class">c</sup>, <a href="#ValueDomain" title="https://w3id.org/ontologies-ULL/CO-META#ValueDomain">Value Domain</a> <sup class="type-c" title="class">c</sup>, <a href="#ValueSpecification" title="https://w3id.org/ontologies-ULL/CO-META#ValueSpecification">Value Specification</a> <sup class="type-c" title="class">c</sup>
+   </dd>
+  </dl>
+ </div>
+ <div class="entity" id="ParameterControlComponent">
+  <h3>Parameter Control Component<sup class="type-c" title="class">c</sup> <span class="backlink"> back to <a href="#toc">ToC</a> or <a href="#classes">Class ToC</a> </span></h3>
+  <p><strong>IRI:</strong> https://w3id.org/ontologies-ULL/CO-META#ParameterControlComponent</p>
+  <div class="comment">
+   <span class="markdown">Component that changes, while the algorithm runs, the value of a parameter of another component (parameter control), instead of keeping the value a configuration gives it.</span>
+  </div>
+  <dl class="description">
+   <dt>
+    has super-classes
+   </dt>
+   <dd>
+    <a href="#MetaheuristicComponent" title="https://w3id.org/ontologies-ULL/CO-META#MetaheuristicComponent">Metaheuristic Component</a> <sup class="type-c" title="class">c</sup>
+   </dd>
+   <dt>
+    has sub-classes
+   </dt>
+   <dd>
+    <a href="#AdaptiveParameterControlComponent" title="https://w3id.org/ontologies-ULL/CO-META#AdaptiveParameterControlComponent">Adaptive Parameter Control Component</a> <sup class="type-c" title="class">c</sup>, <a href="#DeterministicParameterControlComponent" title="https://w3id.org/ontologies-ULL/CO-META#DeterministicParameterControlComponent">Deterministic Parameter Control Component</a> <sup class="type-c" title="class">c</sup>
+   </dd>
+   <dt>
+    is in domain of
+   </dt>
+   <dd>
+    <a href="#controlsParameter" title="https://w3id.org/ontologies-ULL/CO-META#controlsParameter">controls parameter</a> <sup class="type-op" title="object property">op</sup>
    </dd>
   </dl>
  </div>
@@ -3385,21 +3512,6 @@ This section provides details for each class and property defined by CO-META.
    </dd>
   </dl>
  </div>
- <div class="entity" id="PersonalBests">
-  <h3>Personal Bests<sup class="type-c" title="class">c</sup> <span class="backlink"> back to <a href="#toc">ToC</a> or <a href="#classes">Class ToC</a> </span></h3>
-  <p><strong>IRI:</strong> https://w3id.org/ontologies-ULL/CO-META#PersonalBests</p>
-  <div class="comment">
-   <span class="markdown">Best solution found so far by each individual of the population, in the order of the population (e.g. in particle swarm optimization).</span>
-  </div>
-  <dl class="description">
-   <dt>
-    has super-classes
-   </dt>
-   <dd>
-    <a href="#DataStructure" title="https://w3id.org/ontologies-ULL/CO-META#DataStructure">Data Structure</a> <sup class="type-c" title="class">c</sup>
-   </dd>
-  </dl>
- </div>
  <div class="entity" id="PerturbationComponent">
   <h3>Perturbation Component<sup class="type-c" title="class">c</sup> <span class="backlink"> back to <a href="#toc">ToC</a> or <a href="#classes">Class ToC</a> </span></h3>
   <p><strong>IRI:</strong> https://w3id.org/ontologies-ULL/CO-META#PerturbationComponent</p>
@@ -3466,18 +3578,18 @@ This section provides details for each class and property defined by CO-META.
    </dd>
   </dl>
  </div>
- <div class="entity" id="PheromoneMatrix">
-  <h3>Pheromone Matrix<sup class="type-c" title="class">c</sup> <span class="backlink"> back to <a href="#toc">ToC</a> or <a href="#classes">Class ToC</a> </span></h3>
-  <p><strong>IRI:</strong> https://w3id.org/ontologies-ULL/CO-META#PheromoneMatrix</p>
+ <div class="entity" id="PheromoneModel">
+  <h3>Pheromone Model<sup class="type-c" title="class">c</sup> <span class="backlink"> back to <a href="#toc">ToC</a> or <a href="#classes">Class ToC</a> </span></h3>
+  <p><strong>IRI:</strong> https://w3id.org/ontologies-ULL/CO-META#PheromoneModel</p>
   <div class="comment">
-   <span class="markdown">Pheromone trail between each pair of elements of the solution, which guides the construction of solutions in ant colony optimization.</span>
+   <span class="markdown">Probabilistic model of ant colony optimization: a pheromone trail on each pair of consecutive elements of a solution (e.g. on each edge in the TSP), which the construction of the ants samples, the evaporation lowers and the deposit raises.</span>
   </div>
   <dl class="description">
    <dt>
     has super-classes
    </dt>
    <dd>
-    <a href="#DataStructure" title="https://w3id.org/ontologies-ULL/CO-META#DataStructure">Data Structure</a> <sup class="type-c" title="class">c</sup>
+    <a href="#ProbabilisticModel" title="https://w3id.org/ontologies-ULL/CO-META#ProbabilisticModel">Probabilistic Model</a> <sup class="type-c" title="class">c</sup>
    </dd>
   </dl>
  </div>
@@ -3595,6 +3707,33 @@ This section provides details for each class and property defined by CO-META.
    </dt>
    <dd>
     <a href="#SubtractionComponent" title="https://w3id.org/ontologies-ULL/CO-META#SubtractionComponent">Subtraction Component</a> <sup class="type-c" title="class">c</sup>, <a href="#TruncationComponent" title="https://w3id.org/ontologies-ULL/CO-META#TruncationComponent">Truncation Component</a> <sup class="type-c" title="class">c</sup>, <a href="#UnionComponent" title="https://w3id.org/ontologies-ULL/CO-META#UnionComponent">Union Component</a> <sup class="type-c" title="class">c</sup>
+   </dd>
+  </dl>
+ </div>
+ <div class="entity" id="ProbabilisticModel">
+  <h3>Probabilistic Model<sup class="type-c" title="class">c</sup> <span class="backlink"> back to <a href="#toc">ToC</a> or <a href="#classes">Class ToC</a> </span></h3>
+  <p><strong>IRI:</strong> https://w3id.org/ontologies-ULL/CO-META#ProbabilisticModel</p>
+  <div class="comment">
+   <span class="markdown">Probabilistic model of the search space that a model-based search samples to build solutions and updates with the solutions it obtains, such as the pheromone trails of ant colony optimization or the probability vector of an estimation of distribution algorithm.</span>
+  </div>
+  <dl class="description">
+   <dt>
+    has super-classes
+   </dt>
+   <dd>
+    <a href="#DataStructure" title="https://w3id.org/ontologies-ULL/CO-META#DataStructure">Data Structure</a> <sup class="type-c" title="class">c</sup>
+   </dd>
+   <dt>
+    has sub-classes
+   </dt>
+   <dd>
+    <a href="#PheromoneModel" title="https://w3id.org/ontologies-ULL/CO-META#PheromoneModel">Pheromone Model</a> <sup class="type-c" title="class">c</sup>
+   </dd>
+   <dt>
+    is disjoint with
+   </dt>
+   <dd>
+    <a href="#SolutionMemory" title="https://w3id.org/ontologies-ULL/CO-META#SolutionMemory">Solution Memory</a> <sup class="type-c" title="class">c</sup>
    </dd>
   </dl>
  </div>
@@ -4077,7 +4216,7 @@ This section provides details for each class and property defined by CO-META.
   <h3>Shaking Component<sup class="type-c" title="class">c</sup> <span class="backlink"> back to <a href="#toc">ToC</a> or <a href="#classes">Class ToC</a> </span></h3>
   <p><strong>IRI:</strong> https://w3id.org/ontologies-ULL/CO-META#ShakingComponent</p>
   <div class="comment">
-   <span class="markdown">Variation component that applies k random moves of the neighbourhood it uses, where k is the value of the data structure it reads (the current neighbourhood of a variable neighbourhood search).</span>
+   <span class="markdown">Variation component that applies k random moves of the neighbourhood it uses, where k is its neighbourhood index, usually controlled by a neighbourhood change (variable neighbourhood search).</span>
   </div>
   <dl class="description">
    <dt>
@@ -4178,11 +4317,11 @@ This section provides details for each class and property defined by CO-META.
    </dd>
   </dl>
  </div>
- <div class="entity" id="SolutionArchive">
-  <h3>Solution Archive<sup class="type-c" title="class">c</sup> <span class="backlink"> back to <a href="#toc">ToC</a> or <a href="#classes">Class ToC</a> </span></h3>
-  <p><strong>IRI:</strong> https://w3id.org/ontologies-ULL/CO-META#SolutionArchive</p>
+ <div class="entity" id="SolutionMemory">
+  <h3>Solution Memory<sup class="type-c" title="class">c</sup> <span class="backlink"> back to <a href="#toc">ToC</a> or <a href="#classes">Class ToC</a> </span></h3>
+  <p><strong>IRI:</strong> https://w3id.org/ontologies-ULL/CO-META#SolutionMemory</p>
   <div class="comment">
-   <span class="markdown">Set of solutions kept across iterations, without repetitions (e.g. the archive of SPEA2).</span>
+   <span class="markdown">Solutions that the algorithm keeps across iterations and that several of its components share, such as the tabu list of a tabu search or the external archive of a multi-objective algorithm (adaptive memory). Which solutions it holds depends on the memory update component that writes it.</span>
   </div>
   <dl class="description">
    <dt>
@@ -4190,6 +4329,18 @@ This section provides details for each class and property defined by CO-META.
    </dt>
    <dd>
     <a href="#DataStructure" title="https://w3id.org/ontologies-ULL/CO-META#DataStructure">Data Structure</a> <sup class="type-c" title="class">c</sup>
+   </dd>
+   <dt>
+    is in range of
+   </dt>
+   <dd>
+    <a href="#hasResult" title="https://w3id.org/ontologies-ULL/CO-META#hasResult">has result</a> <sup class="type-op" title="object property">op</sup>
+   </dd>
+   <dt>
+    is disjoint with
+   </dt>
+   <dd>
+    <a href="#ProbabilisticModel" title="https://w3id.org/ontologies-ULL/CO-META#ProbabilisticModel">Probabilistic Model</a> <sup class="type-c" title="class">c</sup>
    </dd>
   </dl>
  </div>
@@ -4293,7 +4444,7 @@ This section provides details for each class and property defined by CO-META.
   <h3>Subtraction Component<sup class="type-c" title="class">c</sup> <span class="backlink"> back to <a href="#toc">ToC</a> or <a href="#classes">Class ToC</a> </span></h3>
   <p><strong>IRI:</strong> https://w3id.org/ontologies-ULL/CO-META#SubtractionComponent</p>
   <div class="comment">
-   <span class="markdown">Population operator that removes from its input the solutions stored in the data structures it reads (e.g. a tabu list).</span>
+   <span class="markdown">Population operator that removes from its input the solutions stored in the solution memories it reads (e.g. a tabu list).</span>
   </div>
   <dl class="description">
    <dt>
@@ -4367,48 +4518,18 @@ This section provides details for each class and property defined by CO-META.
    </dd>
   </dl>
  </div>
- <div class="entity" id="TabuList">
-  <h3>Tabu List<sup class="type-c" title="class">c</sup> <span class="backlink"> back to <a href="#toc">ToC</a> or <a href="#classes">Class ToC</a> </span></h3>
-  <p><strong>IRI:</strong> https://w3id.org/ontologies-ULL/CO-META#TabuList</p>
-  <div class="comment">
-   <span class="markdown">Recently visited solutions, in the order they were visited and without repetitions, which a tabu search excludes from its candidates.</span>
-  </div>
-  <dl class="description">
-   <dt>
-    has super-classes
-   </dt>
-   <dd>
-    <a href="#DataStructure" title="https://w3id.org/ontologies-ULL/CO-META#DataStructure">Data Structure</a> <sup class="type-c" title="class">c</sup>
-   </dd>
-  </dl>
- </div>
  <div class="entity" id="TabuListUpdateComponent">
   <h3>Tabu List Update Component<sup class="type-c" title="class">c</sup> <span class="backlink"> back to <a href="#toc">ToC</a> or <a href="#classes">Class ToC</a> </span></h3>
   <p><strong>IRI:</strong> https://w3id.org/ontologies-ULL/CO-META#TabuListUpdateComponent</p>
   <div class="comment">
-   <span class="markdown">Data handler that stores the solutions it receives in the list it writes, discarding the oldest beyond the storage size, and passes them on.</span>
+   <span class="markdown">Memory update that keeps in the memory it writes the most recent solutions it receives, without repetitions and up to the storage size, discarding the oldest (the tabu list of a tabu search), and passes them on.</span>
   </div>
   <dl class="description">
    <dt>
     has super-classes
    </dt>
    <dd>
-    <a href="#DataHandlerComponent" title="https://w3id.org/ontologies-ULL/CO-META#DataHandlerComponent">Data Handler Component</a> <sup class="type-c" title="class">c</sup>
-   </dd>
-  </dl>
- </div>
- <div class="entity" id="Temperature">
-  <h3>Temperature<sup class="type-c" title="class">c</sup> <span class="backlink"> back to <a href="#toc">ToC</a> or <a href="#classes">Class ToC</a> </span></h3>
-  <p><strong>IRI:</strong> https://w3id.org/ontologies-ULL/CO-META#Temperature</p>
-  <div class="comment">
-   <span class="markdown">Temperature of a simulated annealing: it starts at the maximum temperature and is lowered towards the minimum one.</span>
-  </div>
-  <dl class="description">
-   <dt>
-    has super-classes
-   </dt>
-   <dd>
-    <a href="#DataStructure" title="https://w3id.org/ontologies-ULL/CO-META#DataStructure">Data Structure</a> <sup class="type-c" title="class">c</sup>
+    <a href="#MemoryUpdateComponent" title="https://w3id.org/ontologies-ULL/CO-META#MemoryUpdateComponent">Memory Update Component</a> <sup class="type-c" title="class">c</sup>
    </dd>
   </dl>
  </div>
@@ -4506,7 +4627,7 @@ This section provides details for each class and property defined by CO-META.
   <h3>Union Component<sup class="type-c" title="class">c</sup> <span class="backlink"> back to <a href="#toc">ToC</a> or <a href="#classes">Class ToC</a> </span></h3>
   <p><strong>IRI:</strong> https://w3id.org/ontologies-ULL/CO-META#UnionComponent</p>
   <div class="comment">
-   <span class="markdown">Population operator that joins, without repetitions, the populations it receives and the solutions of the data structures it reads.</span>
+   <span class="markdown">Population operator that joins, without repetitions, the populations it receives and the solutions of the solution memories it reads.</span>
   </div>
   <dl class="description">
    <dt>
@@ -4521,14 +4642,14 @@ This section provides details for each class and property defined by CO-META.
   <h3>Update Best Component<sup class="type-c" title="class">c</sup> <span class="backlink"> back to <a href="#toc">ToC</a> or <a href="#classes">Class ToC</a> </span></h3>
   <p><strong>IRI:</strong> https://w3id.org/ontologies-ULL/CO-META#UpdateBestComponent</p>
   <div class="comment">
-   <span class="markdown">Data handler that updates the best solution or solutions found so far by the algorithm. If it writes a data structure, it keeps there the best solution seen: a single one for a scalar structure, or one per position (e.g. per particle) for a collection.</span>
+   <span class="markdown">Memory update that keeps in the memory it writes the best solutions it has received, without repetitions and up to the storage size (e.g. the elite set of a GRASP with path relinking), and passes them on.</span>
   </div>
   <dl class="description">
    <dt>
     has super-classes
    </dt>
    <dd>
-    <a href="#DataHandlerComponent" title="https://w3id.org/ontologies-ULL/CO-META#DataHandlerComponent">Data Handler Component</a> <sup class="type-c" title="class">c</sup>
+    <a href="#MemoryUpdateComponent" title="https://w3id.org/ontologies-ULL/CO-META#MemoryUpdateComponent">Memory Update Component</a> <sup class="type-c" title="class">c</sup>
    </dd>
   </dl>
  </div>
@@ -4559,7 +4680,7 @@ This section provides details for each class and property defined by CO-META.
     has members
    </dt>
    <dd>
-    <a href="#AnyBoolean" title="https://w3id.org/ontologies-ULL/CO-META#AnyBoolean">Any Boolean</a> <sup class="type-ni" title="named individual">ni</sup>, <a href="#AnyInteger" title="https://w3id.org/ontologies-ULL/CO-META#AnyInteger">Any Integer</a> <sup class="type-ni" title="named individual">ni</sup>, <a href="#AnyReal" title="https://w3id.org/ontologies-ULL/CO-META#AnyReal">Any Real</a> <sup class="type-ni" title="named individual">ni</sup>, <a href="#AnySolution" title="https://w3id.org/ontologies-ULL/CO-META#AnySolution">Any Solution</a> <sup class="type-ni" title="named individual">ni</sup>, <a href="#BinaryIntegers" title="https://w3id.org/ontologies-ULL/CO-META#BinaryIntegers">Binary Integers</a> <sup class="type-ni" title="named individual">ni</sup>, <a href="#NonNegativeIntegers" title="https://w3id.org/ontologies-ULL/CO-META#NonNegativeIntegers">Non-Negative Integers</a> <sup class="type-ni" title="named individual">ni</sup>, <a href="#NonNegativeReals" title="https://w3id.org/ontologies-ULL/CO-META#NonNegativeReals">Non-Negative Reals</a> <sup class="type-ni" title="named individual">ni</sup>, <a href="#PositiveIntegers" title="https://w3id.org/ontologies-ULL/CO-META#PositiveIntegers">Positive Integers</a> <sup class="type-ni" title="named individual">ni</sup>, <a href="#PositiveReals" title="https://w3id.org/ontologies-ULL/CO-META#PositiveReals">Positive Reals</a> <sup class="type-ni" title="named individual">ni</sup>, <a href="#UnitInterval" title="https://w3id.org/ontologies-ULL/CO-META#UnitInterval">Unit Interval</a> <sup class="type-ni" title="named individual">ni</sup>
+    <a href="#AnyBoolean" title="https://w3id.org/ontologies-ULL/CO-META#AnyBoolean">Any Boolean</a> <sup class="type-ni" title="named individual">ni</sup>, <a href="#AnyInteger" title="https://w3id.org/ontologies-ULL/CO-META#AnyInteger">Any Integer</a> <sup class="type-ni" title="named individual">ni</sup>, <a href="#AnyReal" title="https://w3id.org/ontologies-ULL/CO-META#AnyReal">Any Real</a> <sup class="type-ni" title="named individual">ni</sup>, <a href="#BinaryIntegers" title="https://w3id.org/ontologies-ULL/CO-META#BinaryIntegers">Binary Integers</a> <sup class="type-ni" title="named individual">ni</sup>, <a href="#NonNegativeIntegers" title="https://w3id.org/ontologies-ULL/CO-META#NonNegativeIntegers">Non-Negative Integers</a> <sup class="type-ni" title="named individual">ni</sup>, <a href="#NonNegativeReals" title="https://w3id.org/ontologies-ULL/CO-META#NonNegativeReals">Non-Negative Reals</a> <sup class="type-ni" title="named individual">ni</sup>, <a href="#PositiveIntegers" title="https://w3id.org/ontologies-ULL/CO-META#PositiveIntegers">Positive Integers</a> <sup class="type-ni" title="named individual">ni</sup>, <a href="#PositiveReals" title="https://w3id.org/ontologies-ULL/CO-META#PositiveReals">Positive Reals</a> <sup class="type-ni" title="named individual">ni</sup>, <a href="#UnitInterval" title="https://w3id.org/ontologies-ULL/CO-META#UnitInterval">Unit Interval</a> <sup class="type-ni" title="named individual">ni</sup>
    </dd>
    <dt>
     is disjoint with
@@ -4613,7 +4734,7 @@ This section provides details for each class and property defined by CO-META.
     is in range of
    </dt>
    <dd>
-    <a href="#hasColumnCount" title="https://w3id.org/ontologies-ULL/CO-META#hasColumnCount">has column count</a> <sup class="type-op" title="object property">op</sup>, <a href="#hasExclusiveLowerBound" title="https://w3id.org/ontologies-ULL/CO-META#hasExclusiveLowerBound">has exclusive lower bound</a> <sup class="type-op" title="object property">op</sup>, <a href="#hasExclusiveUpperBound" title="https://w3id.org/ontologies-ULL/CO-META#hasExclusiveUpperBound">has exclusive upper bound</a> <sup class="type-op" title="object property">op</sup>, <a href="#hasInitialValue" title="https://w3id.org/ontologies-ULL/CO-META#hasInitialValue">has initial value</a> <sup class="type-op" title="object property">op</sup>, <a href="#hasLength" title="https://w3id.org/ontologies-ULL/CO-META#hasLength">has length</a> <sup class="type-op" title="object property">op</sup>, <a href="#hasLowerBound" title="https://w3id.org/ontologies-ULL/CO-META#hasLowerBound">has lower bound</a> <sup class="type-op" title="object property">op</sup>, <a href="#hasRowCount" title="https://w3id.org/ontologies-ULL/CO-META#hasRowCount">has row count</a> <sup class="type-op" title="object property">op</sup>, <a href="#hasUpperBound" title="https://w3id.org/ontologies-ULL/CO-META#hasUpperBound">has upper bound</a> <sup class="type-op" title="object property">op</sup>
+    <a href="#hasColumnCount" title="https://w3id.org/ontologies-ULL/CO-META#hasColumnCount">has column count</a> <sup class="type-op" title="object property">op</sup>, <a href="#hasExclusiveLowerBound" title="https://w3id.org/ontologies-ULL/CO-META#hasExclusiveLowerBound">has exclusive lower bound</a> <sup class="type-op" title="object property">op</sup>, <a href="#hasExclusiveUpperBound" title="https://w3id.org/ontologies-ULL/CO-META#hasExclusiveUpperBound">has exclusive upper bound</a> <sup class="type-op" title="object property">op</sup>, <a href="#hasLength" title="https://w3id.org/ontologies-ULL/CO-META#hasLength">has length</a> <sup class="type-op" title="object property">op</sup>, <a href="#hasLowerBound" title="https://w3id.org/ontologies-ULL/CO-META#hasLowerBound">has lower bound</a> <sup class="type-op" title="object property">op</sup>, <a href="#hasRowCount" title="https://w3id.org/ontologies-ULL/CO-META#hasRowCount">has row count</a> <sup class="type-op" title="object property">op</sup>, <a href="#hasUpperBound" title="https://w3id.org/ontologies-ULL/CO-META#hasUpperBound">has upper bound</a> <sup class="type-op" title="object property">op</sup>
    </dd>
    <dt>
     is disjoint with
@@ -4659,33 +4780,18 @@ This section provides details for each class and property defined by CO-META.
    </dd>
   </dl>
  </div>
- <div class="entity" id="VelocityMatrix">
-  <h3>Velocity Matrix<sup class="type-c" title="class">c</sup> <span class="backlink"> back to <a href="#toc">ToC</a> or <a href="#classes">Class ToC</a> </span></h3>
-  <p><strong>IRI:</strong> https://w3id.org/ontologies-ULL/CO-META#VelocityMatrix</p>
-  <div class="comment">
-   <span class="markdown">Velocity of each particle of the population in each dimension of the solution, in particle swarm optimization.</span>
-  </div>
-  <dl class="description">
-   <dt>
-    has super-classes
-   </dt>
-   <dd>
-    <a href="#DataStructure" title="https://w3id.org/ontologies-ULL/CO-META#DataStructure">Data Structure</a> <sup class="type-c" title="class">c</sup>
-   </dd>
-  </dl>
- </div>
  <div class="entity" id="VelocityUpdateComponent">
   <h3>Velocity Update Component<sup class="type-c" title="class">c</sup> <span class="backlink"> back to <a href="#toc">ToC</a> or <a href="#classes">Class ToC</a> </span></h3>
   <p><strong>IRI:</strong> https://w3id.org/ontologies-ULL/CO-META#VelocityUpdateComponent</p>
   <div class="comment">
-   <span class="markdown">Data handler that updates the velocity of each particle it receives from its inertia and the attraction towards its personal best and the global best.</span>
+   <span class="markdown">Modification component that updates the velocity of each particle it receives from its inertia and the attraction towards its personal best and the best solution found by the swarm (global topology). Each particle carries its velocity and its personal best, which this component also updates.</span>
   </div>
   <dl class="description">
    <dt>
     has super-classes
    </dt>
    <dd>
-    <a href="#DataHandlerComponent" title="https://w3id.org/ontologies-ULL/CO-META#DataHandlerComponent">Data Handler Component</a> <sup class="type-c" title="class">c</sup>
+    <a href="#ModificationComponent" title="https://w3id.org/ontologies-ULL/CO-META#ModificationComponent">Modification Component</a> <sup class="type-c" title="class">c</sup>
    </dd>
   </dl>
  </div>
@@ -4693,6 +4799,7 @@ This section provides details for each class and property defined by CO-META.
  <h3 id="properties" class="list">Object Properties</h3>
  <ul class="hlist">
   <li><a href="#bindsQuantity" title="https://w3id.org/ontologies-ULL/CO-META#bindsQuantity">binds quantity</a></li>
+  <li><a href="#controlsParameter" title="https://w3id.org/ontologies-ULL/CO-META#controlsParameter">controls parameter</a></li>
   <li><a href="#hasBaseType" title="https://w3id.org/ontologies-ULL/CO-META#hasBaseType">has base type</a></li>
   <li><a href="#hasCandidateInput" title="https://w3id.org/ontologies-ULL/CO-META#hasCandidateInput">has candidate input</a></li>
   <li><a href="#hasCandidateOutput" title="https://w3id.org/ontologies-ULL/CO-META#hasCandidateOutput">has candidate output</a></li>
@@ -4712,7 +4819,6 @@ This section provides details for each class and property defined by CO-META.
   <li><a href="#hasExclusiveUpperBound" title="https://w3id.org/ontologies-ULL/CO-META#hasExclusiveUpperBound">has exclusive upper bound</a></li>
   <li><a href="#hasExecution" title="https://w3id.org/ontologies-ULL/CO-META#hasExecution">has execution</a></li>
   <li><a href="#hasHeuristic" title="https://w3id.org/ontologies-ULL/CO-META#hasHeuristic">has heuristic</a></li>
-  <li><a href="#hasInitialValue" title="https://w3id.org/ontologies-ULL/CO-META#hasInitialValue">has initial value</a></li>
   <li><a href="#hasInput" title="https://w3id.org/ontologies-ULL/CO-META#hasInput"> <span>has Input</span> </a></li>
   <li><a href="#hasInputEnd" title="https://w3id.org/ontologies-ULL/CO-META#hasInputEnd"> <span>has Input End</span> </a></li>
   <li><a href="#hasInputStart" title="https://w3id.org/ontologies-ULL/CO-META#hasInputStart"> <span>has Input Start</span> </a></li>
@@ -4776,6 +4882,30 @@ This section provides details for each class and property defined by CO-META.
     </dt>
     <dd>
      <a href="#ProblemData" title="https://w3id.org/ontologies-ULL/CO-META#ProblemData">Problem Data</a> <sup class="type-c" title="class">c</sup>
+    </dd>
+   </dl>
+  </div>
+ </div>
+ <div class="entity" id="controlsParameter">
+  <h3>controls parameter<sup class="type-op" title="object property">op</sup> <span class="backlink"> back to <a href="#toc">ToC</a> or <a href="#objectproperties">Object Property ToC</a> </span></h3>
+  <p><strong>IRI:</strong> https://w3id.org/ontologies-ULL/CO-META#controlsParameter</p>
+  <div class="comment">
+   <span class="markdown">Component parameter whose value the component changes while the algorithm runs (parameter control), e.g. the temperature of a Metropolis acceptance, lowered by a cooling schedule. The controlling component sets its value from the start, so a configuration does not give it one. A component parameter has at most one controlling component.</span>
+  </div>
+  <div class="description">
+   <p><strong>has characteristics: </strong> inverse functional</p>
+   <dl>
+    <dt>
+     has domain
+    </dt>
+    <dd>
+     <a href="#ParameterControlComponent" title="https://w3id.org/ontologies-ULL/CO-META#ParameterControlComponent">Parameter Control Component</a> <sup class="type-c" title="class">c</sup>
+    </dd>
+    <dt>
+     has range
+    </dt>
+    <dd>
+     <a href="#ComponentParameter" title="https://w3id.org/ontologies-ULL/CO-META#ComponentParameter">Component Parameter</a> <sup class="type-c" title="class">c</sup>
     </dd>
    </dl>
   </div>
@@ -5228,30 +5358,6 @@ This section provides details for each class and property defined by CO-META.
    </dl>
   </div>
  </div>
- <div class="entity" id="hasInitialValue">
-  <h3>has initial value<sup class="type-op" title="object property">op</sup> <span class="backlink"> back to <a href="#toc">ToC</a> or <a href="#objectproperties">Object Property ToC</a> </span></h3>
-  <p><strong>IRI:</strong> https://w3id.org/ontologies-ULL/CO-META#hasInitialValue</p>
-  <div class="comment">
-   <span class="markdown">Value of every element of a numeric data structure when the algorithm starts.</span>
-  </div>
-  <div class="description">
-   <p><strong>has characteristics: </strong> functional</p>
-   <dl>
-    <dt>
-     has domain
-    </dt>
-    <dd>
-     <a href="#DataStructure" title="https://w3id.org/ontologies-ULL/CO-META#DataStructure">Data Structure</a> <sup class="type-c" title="class">c</sup>
-    </dd>
-    <dt>
-     has range
-    </dt>
-    <dd>
-     <a href="#ValueSpecification" title="https://w3id.org/ontologies-ULL/CO-META#ValueSpecification">Value Specification</a> <sup class="type-c" title="class">c</sup>
-    </dd>
-   </dl>
-  </div>
- </div>
  <div class="entity" id="hasInput">
   <h3>has Input<sup class="type-op" title="object property">op</sup> <span class="backlink"> back to <a href="#toc">ToC</a> or <a href="#objectproperties">Object Property ToC</a> </span></h3>
   <p><strong>IRI:</strong> https://w3id.org/ontologies-ULL/CO-META#hasInput</p>
@@ -5648,7 +5754,7 @@ This section provides details for each class and property defined by CO-META.
   <h3>has result<sup class="type-op" title="object property">op</sup> <span class="backlink"> back to <a href="#toc">ToC</a> or <a href="#objectproperties">Object Property ToC</a> </span></h3>
   <p><strong>IRI:</strong> https://w3id.org/ontologies-ULL/CO-META#hasResult</p>
   <div class="comment">
-   <span class="markdown">Data structure whose solutions are the result of the metaheuristic. Without it, the result is the best solution found or, with several objectives, the non-dominated solutions found.</span>
+   <span class="markdown">Solution memory whose solutions are the result of the metaheuristic (e.g. the external archive of a multi-objective algorithm). Without it, the result is the best solution found or, with several objectives, the non-dominated solutions found.</span>
   </div>
   <div class="description">
    <p><strong>has characteristics: </strong> functional</p>
@@ -5663,7 +5769,7 @@ This section provides details for each class and property defined by CO-META.
      has range
     </dt>
     <dd>
-     <a href="#DataStructure" title="https://w3id.org/ontologies-ULL/CO-META#DataStructure">Data Structure</a> <sup class="type-c" title="class">c</sup>
+     <a href="#SolutionMemory" title="https://w3id.org/ontologies-ULL/CO-META#SolutionMemory">Solution Memory</a> <sup class="type-c" title="class">c</sup>
     </dd>
    </dl>
   </div>
@@ -5739,7 +5845,7 @@ This section provides details for each class and property defined by CO-META.
   <h3>has shape<sup class="type-op" title="object property">op</sup> <span class="backlink"> back to <a href="#toc">ToC</a> or <a href="#objectproperties">Object Property ToC</a> </span></h3>
   <p><strong>IRI:</strong> https://w3id.org/ontologies-ULL/CO-META#hasShape</p>
   <div class="comment">
-   <span class="markdown">Shape in which the values of a quantity or of a data structure are organized.</span>
+   <span class="markdown">Shape in which the values of a quantity are organized.</span>
   </div>
   <div class="description">
    <p><strong>has characteristics: </strong> functional</p>
@@ -5748,7 +5854,7 @@ This section provides details for each class and property defined by CO-META.
      has domain
     </dt>
     <dd>
-     <a href="#DataStructure" title="https://w3id.org/ontologies-ULL/CO-META#DataStructure">Data Structure</a> <sup class="type-c" title="class">c</sup> <span class="logic">or</span> <a href="#DecisionVariable" title="https://w3id.org/ontologies-ULL/CO-META#DecisionVariable">Decision Variable</a> <sup class="type-c" title="class">c</sup> <span class="logic">or</span> <a href="#ProblemData" title="https://w3id.org/ontologies-ULL/CO-META#ProblemData">Problem Data</a> <sup class="type-c" title="class">c</sup>
+     <a href="#DecisionVariable" title="https://w3id.org/ontologies-ULL/CO-META#DecisionVariable">Decision Variable</a> <sup class="type-c" title="class">c</sup> <span class="logic">or</span> <a href="#ProblemData" title="https://w3id.org/ontologies-ULL/CO-META#ProblemData">Problem Data</a> <sup class="type-c" title="class">c</sup>
     </dd>
     <dt>
      has range
@@ -5914,7 +6020,7 @@ This section provides details for each class and property defined by CO-META.
   <h3>has value domain<sup class="type-op" title="object property">op</sup> <span class="backlink"> back to <a href="#toc">ToC</a> or <a href="#objectproperties">Object Property ToC</a> </span></h3>
   <p><strong>IRI:</strong> https://w3id.org/ontologies-ULL/CO-META#hasValueDomain</p>
   <div class="comment">
-   <span class="markdown">Set of values that a quantity of the problem, a data structure or a parameter of the algorithm can take. The value domain of a component parameter narrows that of its parameter.</span>
+   <span class="markdown">Set of values that a quantity of the problem or a parameter of the algorithm can take. The value domain of a component parameter narrows that of its parameter.</span>
   </div>
   <div class="description">
    <p><strong>has characteristics: </strong> functional</p>
@@ -5923,7 +6029,7 @@ This section provides details for each class and property defined by CO-META.
      has domain
     </dt>
     <dd>
-     <a href="#Column" title="https://w3id.org/ontologies-ULL/CO-META#Column">Column</a> <sup class="type-c" title="class">c</sup> <span class="logic">or</span> <a href="#ComponentParameter" title="https://w3id.org/ontologies-ULL/CO-META#ComponentParameter">Component Parameter</a> <sup class="type-c" title="class">c</sup> <span class="logic">or</span> <a href="#DataStructure" title="https://w3id.org/ontologies-ULL/CO-META#DataStructure">Data Structure</a> <sup class="type-c" title="class">c</sup> <span class="logic">or</span> <a href="#DecisionVariable" title="https://w3id.org/ontologies-ULL/CO-META#DecisionVariable">Decision Variable</a> <sup class="type-c" title="class">c</sup> <span class="logic">or</span> <a href="#InputParameter" title="https://w3id.org/ontologies-ULL/CO-META#InputParameter">Input Parameter</a> <sup class="type-c" title="class">c</sup> <span class="logic">or</span> <a href="#Parameter" title="https://w3id.org/ontologies-ULL/CO-META#Parameter">Parameter</a> <sup class="type-c" title="class">c</sup>
+     <a href="#Column" title="https://w3id.org/ontologies-ULL/CO-META#Column">Column</a> <sup class="type-c" title="class">c</sup> <span class="logic">or</span> <a href="#ComponentParameter" title="https://w3id.org/ontologies-ULL/CO-META#ComponentParameter">Component Parameter</a> <sup class="type-c" title="class">c</sup> <span class="logic">or</span> <a href="#DecisionVariable" title="https://w3id.org/ontologies-ULL/CO-META#DecisionVariable">Decision Variable</a> <sup class="type-c" title="class">c</sup> <span class="logic">or</span> <a href="#InputParameter" title="https://w3id.org/ontologies-ULL/CO-META#InputParameter">Input Parameter</a> <sup class="type-c" title="class">c</sup> <span class="logic">or</span> <a href="#Parameter" title="https://w3id.org/ontologies-ULL/CO-META#Parameter">Parameter</a> <sup class="type-c" title="class">c</sup>
     </dd>
     <dt>
      has range
@@ -7321,7 +7427,6 @@ This section provides details for each class and property defined by CO-META.
   <li><a href="#AnyBoolean" title="https://w3id.org/ontologies-ULL/CO-META#AnyBoolean">Any Boolean</a></li>
   <li><a href="#AnyInteger" title="https://w3id.org/ontologies-ULL/CO-META#AnyInteger">Any Integer</a></li>
   <li><a href="#AnyReal" title="https://w3id.org/ontologies-ULL/CO-META#AnyReal">Any Real</a></li>
-  <li><a href="#AnySolution" title="https://w3id.org/ontologies-ULL/CO-META#AnySolution">Any Solution</a></li>
   <li><a href="#BinaryIntegers" title="https://w3id.org/ontologies-ULL/CO-META#BinaryIntegers">Binary Integers</a></li>
   <li><a href="#BlendAlpha" title="https://w3id.org/ontologies-ULL/CO-META#BlendAlpha">Blend Alpha</a></li>
   <li><a href="#Booleans" title="https://w3id.org/ontologies-ULL/CO-META#Booleans">Booleans</a></li>
@@ -7334,9 +7439,12 @@ This section provides details for each class and property defined by CO-META.
   <li><a href="#Elitism" title="https://w3id.org/ontologies-ULL/CO-META#Elitism">Elitism</a></li>
   <li><a href="#Evaluations" title="https://w3id.org/ontologies-ULL/CO-META#Evaluations">Evaluations</a></li>
   <li><a href="#FeasibilityFirstHandling" title="https://w3id.org/ontologies-ULL/CO-META#FeasibilityFirstHandling">Feasibility First</a></li>
+  <li><a href="#FinalValue" title="https://w3id.org/ontologies-ULL/CO-META#FinalValue">Final Value</a></li>
   <li><a href="#GlobalBestInfluence" title="https://w3id.org/ontologies-ULL/CO-META#GlobalBestInfluence">Global Best Influence</a></li>
   <li><a href="#HeuristicInfluence" title="https://w3id.org/ontologies-ULL/CO-META#HeuristicInfluence">Heuristic Influence</a></li>
   <li><a href="#InertiaFactor" title="https://w3id.org/ontologies-ULL/CO-META#InertiaFactor">Inertia Factor</a></li>
+  <li><a href="#InitialPheromone" title="https://w3id.org/ontologies-ULL/CO-META#InitialPheromone">Initial Pheromone</a></li>
+  <li><a href="#InitialValue" title="https://w3id.org/ontologies-ULL/CO-META#InitialValue">Initial Value</a></li>
   <li><a href="#InlineFormat" title="https://w3id.org/ontologies-ULL/CO-META#InlineFormat">Inline</a></li>
   <li><a href="#Integers" title="https://w3id.org/ontologies-ULL/CO-META#Integers">Integers</a></li>
   <li><a href="#IterationTrace" title="https://w3id.org/ontologies-ULL/CO-META#IterationTrace">Iteration trace</a></li>
@@ -7348,6 +7456,7 @@ This section provides details for each class and property defined by CO-META.
   <li><a href="#MutationProbability" title="https://w3id.org/ontologies-ULL/CO-META#MutationProbability">Mutation Probability</a></li>
   <li><a href="#MutationStrength" title="https://w3id.org/ontologies-ULL/CO-META#MutationStrength">Mutation Strength</a></li>
   <li><a href="#NeighbourhoodCount" title="https://w3id.org/ontologies-ULL/CO-META#NeighbourhoodCount">Neighbourhood Count</a></li>
+  <li><a href="#NeighbourhoodIndex" title="https://w3id.org/ontologies-ULL/CO-META#NeighbourhoodIndex">Neighbourhood Index</a></li>
   <li><a href="#NoTrace" title="https://w3id.org/ontologies-ULL/CO-META#NoTrace">No trace</a></li>
   <li><a href="#NonNegativeIntegers" title="https://w3id.org/ontologies-ULL/CO-META#NonNegativeIntegers">Non-Negative Integers</a></li>
   <li><a href="#NonNegativeReals" title="https://w3id.org/ontologies-ULL/CO-META#NonNegativeReals">Non-Negative Reals</a></li>
@@ -7367,9 +7476,9 @@ This section provides details for each class and property defined by CO-META.
   <li><a href="#Scalar" title="https://w3id.org/ontologies-ULL/CO-META#Scalar">Scalar</a></li>
   <li><a href="#SolutionFirstDimensionSize" title="https://w3id.org/ontologies-ULL/CO-META#SolutionFirstDimensionSize">Solution First Dimension Size</a></li>
   <li><a href="#SolutionSecondDimensionSize" title="https://w3id.org/ontologies-ULL/CO-META#SolutionSecondDimensionSize">Solution Second Dimension Size</a></li>
-  <li><a href="#Solutions" title="https://w3id.org/ontologies-ULL/CO-META#Solutions">Solutions</a></li>
   <li><a href="#StorageSize" title="https://w3id.org/ontologies-ULL/CO-META#StorageSize">Storage Size</a></li>
   <li><a href="#TargetValue" title="https://w3id.org/ontologies-ULL/CO-META#TargetValue">Target Value</a></li>
+  <li><a href="#Temperature" title="https://w3id.org/ontologies-ULL/CO-META#Temperature">Temperature</a></li>
   <li><a href="#Time" title="https://w3id.org/ontologies-ULL/CO-META#Time">Time</a></li>
   <li><a href="#TournamentSize" title="https://w3id.org/ontologies-ULL/CO-META#TournamentSize">Tournament Size</a></li>
   <li><a href="#UnitInterval" title="https://w3id.org/ontologies-ULL/CO-META#UnitInterval">Unit Interval</a></li>
@@ -7436,27 +7545,6 @@ This section provides details for each class and property defined by CO-META.
    </dt>
    <dd>
     <a href="#hasBaseType" title="https://w3id.org/ontologies-ULL/CO-META#hasBaseType">has base type</a> <sup class="type-op" title="object property">op</sup> <a href="#Reals" title="https://w3id.org/ontologies-ULL/CO-META#Reals">Reals</a> <sup class="type-ni" title="named individual">ni</sup>
-   </dd>
-  </dl>
- </div>
- <div class="entity" id="AnySolution">
-  <h3>Any Solution<sup class="type-ni" title="named individual">ni</sup> <span class="backlink"> back to <a href="#toc">ToC</a> or <a href="#namedindividuals">Named Individual ToC</a> </span></h3>
-  <p><strong>IRI:</strong> https://w3id.org/ontologies-ULL/CO-META#AnySolution</p>
-  <div class="comment">
-   <span class="markdown">Value domain of all candidate solutions of the problem being solved.</span>
-  </div>
-  <dl class="description">
-   <dt>
-    belongs to
-   </dt>
-   <dd>
-    <a href="#ValueDomain" title="https://w3id.org/ontologies-ULL/CO-META#ValueDomain">Value Domain</a> <sup class="type-c" title="class">c</sup>
-   </dd>
-   <dt>
-    has facts
-   </dt>
-   <dd>
-    <a href="#hasBaseType" title="https://w3id.org/ontologies-ULL/CO-META#hasBaseType">has base type</a> <sup class="type-op" title="object property">op</sup> <a href="#Solutions" title="https://w3id.org/ontologies-ULL/CO-META#Solutions">Solutions</a> <sup class="type-ni" title="named individual">ni</sup>
    </dd>
   </dl>
  </div>
@@ -7694,6 +7782,27 @@ This section provides details for each class and property defined by CO-META.
    </dd>
   </dl>
  </div>
+ <div class="entity" id="FinalValue">
+  <h3>Final Value<sup class="type-ni" title="named individual">ni</sup> <span class="backlink"> back to <a href="#toc">ToC</a> or <a href="#namedindividuals">Named Individual ToC</a> </span></h3>
+  <p><strong>IRI:</strong> https://w3id.org/ontologies-ULL/CO-META#FinalValue</p>
+  <div class="comment">
+   <span class="markdown">Value that a schedule gives the parameter it controls when the budget of the enclosing stopping criterion is spent.</span>
+  </div>
+  <dl class="description">
+   <dt>
+    belongs to
+   </dt>
+   <dd>
+    <a href="#Parameter" title="https://w3id.org/ontologies-ULL/CO-META#Parameter">Parameter</a> <sup class="type-c" title="class">c</sup>
+   </dd>
+   <dt>
+    has facts
+   </dt>
+   <dd>
+    <a href="#hasValueDomain" title="https://w3id.org/ontologies-ULL/CO-META#hasValueDomain">has value domain</a> <sup class="type-op" title="object property">op</sup> <a href="#AnyReal" title="https://w3id.org/ontologies-ULL/CO-META#AnyReal">Any Real</a> <sup class="type-ni" title="named individual">ni</sup>
+   </dd>
+  </dl>
+ </div>
  <div class="entity" id="GlobalBestInfluence">
   <h3>Global Best Influence<sup class="type-ni" title="named individual">ni</sup> <span class="backlink"> back to <a href="#toc">ToC</a> or <a href="#namedindividuals">Named Individual ToC</a> </span></h3>
   <p><strong>IRI:</strong> https://w3id.org/ontologies-ULL/CO-META#GlobalBestInfluence</p>
@@ -7763,6 +7872,51 @@ This section provides details for each class and property defined by CO-META.
    </dd>
    <dd>
     <a href="#hasDefaultValue" title="https://w3id.org/ontologies-ULL/CO-META#hasDefaultValue">has default value</a> <sup class="type-dp" title="data property">dp</sup> <span class="literal">"0.7"^^<a href="http://www.w3.org/2001/XMLSchema#decimal" target="_blank" title="http://www.w3.org/2001/XMLSchema#decimal">decimal</a> </span>
+   </dd>
+  </dl>
+ </div>
+ <div class="entity" id="InitialPheromone">
+  <h3>Initial Pheromone<sup class="type-ni" title="named individual">ni</sup> <span class="backlink"> back to <a href="#toc">ToC</a> or <a href="#namedindividuals">Named Individual ToC</a> </span></h3>
+  <p><strong>IRI:</strong> https://w3id.org/ontologies-ULL/CO-META#InitialPheromone</p>
+  <div class="comment">
+   <span class="markdown">Initial pheromone (tau0) on every pair of elements of the pheromone model.</span>
+  </div>
+  <dl class="description">
+   <dt>
+    belongs to
+   </dt>
+   <dd>
+    <a href="#Parameter" title="https://w3id.org/ontologies-ULL/CO-META#Parameter">Parameter</a> <sup class="type-c" title="class">c</sup>
+   </dd>
+   <dt>
+    has facts
+   </dt>
+   <dd>
+    <a href="#hasValueDomain" title="https://w3id.org/ontologies-ULL/CO-META#hasValueDomain">has value domain</a> <sup class="type-op" title="object property">op</sup> <a href="#NonNegativeReals" title="https://w3id.org/ontologies-ULL/CO-META#NonNegativeReals">Non-Negative Reals</a> <sup class="type-ni" title="named individual">ni</sup>
+   </dd>
+   <dd>
+    <a href="#hasDefaultValue" title="https://w3id.org/ontologies-ULL/CO-META#hasDefaultValue">has default value</a> <sup class="type-dp" title="data property">dp</sup> <span class="literal">"1.0"^^<a href="http://www.w3.org/2001/XMLSchema#decimal" target="_blank" title="http://www.w3.org/2001/XMLSchema#decimal">decimal</a> </span>
+   </dd>
+  </dl>
+ </div>
+ <div class="entity" id="InitialValue">
+  <h3>Initial Value<sup class="type-ni" title="named individual">ni</sup> <span class="backlink"> back to <a href="#toc">ToC</a> or <a href="#namedindividuals">Named Individual ToC</a> </span></h3>
+  <p><strong>IRI:</strong> https://w3id.org/ontologies-ULL/CO-META#InitialValue</p>
+  <div class="comment">
+   <span class="markdown">Value that a schedule gives the parameter it controls at the start of the run.</span>
+  </div>
+  <dl class="description">
+   <dt>
+    belongs to
+   </dt>
+   <dd>
+    <a href="#Parameter" title="https://w3id.org/ontologies-ULL/CO-META#Parameter">Parameter</a> <sup class="type-c" title="class">c</sup>
+   </dd>
+   <dt>
+    has facts
+   </dt>
+   <dd>
+    <a href="#hasValueDomain" title="https://w3id.org/ontologies-ULL/CO-META#hasValueDomain">has value domain</a> <sup class="type-op" title="object property">op</sup> <a href="#AnyReal" title="https://w3id.org/ontologies-ULL/CO-META#AnyReal">Any Real</a> <sup class="type-ni" title="named individual">ni</sup>
    </dd>
   </dl>
  </div>
@@ -7988,6 +8142,30 @@ This section provides details for each class and property defined by CO-META.
    </dd>
    <dd>
     <a href="#hasDefaultValue" title="https://w3id.org/ontologies-ULL/CO-META#hasDefaultValue">has default value</a> <sup class="type-dp" title="data property">dp</sup> <span class="literal">"3"^^<a href="http://www.w3.org/2001/XMLSchema#integer" target="_blank" title="http://www.w3.org/2001/XMLSchema#integer">integer</a> </span>
+   </dd>
+  </dl>
+ </div>
+ <div class="entity" id="NeighbourhoodIndex">
+  <h3>Neighbourhood Index<sup class="type-ni" title="named individual">ni</sup> <span class="backlink"> back to <a href="#toc">ToC</a> or <a href="#namedindividuals">Named Individual ToC</a> </span></h3>
+  <p><strong>IRI:</strong> https://w3id.org/ontologies-ULL/CO-META#NeighbourhoodIndex</p>
+  <div class="comment">
+   <span class="markdown">Index k of the neighbourhood of a variable neighbourhood search that a shaking uses: it applies k random moves. A neighbourhood change usually controls it.</span>
+  </div>
+  <dl class="description">
+   <dt>
+    belongs to
+   </dt>
+   <dd>
+    <a href="#Parameter" title="https://w3id.org/ontologies-ULL/CO-META#Parameter">Parameter</a> <sup class="type-c" title="class">c</sup>
+   </dd>
+   <dt>
+    has facts
+   </dt>
+   <dd>
+    <a href="#hasValueDomain" title="https://w3id.org/ontologies-ULL/CO-META#hasValueDomain">has value domain</a> <sup class="type-op" title="object property">op</sup> <a href="#PositiveIntegers" title="https://w3id.org/ontologies-ULL/CO-META#PositiveIntegers">Positive Integers</a> <sup class="type-ni" title="named individual">ni</sup>
+   </dd>
+   <dd>
+    <a href="#hasDefaultValue" title="https://w3id.org/ontologies-ULL/CO-META#hasDefaultValue">has default value</a> <sup class="type-dp" title="data property">dp</sup> <span class="literal">"1"^^<a href="http://www.w3.org/2001/XMLSchema#integer" target="_blank" title="http://www.w3.org/2001/XMLSchema#integer">integer</a> </span>
    </dd>
   </dl>
  </div>
@@ -8384,21 +8562,6 @@ This section provides details for each class and property defined by CO-META.
    </dd>
   </dl>
  </div>
- <div class="entity" id="Solutions">
-  <h3>Solutions<sup class="type-ni" title="named individual">ni</sup> <span class="backlink"> back to <a href="#toc">ToC</a> or <a href="#namedindividuals">Named Individual ToC</a> </span></h3>
-  <p><strong>IRI:</strong> https://w3id.org/ontologies-ULL/CO-META#Solutions</p>
-  <div class="comment">
-   <span class="markdown">Set of candidate solutions of the problem being solved. It is the base type of data structures that store solutions (e.g. archives or tabu lists).</span>
-  </div>
-  <dl class="description">
-   <dt>
-    belongs to
-   </dt>
-   <dd>
-    <a href="#BaseType" title="https://w3id.org/ontologies-ULL/CO-META#BaseType">Base Type</a> <sup class="type-c" title="class">c</sup>
-   </dd>
-  </dl>
- </div>
  <div class="entity" id="StorageSize">
   <h3>Storage Size<sup class="type-ni" title="named individual">ni</sup> <span class="backlink"> back to <a href="#toc">ToC</a> or <a href="#namedindividuals">Named Individual ToC</a> </span></h3>
   <p><strong>IRI:</strong> https://w3id.org/ontologies-ULL/CO-META#StorageSize</p>
@@ -8441,6 +8604,30 @@ This section provides details for each class and property defined by CO-META.
    </dt>
    <dd>
     <a href="#hasValueDomain" title="https://w3id.org/ontologies-ULL/CO-META#hasValueDomain">has value domain</a> <sup class="type-op" title="object property">op</sup> <a href="#AnyReal" title="https://w3id.org/ontologies-ULL/CO-META#AnyReal">Any Real</a> <sup class="type-ni" title="named individual">ni</sup>
+   </dd>
+  </dl>
+ </div>
+ <div class="entity" id="Temperature">
+  <h3>Temperature<sup class="type-ni" title="named individual">ni</sup> <span class="backlink"> back to <a href="#toc">ToC</a> or <a href="#namedindividuals">Named Individual ToC</a> </span></h3>
+  <p><strong>IRI:</strong> https://w3id.org/ontologies-ULL/CO-META#Temperature</p>
+  <div class="comment">
+   <span class="markdown">Temperature of a Metropolis acceptance: the higher, the likelier it accepts a worse candidate. It is a fraction of the current objective value, since the acceptance uses relative degradations. A cooling schedule usually controls it.</span>
+  </div>
+  <dl class="description">
+   <dt>
+    belongs to
+   </dt>
+   <dd>
+    <a href="#Parameter" title="https://w3id.org/ontologies-ULL/CO-META#Parameter">Parameter</a> <sup class="type-c" title="class">c</sup>
+   </dd>
+   <dt>
+    has facts
+   </dt>
+   <dd>
+    <a href="#hasValueDomain" title="https://w3id.org/ontologies-ULL/CO-META#hasValueDomain">has value domain</a> <sup class="type-op" title="object property">op</sup> <a href="#PositiveReals" title="https://w3id.org/ontologies-ULL/CO-META#PositiveReals">Positive Reals</a> <sup class="type-ni" title="named individual">ni</sup>
+   </dd>
+   <dd>
+    <a href="#hasDefaultValue" title="https://w3id.org/ontologies-ULL/CO-META#hasDefaultValue">has default value</a> <sup class="type-dp" title="data property">dp</sup> <span class="literal">"0.1"^^<a href="http://www.w3.org/2001/XMLSchema#decimal" target="_blank" title="http://www.w3.org/2001/XMLSchema#decimal">decimal</a> </span>
    </dd>
   </dl>
  </div>

@@ -67,6 +67,17 @@
                           "liga magnitud"@es .
 
 
+###  https://w3id.org/ontologies-ULL/CO-META#controlsParameter
+:controlsParameter rdf:type owl:ObjectProperty ,
+                            owl:InverseFunctionalProperty ;
+                   rdfs:domain :ParameterControlComponent ;
+                   rdfs:range :ComponentParameter ;
+                   rdfs:comment "Component parameter whose value the component changes while the algorithm runs (parameter control), e.g. the temperature of a Metropolis acceptance, lowered by a cooling schedule. The controlling component sets its value from the start, so a configuration does not give it one. A component parameter has at most one controlling component."@en ,
+                                "Parámetro de componente cuyo valor cambia el componente mientras se ejecuta el algoritmo (control de parámetros), p. ej. la temperatura de una aceptación de Metropolis, que baja un programa de enfriamiento. El componente que lo controla le da valor desde el principio, así que una configuración no se lo da. Un parámetro de componente tiene como mucho un componente que lo controla."@es ;
+                   rdfs:label "controla el parámetro"@es ,
+                              "controls parameter"@en .
+
+
 ###  https://w3id.org/ontologies-ULL/CO-META#hasBaseType
 :hasBaseType rdf:type owl:ObjectProperty ,
                       owl:FunctionalProperty ;
@@ -254,17 +265,6 @@
                          "tiene heurística"@es .
 
 
-###  https://w3id.org/ontologies-ULL/CO-META#hasInitialValue
-:hasInitialValue rdf:type owl:ObjectProperty ,
-                          owl:FunctionalProperty ;
-                 rdfs:domain :DataStructure ;
-                 rdfs:range :ValueSpecification ;
-                 rdfs:comment "Valor de cada elemento de una estructura de datos numérica al empezar el algoritmo."@es ,
-                              "Value of every element of a numeric data structure when the algorithm starts."@en ;
-                 rdfs:label "has initial value"@en ,
-                            "tiene valor inicial"@es .
-
-
 ###  https://w3id.org/ontologies-ULL/CO-META#hasInput
 :hasInput rdf:type owl:ObjectProperty ;
           rdfs:subPropertyOf :isConnectedTo ;
@@ -403,9 +403,9 @@
 :hasResult rdf:type owl:ObjectProperty ,
                     owl:FunctionalProperty ;
            rdfs:domain :Metaheuristic ;
-           rdfs:range :DataStructure ;
-           rdfs:comment "Data structure whose solutions are the result of the metaheuristic. Without it, the result is the best solution found or, with several objectives, the non-dominated solutions found."@en ,
-                        "Estructura de datos cuyas soluciones son el resultado de la metaheurística. Si no se indica, el resultado es la mejor solución encontrada o, con varios objetivos, las soluciones no dominadas encontradas."@es ;
+           rdfs:range :SolutionMemory ;
+           rdfs:comment "Memoria de soluciones cuyas soluciones son el resultado de la metaheurística (p. ej. el archivo externo de un algoritmo multiobjetivo). Si no se indica, el resultado es la mejor solución encontrada o, con varios objetivos, las soluciones no dominadas encontradas."@es ,
+                        "Solution memory whose solutions are the result of the metaheuristic (e.g. the external archive of a multi-objective algorithm). Without it, the result is the best solution found or, with several objectives, the non-dominated solutions found."@en ;
            rdfs:label "has result"@en ,
                       "tiene resultado"@es .
 
@@ -445,14 +445,13 @@
 :hasShape rdf:type owl:ObjectProperty ,
                    owl:FunctionalProperty ;
           rdfs:domain [ rdf:type owl:Class ;
-                        owl:unionOf ( :DataStructure
-                                      :DecisionVariable
+                        owl:unionOf ( :DecisionVariable
                                       :ProblemData
                                     )
                       ] ;
           rdfs:range :DataShape ;
-          rdfs:comment "Forma en que se organizan los valores de una magnitud o de una estructura de datos."@es ,
-                       "Shape in which the values of a quantity or of a data structure are organized."@en ;
+          rdfs:comment "Forma en que se organizan los valores de una magnitud."@es ,
+                       "Shape in which the values of a quantity are organized."@en ;
           rdfs:label "has shape"@en ,
                      "tiene forma"@es .
 
@@ -535,15 +534,14 @@
                 rdfs:domain [ rdf:type owl:Class ;
                               owl:unionOf ( :Column
                                             :ComponentParameter
-                                            :DataStructure
                                             :DecisionVariable
                                             :InputParameter
                                             :Parameter
                                           )
                             ] ;
                 rdfs:range :ValueDomain ;
-                rdfs:comment "Conjunto de valores que puede tomar una magnitud del problema, una estructura de datos o un parámetro del algoritmo. El dominio de valores de un parámetro de componente restringe el de su parámetro."@es ,
-                             "Set of values that a quantity of the problem, a data structure or a parameter of the algorithm can take. The value domain of a component parameter narrows that of its parameter."@en ;
+                rdfs:comment "Conjunto de valores que puede tomar una magnitud del problema o un parámetro del algoritmo. El dominio de valores de un parámetro de componente restringe el de su parámetro."@es ,
+                             "Set of values that a quantity of the problem or a parameter of the algorithm can take. The value domain of a component parameter narrows that of its parameter."@en ;
                 rdfs:label "has value domain"@en ,
                            "tiene dominio de valores"@es .
 
@@ -1239,9 +1237,18 @@
                                            "Componente de vecindario adaptable"@es .
 
 
+###  https://w3id.org/ontologies-ULL/CO-META#AdaptiveParameterControlComponent
+:AdaptiveParameterControlComponent rdf:type owl:Class ;
+                                   rdfs:subClassOf :ParameterControlComponent ;
+                                   rdfs:comment "Control de parámetros que cambia el valor según información de la búsqueda, como si la candidata mejoró la solución actual (p. ej. el cambio de vecindario de una búsqueda de vecindario variable)."@es ,
+                                                "Parameter control that changes the value from feedback of the search, such as whether the candidate improved the current solution (e.g. the neighbourhood change of a variable neighbourhood search)."@en ;
+                                   rdfs:label "Adaptive Parameter Control Component"@en ,
+                                              "Componente de control adaptativo de parámetros"@es .
+
+
 ###  https://w3id.org/ontologies-ULL/CO-META#AntConstructionComponent
 :AntConstructionComponent rdf:type owl:Class ;
-                          rdfs:subClassOf :ConstructionComponent ,
+                          rdfs:subClassOf :ModelBasedConstructionComponent ,
                                           [ rdf:type owl:Restriction ;
                                             owl:onProperty :hasParameter ;
                                             owl:someValuesFrom [ rdf:type owl:Restriction ;
@@ -1253,35 +1260,38 @@
                                             owl:onProperty :hasParameter ;
                                             owl:someValuesFrom [ rdf:type owl:Restriction ;
                                                                  owl:onProperty :hasType ;
+                                                                 owl:hasValue :InitialPheromone
+                                                               ]
+                                          ] ,
+                                          [ rdf:type owl:Restriction ;
+                                            owl:onProperty :hasParameter ;
+                                            owl:someValuesFrom [ rdf:type owl:Restriction ;
+                                                                 owl:onProperty :hasType ;
                                                                  owl:hasValue :PheromoneInfluence
                                                                ]
                                           ] ,
                                           [ rdf:type owl:Restriction ;
                                             owl:onProperty :readsData ;
-                                            owl:someValuesFrom :PheromoneMatrix
+                                            owl:someValuesFrom :PheromoneModel
                                           ] ;
-                          rdfs:comment "Componente de construcción que crea cada solución eligiendo el siguiente elemento con probabilidad proporcional a feromona^alfa · heurística^beta, donde las feromonas son la matriz que lee el componente, y alfa y beta sus parámetros de influencia de la feromona y de la heurística."@es ,
-                                       "Construction component that builds each solution by choosing the next element with probability proportional to pheromone^alpha · heuristic^beta, where the pheromones are the matrix the component reads, and alpha and beta its pheromone and heuristic influence parameters."@en ;
+                          rdfs:comment "Construcción basada en modelo de la optimización por colonia de hormigas: crea cada solución eligiendo el siguiente elemento con probabilidad proporcional a feromona^alfa · heurística^beta, donde las feromonas son el modelo de feromonas que lee el componente, que inicia con la feromona inicial (tau0), y alfa y beta son sus parámetros de influencia de la feromona y de la heurística."@es ,
+                                       "Model-based construction of ant colony optimization: it builds each solution by choosing the next element with probability proportional to pheromone^alpha · heuristic^beta, where the pheromones are the pheromone model the component reads, which it initializes with the initial pheromone (tau0), and alpha and beta are its pheromone and heuristic influence parameters."@en ;
                           rdfs:label "Ant Construction Component"@en ,
                                      "Componente de construcción por hormigas"@es .
 
 
 ###  https://w3id.org/ontologies-ULL/CO-META#ArchiveUpdateComponent
 :ArchiveUpdateComponent rdf:type owl:Class ;
-                        rdfs:subClassOf :DataHandlerComponent ,
+                        rdfs:subClassOf :MemoryUpdateComponent ,
                                         [ rdf:type owl:Restriction ;
                                           owl:onProperty :hasParameter ;
                                           owl:someValuesFrom [ rdf:type owl:Restriction ;
                                                                owl:onProperty :hasType ;
                                                                owl:hasValue :StorageSize
                                                              ]
-                                        ] ,
-                                        [ rdf:type owl:Restriction ;
-                                          owl:onProperty :writesData ;
-                                          owl:someValuesFrom :SolutionArchive
                                         ] ;
-                        rdfs:comment "Data handler that replaces the content of the archive it writes with the solutions it receives, and passes them on."@en ,
-                                     "Manejador de datos que sustituye el contenido del archivo que escribe por las soluciones que recibe, y las deja pasar."@es ;
+                        rdfs:comment "Actualización de memoria que sustituye el contenido de la memoria que escribe por las soluciones que recibe, hasta el tamaño de almacenamiento (p. ej. el archivo externo de SPEA2), y las deja pasar."@es ,
+                                     "Memory update that replaces the content of the memory it writes with the solutions it receives, up to the storage size (e.g. the external archive of SPEA2), and passes them on."@en ;
                         rdfs:label "Archive Update Component"@en ,
                                    "Componente de actualización del archivo"@es .
 
@@ -1292,11 +1302,10 @@
                                 owl:oneOf ( :Booleans
                                             :Integers
                                             :Reals
-                                            :Solutions
                                           )
                               ] ;
-          rdfs:comment "Conjunto en el que se basa un dominio de valores: booleanos, enteros, reales o soluciones candidatas."@es ,
-                       "Set on which a value domain is based: booleans, integers, reals or candidate solutions."@en ;
+          rdfs:comment "Conjunto en el que se basa un dominio de valores: booleanos, enteros o reales."@es ,
+                       "Set on which a value domain is based: booleans, integers or reals."@en ;
           rdfs:label "Base Type"@en ,
                      "Tipo base"@es .
 
@@ -1608,8 +1617,8 @@
 
 ###  https://w3id.org/ontologies-ULL/CO-META#DataStructure
 :DataStructure rdf:type owl:Class ;
-               rdfs:comment "Data structure that stores information used by the algorithm during its execution."@en ,
-                            "Estructura de datos que almacena información utilizada por el algoritmo durante su ejecución."@es ;
+               rdfs:comment "Memoria del algoritmo: información que conserva entre iteraciones y que leen y escriben varios de sus componentes (memoria adaptativa), como una memoria de soluciones o un modelo probabilístico."@es ,
+                            "Memory of the algorithm: information that it keeps across iterations and that several of its components read and write (adaptive memory), such as a solution memory or a probabilistic model."@en ;
                rdfs:label "Data Structure"@en ,
                           "Estructura de datos"@es .
 
@@ -1622,6 +1631,15 @@
                                "Quantity whose value is chosen by the solution method. An assignment of values to all the decision variables of a problem is a candidate solution."@en ;
                   rdfs:label "Decision Variable"@en ,
                              "Variable de decisión"@es .
+
+
+###  https://w3id.org/ontologies-ULL/CO-META#DeterministicParameterControlComponent
+:DeterministicParameterControlComponent rdf:type owl:Class ;
+                                        rdfs:subClassOf :ParameterControlComponent ;
+                                        rdfs:comment "Control de parámetros que cambia el valor según una regla fija, sin información de la búsqueda, normalmente en función del tiempo o de las iteraciones consumidas (p. ej. un programa de enfriamiento)."@es ,
+                                                     "Parameter control that changes the value by a fixed rule, without feedback from the search, usually as a function of the time or the iterations spent (e.g. a cooling schedule)."@en ;
+                                        rdfs:label "Componente de control determinista de parámetros"@es ,
+                                                   "Deterministic Parameter Control Component"@en .
 
 
 ###  https://w3id.org/ontologies-ULL/CO-META#DistinctSequenceShape
@@ -1759,7 +1777,14 @@
 
 ###  https://w3id.org/ontologies-ULL/CO-META#GeometricCoolingComponent
 :GeometricCoolingComponent rdf:type owl:Class ;
-                           rdfs:subClassOf :DataHandlerComponent ,
+                           rdfs:subClassOf :DeterministicParameterControlComponent ,
+                                           [ rdf:type owl:Restriction ;
+                                             owl:onProperty :controlsParameter ;
+                                             owl:someValuesFrom [ rdf:type owl:Restriction ;
+                                                                  owl:onProperty :hasType ;
+                                                                  owl:hasValue :Temperature
+                                                                ]
+                                           ] ,
                                            [ rdf:type owl:Restriction ;
                                              owl:onProperty :hasParameter ;
                                              owl:someValuesFrom [ rdf:type owl:Restriction ;
@@ -1773,32 +1798,55 @@
                                                                   owl:onProperty :hasType ;
                                                                   owl:hasValue :MinTemperature
                                                                 ]
-                                           ] ,
-                                           [ rdf:type owl:Restriction ;
-                                             owl:onProperty :writesData ;
-                                             owl:someValuesFrom :Temperature
                                            ] ;
-                           rdfs:comment "Data handler that lowers the temperature it writes geometrically, from the maximum temperature at the start to the minimum one when the iteration budget of the enclosing stopping criterion is spent."@en ,
-                                        "Manejador de datos que reduce de forma geométrica la temperatura que escribe, desde la temperatura máxima al principio hasta la mínima cuando se agota el presupuesto de iteraciones del criterio de parada que lo contiene."@es ;
+                           rdfs:comment "Control determinista (programa de enfriamiento) que reduce de forma geométrica la temperatura que controla, desde la temperatura máxima al principio hasta la mínima cuando se agota el presupuesto de iteraciones del criterio de parada que lo contiene."@es ,
+                                        "Deterministic parameter control (cooling schedule) that lowers geometrically the temperature it controls, from the maximum temperature at the start to the minimum one when the iteration budget of the enclosing stopping criterion is spent."@en ;
                            rdfs:label "Componente de enfriamiento geométrico"@es ,
                                       "Geometric Cooling Component"@en .
 
 
-###  https://w3id.org/ontologies-ULL/CO-META#GlobalBest
-:GlobalBest rdf:type owl:Class ;
-            rdfs:subClassOf :DataStructure ,
-                            [ rdf:type owl:Restriction ;
-                              owl:onProperty :hasShape ;
-                              owl:hasValue :Scalar
-                            ] ,
-                            [ rdf:type owl:Restriction ;
-                              owl:onProperty :hasValueDomain ;
-                              owl:hasValue :AnySolution
-                            ] ;
-            rdfs:comment "Best solution found so far by the whole population (e.g. in particle swarm optimization)."@en ,
-                         "Mejor solución encontrada hasta el momento por toda la población (p. ej. en la optimización por enjambre de partículas)."@es ;
-            rdfs:label "Global Best"@en ,
-                       "Mejor global"@es .
+###  https://w3id.org/ontologies-ULL/CO-META#GeometricScheduleComponent
+:GeometricScheduleComponent rdf:type owl:Class ;
+                            rdfs:subClassOf :DeterministicParameterControlComponent ,
+                                            [ rdf:type owl:Restriction ;
+                                              owl:onProperty :controlsParameter ;
+                                              owl:someValuesFrom [ rdf:type owl:Restriction ;
+                                                                   owl:onProperty :hasType ;
+                                                                   owl:someValuesFrom [ rdf:type owl:Class ;
+                                                                                        owl:oneOf ( :BlendAlpha
+                                                                                                    :CrossoverProbability
+                                                                                                    :GlobalBestInfluence
+                                                                                                    :HeuristicInfluence
+                                                                                                    :InertiaFactor
+                                                                                                    :MutationProbability
+                                                                                                    :MutationStrength
+                                                                                                    :PersonalBestInfluence
+                                                                                                    :PheromoneEvaporation
+                                                                                                    :PheromoneInfluence
+                                                                                                    :RCLRandomness
+                                                                                                    :Temperature
+                                                                                                  )
+                                                                                      ]
+                                                                 ]
+                                            ] ,
+                                            [ rdf:type owl:Restriction ;
+                                              owl:onProperty :hasParameter ;
+                                              owl:someValuesFrom [ rdf:type owl:Restriction ;
+                                                                   owl:onProperty :hasType ;
+                                                                   owl:hasValue :FinalValue
+                                                                 ]
+                                            ] ,
+                                            [ rdf:type owl:Restriction ;
+                                              owl:onProperty :hasParameter ;
+                                              owl:someValuesFrom [ rdf:type owl:Restriction ;
+                                                                   owl:onProperty :hasType ;
+                                                                   owl:hasValue :InitialValue
+                                                                 ]
+                                            ] ;
+                            rdfs:comment "Control determinista que cambia de forma geométrica el parámetro que controla, desde su valor inicial al principio hasta su valor final cuando se agota el presupuesto del criterio de parada que lo contiene. Los dos valores deben ser positivos."@es ,
+                                         "Deterministic parameter control that changes geometrically the parameter it controls, from its initial value at the start to its final value when the budget of the enclosing stopping criterion is spent. Both values must be positive."@en ;
+                            rdfs:label "Componente de programa geométrico"@es ,
+                                       "Geometric Schedule Component"@en .
 
 
 ###  https://w3id.org/ontologies-ULL/CO-META#GreedyRandomizedConstructionComponent
@@ -1904,6 +1952,50 @@
                                        "Crossover component that splits the parents at k cut points and exchanges the resulting segments. It has a parameter for the number of cut points."@en ;
                           rdfs:label "Componente de cruce de k puntos"@es ,
                                      "K-Point Crossover Component"@en .
+
+
+###  https://w3id.org/ontologies-ULL/CO-META#LinearScheduleComponent
+:LinearScheduleComponent rdf:type owl:Class ;
+                         rdfs:subClassOf :DeterministicParameterControlComponent ,
+                                         [ rdf:type owl:Restriction ;
+                                           owl:onProperty :controlsParameter ;
+                                           owl:someValuesFrom [ rdf:type owl:Restriction ;
+                                                                owl:onProperty :hasType ;
+                                                                owl:someValuesFrom [ rdf:type owl:Class ;
+                                                                                     owl:oneOf ( :BlendAlpha
+                                                                                                 :CrossoverProbability
+                                                                                                 :GlobalBestInfluence
+                                                                                                 :HeuristicInfluence
+                                                                                                 :InertiaFactor
+                                                                                                 :MutationProbability
+                                                                                                 :MutationStrength
+                                                                                                 :PersonalBestInfluence
+                                                                                                 :PheromoneEvaporation
+                                                                                                 :PheromoneInfluence
+                                                                                                 :RCLRandomness
+                                                                                                 :Temperature
+                                                                                               )
+                                                                                   ]
+                                                              ]
+                                         ] ,
+                                         [ rdf:type owl:Restriction ;
+                                           owl:onProperty :hasParameter ;
+                                           owl:someValuesFrom [ rdf:type owl:Restriction ;
+                                                                owl:onProperty :hasType ;
+                                                                owl:hasValue :FinalValue
+                                                              ]
+                                         ] ,
+                                         [ rdf:type owl:Restriction ;
+                                           owl:onProperty :hasParameter ;
+                                           owl:someValuesFrom [ rdf:type owl:Restriction ;
+                                                                owl:onProperty :hasType ;
+                                                                owl:hasValue :InitialValue
+                                                              ]
+                                         ] ;
+                         rdfs:comment "Control determinista que cambia de forma lineal el parámetro que controla, desde su valor inicial al principio hasta su valor final cuando se agota el presupuesto del criterio de parada que lo contiene (p. ej. el factor de inercia decreciente de un enjambre de partículas)."@es ,
+                                      "Deterministic parameter control that changes linearly the parameter it controls, from its initial value at the start to its final value when the budget of the enclosing stopping criterion is spent (e.g. the decreasing inertia factor of a particle swarm)."@en ;
+                         rdfs:label "Componente de programa lineal"@es ,
+                                    "Linear Schedule Component"@en .
 
 
 ###  https://w3id.org/ontologies-ULL/CO-META#LiteralValue
@@ -2039,6 +2131,19 @@
                              "Memetic Algorithm"@en .
 
 
+###  https://w3id.org/ontologies-ULL/CO-META#MemoryUpdateComponent
+:MemoryUpdateComponent rdf:type owl:Class ;
+                       rdfs:subClassOf :DataHandlerComponent ,
+                                       [ rdf:type owl:Restriction ;
+                                         owl:onProperty :writesData ;
+                                         owl:someValuesFrom :SolutionMemory
+                                       ] ;
+                       rdfs:comment "Data handler that stores the solutions it receives in the solution memory it writes, and passes them on. Each subclass states how the memory changes: which solutions it keeps and which it discards."@en ,
+                                    "Manejador de datos que guarda las soluciones que recibe en la memoria de soluciones que escribe, y las deja pasar. Cada subclase indica cómo cambia la memoria: qué soluciones conserva y cuáles descarta."@es ;
+                       rdfs:label "Componente de actualización de memoria"@es ,
+                                  "Memory Update Component"@en .
+
+
 ###  https://w3id.org/ontologies-ULL/CO-META#Metaheuristic
 :Metaheuristic rdf:type owl:Class ;
                rdfs:comment "High-level algorithmic procedure, composed of interconnected metaheuristic components, that finds sufficiently good solutions to optimization problems by searching through vast solution spaces."@en ,
@@ -2059,11 +2164,14 @@
 :MetropolisAcceptanceComponent rdf:type owl:Class ;
                                rdfs:subClassOf :AcceptanceComponent ,
                                                [ rdf:type owl:Restriction ;
-                                                 owl:onProperty :readsData ;
-                                                 owl:someValuesFrom :Temperature
+                                                 owl:onProperty :hasParameter ;
+                                                 owl:someValuesFrom [ rdf:type owl:Restriction ;
+                                                                      owl:onProperty :hasType ;
+                                                                      owl:hasValue :Temperature
+                                                                    ]
                                                ] ;
-                               rdfs:comment "Acceptance component that accepts a worse candidate with probability exp(-d / T), where d is the relative degradation (f_candidate - f_current) / |f_current| and T the temperature it reads."@en ,
-                                            "Componente de aceptación que acepta una candidata peor con probabilidad exp(-d / T), donde d es el empeoramiento relativo (f_candidata - f_actual) / |f_actual| y T la temperatura que lee."@es ;
+                               rdfs:comment "Acceptance component that accepts a worse candidate with probability exp(-d / T), where d is the relative degradation (f_candidate - f_current) / |f_current| and T its temperature, usually controlled by a cooling schedule."@en ,
+                                            "Componente de aceptación que acepta una candidata peor con probabilidad exp(-d / T), donde d es el empeoramiento relativo (f_candidata - f_actual) / |f_actual| y T su temperatura, que normalmente controla un programa de enfriamiento."@es ;
                                rdfs:label "Componente de aceptación de Metropolis"@es ,
                                           "Metropolis Acceptance Component"@en .
 
@@ -2075,6 +2183,19 @@
                                     "Objetivo de un problema de optimización cuyo valor debe minimizarse."@es ;
                        rdfs:label "Minimization Objective"@en ,
                                   "Objetivo de minimización"@es .
+
+
+###  https://w3id.org/ontologies-ULL/CO-META#ModelBasedConstructionComponent
+:ModelBasedConstructionComponent rdf:type owl:Class ;
+                                 rdfs:subClassOf :ConstructionComponent ,
+                                                 [ rdf:type owl:Restriction ;
+                                                   owl:onProperty :readsData ;
+                                                   owl:someValuesFrom :ProbabilisticModel
+                                                 ] ;
+                                 rdfs:comment "Componente de construcción que crea cada solución muestreando el modelo probabilístico que lee (búsqueda basada en modelos, p. ej. la construcción de las hormigas en la optimización por colonia de hormigas)."@es ,
+                                              "Construction component that builds each solution by sampling the probabilistic model it reads (model-based search, e.g. the construction of the ants in ant colony optimization)."@en ;
+                                 rdfs:label "Componente de construcción basada en modelo"@es ,
+                                            "Model-Based Construction Component"@en .
 
 
 ###  https://w3id.org/ontologies-ULL/CO-META#ModificationComponent
@@ -2143,20 +2264,23 @@
 
 ###  https://w3id.org/ontologies-ULL/CO-META#NeighbourhoodChangeComponent
 :NeighbourhoodChangeComponent rdf:type owl:Class ;
-                              rdfs:subClassOf :DataHandlerComponent ,
+                              rdfs:subClassOf :AdaptiveParameterControlComponent ,
+                                              [ rdf:type owl:Restriction ;
+                                                owl:onProperty :controlsParameter ;
+                                                owl:someValuesFrom [ rdf:type owl:Restriction ;
+                                                                     owl:onProperty :hasType ;
+                                                                     owl:hasValue :NeighbourhoodIndex
+                                                                   ]
+                                              ] ,
                                               [ rdf:type owl:Restriction ;
                                                 owl:onProperty :hasParameter ;
                                                 owl:someValuesFrom [ rdf:type owl:Restriction ;
                                                                      owl:onProperty :hasType ;
                                                                      owl:hasValue :NeighbourhoodCount
                                                                    ]
-                                              ] ,
-                                              [ rdf:type owl:Restriction ;
-                                                owl:onProperty :writesData ;
-                                                owl:someValuesFrom :NeighbourhoodIndex
                                               ] ;
-                              rdfs:comment "Data handler that resets the neighbourhood index it writes to 1 when the candidate improves the current solution and increases it otherwise, back to 1 after its upper bound."@en ,
-                                           "Manejador de datos que reinicia a 1 el índice de vecindario que escribe cuando la candidata mejora la solución actual y lo incrementa en otro caso, volviendo a 1 tras su cota superior."@es ;
+                              rdfs:comment "Adaptive parameter control that resets the neighbourhood index it controls to 1 when the candidate improves the current solution and increases it otherwise, back to 1 after the neighbourhood count."@en ,
+                                           "Control adaptativo que pone a 1 el índice de vecindario que controla cuando la candidata mejora la solución actual y lo incrementa en otro caso, volviendo a 1 tras el número de vecindarios."@es ;
                               rdfs:label "Componente de cambio de vecindario"@es ,
                                          "Neighbourhood Change Component"@en .
 
@@ -2168,55 +2292,6 @@
                                      "Modification component that generates neighbouring solutions of a given solution by applying a move operator."@en ;
                         rdfs:label "Componente de vecindario"@es ,
                                    "Neighbourhood Component"@en .
-
-
-###  https://w3id.org/ontologies-ULL/CO-META#NeighbourhoodIndex
-:NeighbourhoodIndex rdf:type owl:Class ;
-                    rdfs:subClassOf :DataStructure ,
-                                    [ rdf:type owl:Restriction ;
-                                      owl:onProperty :hasValueDomain ;
-                                      owl:someValuesFrom [ owl:intersectionOf ( [ rdf:type owl:Restriction ;
-                                                                                  owl:onProperty :hasUpperBound ;
-                                                                                  owl:someValuesFrom [ owl:intersectionOf ( :ParameterReference
-                                                                                                                            [ rdf:type owl:Restriction ;
-                                                                                                                              owl:onProperty :refersTo ;
-                                                                                                                              owl:someValuesFrom [ owl:intersectionOf ( :ComponentParameter
-                                                                                                                                                                        [ rdf:type owl:Restriction ;
-                                                                                                                                                                          owl:onProperty :hasType ;
-                                                                                                                                                                          owl:hasValue :NeighbourhoodCount
-                                                                                                                                                                        ]
-                                                                                                                                                                      ) ;
-                                                                                                                                                   rdf:type owl:Class
-                                                                                                                                                 ]
-                                                                                                                            ]
-                                                                                                                          ) ;
-                                                                                                       rdf:type owl:Class
-                                                                                                     ]
-                                                                                ]
-                                                                                [ rdf:type owl:Restriction ;
-                                                                                  owl:onProperty :hasBaseType ;
-                                                                                  owl:hasValue :Integers
-                                                                                ]
-                                                                                [ rdf:type owl:Restriction ;
-                                                                                  owl:onProperty :hasLowerBound ;
-                                                                                  owl:hasValue :One
-                                                                                ]
-                                                                              ) ;
-                                                           rdf:type owl:Class
-                                                         ]
-                                    ] ,
-                                    [ rdf:type owl:Restriction ;
-                                      owl:onProperty :hasInitialValue ;
-                                      owl:hasValue :One
-                                    ] ,
-                                    [ rdf:type owl:Restriction ;
-                                      owl:onProperty :hasShape ;
-                                      owl:hasValue :Scalar
-                                    ] ;
-                    rdfs:comment "Posición del vecindario en uso entre los vecindarios de una búsqueda de vecindario variable, de 1 al número de vecindarios."@es ,
-                                 "Position of the neighbourhood in use among the neighbourhoods of a variable neighbourhood search, from 1 to the neighbourhood count."@en ;
-                    rdfs:label "Neighbourhood Index"@en ,
-                               "Índice de vecindario"@es .
 
 
 ###  https://w3id.org/ontologies-ULL/CO-META#NonDominatedSortingComponent
@@ -2278,6 +2353,15 @@
                       "Parámetro"@es .
 
 
+###  https://w3id.org/ontologies-ULL/CO-META#ParameterControlComponent
+:ParameterControlComponent rdf:type owl:Class ;
+                           rdfs:subClassOf :MetaheuristicComponent ;
+                           rdfs:comment "Component that changes, while the algorithm runs, the value of a parameter of another component (parameter control), instead of keeping the value a configuration gives it."@en ,
+                                        "Componente que cambia, mientras se ejecuta el algoritmo, el valor de un parámetro de otro componente (control de parámetros), en lugar de mantener el valor que le da una configuración."@es ;
+                           rdfs:label "Componente de control de parámetros"@es ,
+                                      "Parameter Control Component"@en .
+
+
 ###  https://w3id.org/ontologies-ULL/CO-META#ParameterReference
 :ParameterReference rdf:type owl:Class ;
                     rdfs:subClassOf :ValueSpecification ,
@@ -2337,52 +2421,6 @@
                                 "Variable de permutación"@es .
 
 
-###  https://w3id.org/ontologies-ULL/CO-META#PersonalBests
-:PersonalBests rdf:type owl:Class ;
-               rdfs:subClassOf :DataStructure ,
-                               [ rdf:type owl:Restriction ;
-                                 owl:onProperty :hasShape ;
-                                 owl:someValuesFrom [ owl:intersectionOf ( :CollectionShape
-                                                                           [ rdf:type owl:Restriction ;
-                                                                             owl:onProperty :hasLength ;
-                                                                             owl:someValuesFrom [ owl:intersectionOf ( :ParameterReference
-                                                                                                                       [ rdf:type owl:Restriction ;
-                                                                                                                         owl:onProperty :refersTo ;
-                                                                                                                         owl:someValuesFrom [ owl:intersectionOf ( :ComponentParameter
-                                                                                                                                                                   [ rdf:type owl:Restriction ;
-                                                                                                                                                                     owl:onProperty :hasType ;
-                                                                                                                                                                     owl:hasValue :PopulationSize
-                                                                                                                                                                   ]
-                                                                                                                                                                 ) ;
-                                                                                                                                              rdf:type owl:Class
-                                                                                                                                            ]
-                                                                                                                       ]
-                                                                                                                     ) ;
-                                                                                                  rdf:type owl:Class
-                                                                                                ]
-                                                                           ]
-                                                                           [ rdf:type owl:Restriction ;
-                                                                             owl:onProperty :isDistinct ;
-                                                                             owl:hasValue "false"^^xsd:boolean
-                                                                           ]
-                                                                           [ rdf:type owl:Restriction ;
-                                                                             owl:onProperty :isOrdered ;
-                                                                             owl:hasValue "true"^^xsd:boolean
-                                                                           ]
-                                                                         ) ;
-                                                      rdf:type owl:Class
-                                                    ]
-                               ] ,
-                               [ rdf:type owl:Restriction ;
-                                 owl:onProperty :hasValueDomain ;
-                                 owl:hasValue :AnySolution
-                               ] ;
-               rdfs:comment "Best solution found so far by each individual of the population, in the order of the population (e.g. in particle swarm optimization)."@en ,
-                            "Mejor solución encontrada hasta el momento por cada individuo de la población, en el orden de la población (p. ej. en la optimización por enjambre de partículas)."@es ;
-               rdfs:label "Mejores personales"@es ,
-                          "Personal Bests"@en .
-
-
 ###  https://w3id.org/ontologies-ULL/CO-META#PerturbationComponent
 :PerturbationComponent rdf:type owl:Class ;
                        rdfs:subClassOf :VariationComponent ;
@@ -2420,7 +2458,7 @@
                                            ] ,
                                            [ rdf:type owl:Restriction ;
                                              owl:onProperty :writesData ;
-                                             owl:someValuesFrom :PheromoneMatrix
+                                             owl:someValuesFrom :PheromoneModel
                                            ] ;
                            rdfs:comment "Data handler that adds, on the elements used by each solution it receives, the pheromone addition divided by the solution's cost."@en ,
                                         "Manejador de datos que añade, en los elementos que usa cada solución que recibe, la adición de feromona dividida por el coste de la solución."@es ;
@@ -2440,7 +2478,7 @@
                                                ] ,
                                                [ rdf:type owl:Restriction ;
                                                  owl:onProperty :writesData ;
-                                                 owl:someValuesFrom :PheromoneMatrix
+                                                 owl:someValuesFrom :PheromoneModel
                                                ] ;
                                rdfs:comment "Data handler that multiplies every pheromone it writes by (1 - evaporation rate)."@en ,
                                             "Manejador de datos que multiplica cada feromona que escribe por (1 - tasa de evaporación)."@es ;
@@ -2448,36 +2486,13 @@
                                           "Pheromone Evaporation Component"@en .
 
 
-###  https://w3id.org/ontologies-ULL/CO-META#PheromoneMatrix
-:PheromoneMatrix rdf:type owl:Class ;
-                 rdfs:subClassOf :DataStructure ,
-                                 [ rdf:type owl:Restriction ;
-                                   owl:onProperty :hasShape ;
-                                   owl:someValuesFrom [ owl:intersectionOf ( :MatrixShape
-                                                                             [ rdf:type owl:Restriction ;
-                                                                               owl:onProperty :hasColumnCount ;
-                                                                               owl:hasValue :SolutionFirstDimensionSize
-                                                                             ]
-                                                                             [ rdf:type owl:Restriction ;
-                                                                               owl:onProperty :hasRowCount ;
-                                                                               owl:hasValue :SolutionFirstDimensionSize
-                                                                             ]
-                                                                           ) ;
-                                                        rdf:type owl:Class
-                                                      ]
-                                 ] ,
-                                 [ rdf:type owl:Restriction ;
-                                   owl:onProperty :hasInitialValue ;
-                                   owl:hasValue :One
-                                 ] ,
-                                 [ rdf:type owl:Restriction ;
-                                   owl:onProperty :hasValueDomain ;
-                                   owl:hasValue :NonNegativeReals
-                                 ] ;
-                 rdfs:comment "Pheromone trail between each pair of elements of the solution, which guides the construction of solutions in ant colony optimization."@en ,
-                              "Rastro de feromona entre cada par de elementos de la solución, que guía la construcción de soluciones en la optimización por colonia de hormigas."@es ;
-                 rdfs:label "Matriz de feromonas"@es ,
-                            "Pheromone Matrix"@en .
+###  https://w3id.org/ontologies-ULL/CO-META#PheromoneModel
+:PheromoneModel rdf:type owl:Class ;
+                rdfs:subClassOf :ProbabilisticModel ;
+                rdfs:comment "Modelo probabilístico de la optimización por colonia de hormigas: un rastro de feromona en cada par de elementos consecutivos de una solución (p. ej. en cada arista en el TSP), que muestrea la construcción de las hormigas, baja la evaporación y sube el depósito."@es ,
+                             "Probabilistic model of ant colony optimization: a pheromone trail on each pair of consecutive elements of a solution (e.g. on each edge in the TSP), which the construction of the ants samples, the evaporation lowers and the deposit raises."@en ;
+                rdfs:label "Modelo de feromonas"@es ,
+                           "Pheromone Model"@en .
 
 
 ###  https://w3id.org/ontologies-ULL/CO-META#PopulationBasedMetaheuristic
@@ -2615,6 +2630,16 @@
                                           "Modification component that operates on whole populations."@en ;
                              rdfs:label "Componente operador de población"@es ,
                                         "Population Operator Component"@en .
+
+
+###  https://w3id.org/ontologies-ULL/CO-META#ProbabilisticModel
+:ProbabilisticModel rdf:type owl:Class ;
+                    rdfs:subClassOf :DataStructure ;
+                    owl:disjointWith :SolutionMemory ;
+                    rdfs:comment "Modelo probabilístico del espacio de búsqueda que una búsqueda basada en modelos muestrea para construir soluciones y actualiza con las soluciones que obtiene, como los rastros de feromona de la optimización por colonia de hormigas o el vector de probabilidades de un algoritmo de estimación de distribuciones."@es ,
+                                 "Probabilistic model of the search space that a model-based search samples to build solutions and updates with the solutions it obtains, such as the pheromone trails of ant colony optimization or the probability vector of an estimation of distribution algorithm."@en ;
+                    rdfs:label "Modelo probabilístico"@es ,
+                               "Probabilistic Model"@en .
 
 
 ###  https://w3id.org/ontologies-ULL/CO-META#Problem
@@ -2897,11 +2922,14 @@
 :ShakingComponent rdf:type owl:Class ;
                   rdfs:subClassOf :PerturbationComponent ,
                                   [ rdf:type owl:Restriction ;
-                                    owl:onProperty :readsData ;
-                                    owl:someValuesFrom :NeighbourhoodIndex
+                                    owl:onProperty :hasParameter ;
+                                    owl:someValuesFrom [ rdf:type owl:Restriction ;
+                                                         owl:onProperty :hasType ;
+                                                         owl:hasValue :NeighbourhoodIndex
+                                                       ]
                                   ] ;
-                  rdfs:comment "Componente de variación que aplica k movimientos aleatorios del vecindario que usa, donde k es el valor de la estructura de datos que lee (el vecindario actual de una búsqueda de vecindario variable)."@es ,
-                               "Variation component that applies k random moves of the neighbourhood it uses, where k is the value of the data structure it reads (the current neighbourhood of a variable neighbourhood search)."@en ;
+                  rdfs:comment "Componente de variación que aplica k movimientos aleatorios del vecindario que usa, donde k es su índice de vecindario, que normalmente controla un cambio de vecindario (búsqueda de vecindario variable)."@es ,
+                               "Variation component that applies k random moves of the neighbourhood it uses, where k is its neighbourhood index, usually controlled by a neighbourhood change (variable neighbourhood search)."@en ;
                   rdfs:label "Componente de agitación"@es ,
                              "Shaking Component"@en .
 
@@ -3000,50 +3028,13 @@
                                         "Single Solution Based Metaheuristic"@en .
 
 
-###  https://w3id.org/ontologies-ULL/CO-META#SolutionArchive
-:SolutionArchive rdf:type owl:Class ;
-                 rdfs:subClassOf :DataStructure ,
-                                 [ rdf:type owl:Restriction ;
-                                   owl:onProperty :hasShape ;
-                                   owl:someValuesFrom [ owl:intersectionOf ( :CollectionShape
-                                                                             [ rdf:type owl:Restriction ;
-                                                                               owl:onProperty :hasLength ;
-                                                                               owl:someValuesFrom [ owl:intersectionOf ( :ParameterReference
-                                                                                                                         [ rdf:type owl:Restriction ;
-                                                                                                                           owl:onProperty :refersTo ;
-                                                                                                                           owl:someValuesFrom [ owl:intersectionOf ( :ComponentParameter
-                                                                                                                                                                     [ rdf:type owl:Restriction ;
-                                                                                                                                                                       owl:onProperty :hasType ;
-                                                                                                                                                                       owl:hasValue :StorageSize
-                                                                                                                                                                     ]
-                                                                                                                                                                   ) ;
-                                                                                                                                                rdf:type owl:Class
-                                                                                                                                              ]
-                                                                                                                         ]
-                                                                                                                       ) ;
-                                                                                                    rdf:type owl:Class
-                                                                                                  ]
-                                                                             ]
-                                                                             [ rdf:type owl:Restriction ;
-                                                                               owl:onProperty :isDistinct ;
-                                                                               owl:hasValue "true"^^xsd:boolean
-                                                                             ]
-                                                                             [ rdf:type owl:Restriction ;
-                                                                               owl:onProperty :isOrdered ;
-                                                                               owl:hasValue "false"^^xsd:boolean
-                                                                             ]
-                                                                           ) ;
-                                                        rdf:type owl:Class
-                                                      ]
-                                 ] ,
-                                 [ rdf:type owl:Restriction ;
-                                   owl:onProperty :hasValueDomain ;
-                                   owl:hasValue :AnySolution
-                                 ] ;
-                 rdfs:comment "Conjunto de soluciones que se conserva entre iteraciones, sin repeticiones (p. ej. el archivo de SPEA2)."@es ,
-                              "Set of solutions kept across iterations, without repetitions (e.g. the archive of SPEA2)."@en ;
-                 rdfs:label "Archivo de soluciones"@es ,
-                            "Solution Archive"@en .
+###  https://w3id.org/ontologies-ULL/CO-META#SolutionMemory
+:SolutionMemory rdf:type owl:Class ;
+                rdfs:subClassOf :DataStructure ;
+                rdfs:comment "Soluciones que el algoritmo conserva entre iteraciones y que comparten varios de sus componentes, como la lista tabú de una búsqueda tabú o el archivo externo de un algoritmo multiobjetivo (memoria adaptativa). Qué soluciones guarda depende del componente de actualización de memoria que la escribe."@es ,
+                             "Solutions that the algorithm keeps across iterations and that several of its components share, such as the tabu list of a tabu search or the external archive of a multi-objective algorithm (adaptive memory). Which solutions it holds depends on the memory update component that writes it."@en ;
+                rdfs:label "Memoria de soluciones"@es ,
+                           "Solution Memory"@en .
 
 
 ###  https://w3id.org/ontologies-ULL/CO-META#SolutionRecord
@@ -3102,8 +3093,8 @@
 ###  https://w3id.org/ontologies-ULL/CO-META#SubtractionComponent
 :SubtractionComponent rdf:type owl:Class ;
                       rdfs:subClassOf :PopulationOperatorComponent ;
-                      rdfs:comment "Operador de población que elimina de su entrada las soluciones almacenadas en las estructuras de datos que lee (p. ej. una lista tabú)."@es ,
-                                   "Population operator that removes from its input the solutions stored in the data structures it reads (e.g. a tabu list)."@en ;
+                      rdfs:comment "Operador de población que elimina de su entrada las soluciones guardadas en las memorias de soluciones que lee (p. ej. una lista tabú)."@es ,
+                                   "Population operator that removes from its input the solutions stored in the solution memories it reads (e.g. a tabu list)."@en ;
                       rdfs:label "Componente de sustracción"@es ,
                                  "Subtraction Component"@en .
 
@@ -3156,147 +3147,20 @@
                        "Table Shape"@en .
 
 
-###  https://w3id.org/ontologies-ULL/CO-META#TabuList
-:TabuList rdf:type owl:Class ;
-          rdfs:subClassOf :DataStructure ,
-                          [ rdf:type owl:Restriction ;
-                            owl:onProperty :hasShape ;
-                            owl:someValuesFrom [ owl:intersectionOf ( :CollectionShape
-                                                                      [ rdf:type owl:Restriction ;
-                                                                        owl:onProperty :hasLength ;
-                                                                        owl:someValuesFrom [ owl:intersectionOf ( :ParameterReference
-                                                                                                                  [ rdf:type owl:Restriction ;
-                                                                                                                    owl:onProperty :refersTo ;
-                                                                                                                    owl:someValuesFrom [ owl:intersectionOf ( :ComponentParameter
-                                                                                                                                                              [ rdf:type owl:Restriction ;
-                                                                                                                                                                owl:onProperty :hasType ;
-                                                                                                                                                                owl:hasValue :StorageSize
-                                                                                                                                                              ]
-                                                                                                                                                            ) ;
-                                                                                                                                         rdf:type owl:Class
-                                                                                                                                       ]
-                                                                                                                  ]
-                                                                                                                ) ;
-                                                                                             rdf:type owl:Class
-                                                                                           ]
-                                                                      ]
-                                                                      [ rdf:type owl:Restriction ;
-                                                                        owl:onProperty :isDistinct ;
-                                                                        owl:hasValue "true"^^xsd:boolean
-                                                                      ]
-                                                                      [ rdf:type owl:Restriction ;
-                                                                        owl:onProperty :isOrdered ;
-                                                                        owl:hasValue "true"^^xsd:boolean
-                                                                      ]
-                                                                    ) ;
-                                                 rdf:type owl:Class
-                                               ]
-                          ] ,
-                          [ rdf:type owl:Restriction ;
-                            owl:onProperty :hasValueDomain ;
-                            owl:hasValue :AnySolution
-                          ] ;
-          rdfs:comment "Recently visited solutions, in the order they were visited and without repetitions, which a tabu search excludes from its candidates."@en ,
-                       "Soluciones visitadas recientemente, en el orden en que se visitaron y sin repeticiones, que una búsqueda tabú excluye de sus candidatas."@es ;
-          rdfs:label "Lista tabú"@es ,
-                     "Tabu List"@en .
-
-
 ###  https://w3id.org/ontologies-ULL/CO-META#TabuListUpdateComponent
 :TabuListUpdateComponent rdf:type owl:Class ;
-                         rdfs:subClassOf :DataHandlerComponent ,
+                         rdfs:subClassOf :MemoryUpdateComponent ,
                                          [ rdf:type owl:Restriction ;
                                            owl:onProperty :hasParameter ;
                                            owl:someValuesFrom [ rdf:type owl:Restriction ;
                                                                 owl:onProperty :hasType ;
                                                                 owl:hasValue :StorageSize
                                                               ]
-                                         ] ,
-                                         [ rdf:type owl:Restriction ;
-                                           owl:onProperty :writesData ;
-                                           owl:someValuesFrom :TabuList
                                          ] ;
-                         rdfs:comment "Data handler that stores the solutions it receives in the list it writes, discarding the oldest beyond the storage size, and passes them on."@en ,
-                                      "Manejador de datos que almacena las soluciones que recibe en la lista que escribe, descartando las más antiguas por encima del tamaño de almacenamiento, y las deja pasar."@es ;
+                         rdfs:comment "Actualización de memoria que conserva en la memoria que escribe las soluciones más recientes que recibe, sin repeticiones y hasta el tamaño de almacenamiento, descartando las más antiguas (la lista tabú de una búsqueda tabú), y las deja pasar."@es ,
+                                      "Memory update that keeps in the memory it writes the most recent solutions it receives, without repetitions and up to the storage size, discarding the oldest (the tabu list of a tabu search), and passes them on."@en ;
                          rdfs:label "Componente de actualización de la lista tabú"@es ,
                                     "Tabu List Update Component"@en .
-
-
-###  https://w3id.org/ontologies-ULL/CO-META#Temperature
-:Temperature rdf:type owl:Class ;
-             rdfs:subClassOf :DataStructure ,
-                             [ rdf:type owl:Restriction ;
-                               owl:onProperty :hasInitialValue ;
-                               owl:someValuesFrom [ owl:intersectionOf ( :ParameterReference
-                                                                         [ rdf:type owl:Restriction ;
-                                                                           owl:onProperty :refersTo ;
-                                                                           owl:someValuesFrom [ owl:intersectionOf ( :ComponentParameter
-                                                                                                                     [ rdf:type owl:Restriction ;
-                                                                                                                       owl:onProperty :hasType ;
-                                                                                                                       owl:hasValue :MaxTemperature
-                                                                                                                     ]
-                                                                                                                   ) ;
-                                                                                                rdf:type owl:Class
-                                                                                              ]
-                                                                         ]
-                                                                       ) ;
-                                                    rdf:type owl:Class
-                                                  ]
-                             ] ,
-                             [ rdf:type owl:Restriction ;
-                               owl:onProperty :hasValueDomain ;
-                               owl:someValuesFrom [ owl:intersectionOf ( [ rdf:type owl:Restriction ;
-                                                                           owl:onProperty :hasLowerBound ;
-                                                                           owl:someValuesFrom [ owl:intersectionOf ( :ParameterReference
-                                                                                                                     [ rdf:type owl:Restriction ;
-                                                                                                                       owl:onProperty :refersTo ;
-                                                                                                                       owl:someValuesFrom [ owl:intersectionOf ( :ComponentParameter
-                                                                                                                                                                 [ rdf:type owl:Restriction ;
-                                                                                                                                                                   owl:onProperty :hasType ;
-                                                                                                                                                                   owl:hasValue :MinTemperature
-                                                                                                                                                                 ]
-                                                                                                                                                               ) ;
-                                                                                                                                            rdf:type owl:Class
-                                                                                                                                          ]
-                                                                                                                     ]
-                                                                                                                   ) ;
-                                                                                                rdf:type owl:Class
-                                                                                              ]
-                                                                         ]
-                                                                         [ rdf:type owl:Restriction ;
-                                                                           owl:onProperty :hasUpperBound ;
-                                                                           owl:someValuesFrom [ owl:intersectionOf ( :ParameterReference
-                                                                                                                     [ rdf:type owl:Restriction ;
-                                                                                                                       owl:onProperty :refersTo ;
-                                                                                                                       owl:someValuesFrom [ owl:intersectionOf ( :ComponentParameter
-                                                                                                                                                                 [ rdf:type owl:Restriction ;
-                                                                                                                                                                   owl:onProperty :hasType ;
-                                                                                                                                                                   owl:hasValue :MaxTemperature
-                                                                                                                                                                 ]
-                                                                                                                                                               ) ;
-                                                                                                                                            rdf:type owl:Class
-                                                                                                                                          ]
-                                                                                                                     ]
-                                                                                                                   ) ;
-                                                                                                rdf:type owl:Class
-                                                                                              ]
-                                                                         ]
-                                                                         [ rdf:type owl:Restriction ;
-                                                                           owl:onProperty :hasBaseType ;
-                                                                           owl:hasValue :Reals
-                                                                         ]
-                                                                       ) ;
-                                                    rdf:type owl:Class
-                                                  ]
-                             ] ,
-                             [ rdf:type owl:Restriction ;
-                               owl:onProperty :hasShape ;
-                               owl:hasValue :Scalar
-                             ] ;
-             rdfs:comment "Temperatura de un recocido simulado: empieza en la temperatura máxima y se va bajando hacia la mínima."@es ,
-                          "Temperature of a simulated annealing: it starts at the maximum temperature and is lowered towards the minimum one."@en ;
-             rdfs:label "Temperatura"@es ,
-                        "Temperature"@en .
 
 
 ###  https://w3id.org/ontologies-ULL/CO-META#TournamentSelectionComponent
@@ -3382,25 +3246,24 @@
 ###  https://w3id.org/ontologies-ULL/CO-META#UnionComponent
 :UnionComponent rdf:type owl:Class ;
                 rdfs:subClassOf :PopulationOperatorComponent ;
-                rdfs:comment "Operador de población que une, sin repeticiones, las poblaciones que recibe y las soluciones de las estructuras de datos que lee."@es ,
-                             "Population operator that joins, without repetitions, the populations it receives and the solutions of the data structures it reads."@en ;
+                rdfs:comment "Operador de población que une, sin repeticiones, las poblaciones que recibe y las soluciones de las memorias de soluciones que lee."@es ,
+                             "Population operator that joins, without repetitions, the populations it receives and the solutions of the solution memories it reads."@en ;
                 rdfs:label "Componente de unión"@es ,
                            "Union Component"@en .
 
 
 ###  https://w3id.org/ontologies-ULL/CO-META#UpdateBestComponent
 :UpdateBestComponent rdf:type owl:Class ;
-                     rdfs:subClassOf :DataHandlerComponent ,
+                     rdfs:subClassOf :MemoryUpdateComponent ,
                                      [ rdf:type owl:Restriction ;
-                                       owl:onProperty :writesData ;
-                                       owl:someValuesFrom [ rdf:type owl:Class ;
-                                                            owl:unionOf ( :GlobalBest
-                                                                          :PersonalBests
-                                                                        )
+                                       owl:onProperty :hasParameter ;
+                                       owl:someValuesFrom [ rdf:type owl:Restriction ;
+                                                            owl:onProperty :hasType ;
+                                                            owl:hasValue :StorageSize
                                                           ]
                                      ] ;
-                     rdfs:comment "Data handler that updates the best solution or solutions found so far by the algorithm. If it writes a data structure, it keeps there the best solution seen: a single one for a scalar structure, or one per position (e.g. per particle) for a collection."@en ,
-                                  "Manejador de datos que actualiza la mejor solución o soluciones encontradas hasta el momento por el algoritmo. Si escribe una estructura de datos, conserva en ella la mejor solución vista: una única para una estructura escalar, o una por posición (p. ej. por partícula) para una colección."@es ;
+                     rdfs:comment "Actualización de memoria que conserva en la memoria que escribe las mejores soluciones que ha recibido, sin repeticiones y hasta el tamaño de almacenamiento (p. ej. el conjunto élite de un GRASP con path relinking), y las deja pasar."@es ,
+                                  "Memory update that keeps in the memory it writes the best solutions it has received, without repetitions and up to the storage size (e.g. the elite set of a GRASP with path relinking), and passes them on."@en ;
                      rdfs:label "Componente de actualización del mejor"@es ,
                                 "Update Best Component"@en .
 
@@ -3477,10 +3340,6 @@
 :VelocityApplicationComponent rdf:type owl:Class ;
                               rdfs:subClassOf :ModificationComponent ,
                                               [ rdf:type owl:Restriction ;
-                                                owl:onProperty :readsData ;
-                                                owl:someValuesFrom :VelocityMatrix
-                                              ] ,
-                                              [ rdf:type owl:Restriction ;
                                                 owl:onProperty :hasSafety ;
                                                 owl:hasValue :Unsafe
                                               ] ;
@@ -3490,55 +3349,9 @@
                                          "Velocity Application Component"@en .
 
 
-###  https://w3id.org/ontologies-ULL/CO-META#VelocityMatrix
-:VelocityMatrix rdf:type owl:Class ;
-                rdfs:subClassOf :DataStructure ,
-                                [ rdf:type owl:Restriction ;
-                                  owl:onProperty :hasShape ;
-                                  owl:someValuesFrom [ owl:intersectionOf ( :MatrixShape
-                                                                            [ rdf:type owl:Restriction ;
-                                                                              owl:onProperty :hasRowCount ;
-                                                                              owl:someValuesFrom [ owl:intersectionOf ( :ParameterReference
-                                                                                                                        [ rdf:type owl:Restriction ;
-                                                                                                                          owl:onProperty :refersTo ;
-                                                                                                                          owl:someValuesFrom [ owl:intersectionOf ( :ComponentParameter
-                                                                                                                                                                    [ rdf:type owl:Restriction ;
-                                                                                                                                                                      owl:onProperty :hasType ;
-                                                                                                                                                                      owl:hasValue :PopulationSize
-                                                                                                                                                                    ]
-                                                                                                                                                                  ) ;
-                                                                                                                                               rdf:type owl:Class
-                                                                                                                                             ]
-                                                                                                                        ]
-                                                                                                                      ) ;
-                                                                                                   rdf:type owl:Class
-                                                                                                 ]
-                                                                            ]
-                                                                            [ rdf:type owl:Restriction ;
-                                                                              owl:onProperty :hasColumnCount ;
-                                                                              owl:hasValue :SolutionFirstDimensionSize
-                                                                            ]
-                                                                          ) ;
-                                                       rdf:type owl:Class
-                                                     ]
-                                ] ,
-                                [ rdf:type owl:Restriction ;
-                                  owl:onProperty :hasInitialValue ;
-                                  owl:hasValue :Zero
-                                ] ,
-                                [ rdf:type owl:Restriction ;
-                                  owl:onProperty :hasValueDomain ;
-                                  owl:hasValue :AnyReal
-                                ] ;
-                rdfs:comment "Velocidad de cada partícula de la población en cada dimensión de la solución, en la optimización por enjambre de partículas."@es ,
-                             "Velocity of each particle of the population in each dimension of the solution, in particle swarm optimization."@en ;
-                rdfs:label "Matriz de velocidades"@es ,
-                           "Velocity Matrix"@en .
-
-
 ###  https://w3id.org/ontologies-ULL/CO-META#VelocityUpdateComponent
 :VelocityUpdateComponent rdf:type owl:Class ;
-                         rdfs:subClassOf :DataHandlerComponent ,
+                         rdfs:subClassOf :ModificationComponent ,
                                          [ rdf:type owl:Restriction ;
                                            owl:onProperty :hasParameter ;
                                            owl:someValuesFrom [ rdf:type owl:Restriction ;
@@ -3559,21 +3372,9 @@
                                                                 owl:onProperty :hasType ;
                                                                 owl:hasValue :PersonalBestInfluence
                                                               ]
-                                         ] ,
-                                         [ rdf:type owl:Restriction ;
-                                           owl:onProperty :readsData ;
-                                           owl:someValuesFrom :GlobalBest
-                                         ] ,
-                                         [ rdf:type owl:Restriction ;
-                                           owl:onProperty :readsData ;
-                                           owl:someValuesFrom :PersonalBests
-                                         ] ,
-                                         [ rdf:type owl:Restriction ;
-                                           owl:onProperty :writesData ;
-                                           owl:someValuesFrom :VelocityMatrix
                                          ] ;
-                         rdfs:comment "Data handler that updates the velocity of each particle it receives from its inertia and the attraction towards its personal best and the global best."@en ,
-                                      "Manejador de datos que actualiza la velocidad de cada partícula que recibe a partir de su inercia y la atracción hacia su mejor posición personal y la mejor global."@es ;
+                         rdfs:comment "Componente de modificación que actualiza la velocidad de cada partícula que recibe a partir de su inercia y la atracción hacia su mejor posición personal y la mejor solución encontrada por el enjambre (topología global). Cada partícula lleva su velocidad y su mejor posición personal, que este componente también actualiza."@es ,
+                                      "Modification component that updates the velocity of each particle it receives from its inertia and the attraction towards its personal best and the best solution found by the swarm (global topology). Each particle carries its velocity and its personal best, which this component also updates."@en ;
                          rdfs:label "Componente de actualización de la velocidad"@es ,
                                     "Velocity Update Component"@en .
 
@@ -3610,16 +3411,6 @@
                       "Value domain of all real numbers, without bounds."@en ;
          rdfs:label "Any Real"@en ,
                     "Cualquier real"@es .
-
-
-###  https://w3id.org/ontologies-ULL/CO-META#AnySolution
-:AnySolution rdf:type owl:NamedIndividual ,
-                      :ValueDomain ;
-             :hasBaseType :Solutions ;
-             rdfs:comment "Dominio de valores con todas las soluciones candidatas del problema que se resuelve."@es ,
-                          "Value domain of all candidate solutions of the problem being solved."@en ;
-             rdfs:label "Any Solution"@en ,
-                        "Cualquier solución"@es .
 
 
 ###  https://w3id.org/ontologies-ULL/CO-META#BinaryIntegers
@@ -3742,6 +3533,16 @@
                                      "Feasibility First"@en .
 
 
+###  https://w3id.org/ontologies-ULL/CO-META#FinalValue
+:FinalValue rdf:type owl:NamedIndividual ,
+                     :Parameter ;
+            :hasValueDomain :AnyReal ;
+            rdfs:comment "Valor que da un programa al parámetro que controla cuando se agota el presupuesto del criterio de parada que lo contiene."@es ,
+                         "Value that a schedule gives the parameter it controls when the budget of the enclosing stopping criterion is spent."@en ;
+            rdfs:label "Final Value"@en ,
+                       "Valor final"@es .
+
+
 ###  https://w3id.org/ontologies-ULL/CO-META#GlobalBestInfluence
 :GlobalBestInfluence rdf:type owl:NamedIndividual ,
                               :Parameter ;
@@ -3773,6 +3574,27 @@
                             "Fraction of its previous velocity that a particle keeps (w)."@en ;
                rdfs:label "Factor de inercia"@es ,
                           "Inertia Factor"@en .
+
+
+###  https://w3id.org/ontologies-ULL/CO-META#InitialPheromone
+:InitialPheromone rdf:type owl:NamedIndividual ,
+                           :Parameter ;
+                  :hasValueDomain :NonNegativeReals ;
+                  :hasDefaultValue 1.0 ;
+                  rdfs:comment "Feromona inicial (tau0) en cada par de elementos del modelo de feromonas."@es ,
+                               "Initial pheromone (tau0) on every pair of elements of the pheromone model."@en ;
+                  rdfs:label "Feromona inicial"@es ,
+                             "Initial Pheromone"@en .
+
+
+###  https://w3id.org/ontologies-ULL/CO-META#InitialValue
+:InitialValue rdf:type owl:NamedIndividual ,
+                       :Parameter ;
+              :hasValueDomain :AnyReal ;
+              rdfs:comment "Valor que da un programa al parámetro que controla al empezar la ejecución."@es ,
+                           "Value that a schedule gives the parameter it controls at the start of the run."@en ;
+              rdfs:label "Initial Value"@en ,
+                         "Valor inicial"@es .
 
 
 ###  https://w3id.org/ontologies-ULL/CO-META#InlineFormat
@@ -3885,6 +3707,17 @@
                                  "Número de vecindarios de una búsqueda de vecindario variable."@es ;
                     rdfs:label "Neighbourhood Count"@en ,
                                "Número de vecindarios"@es .
+
+
+###  https://w3id.org/ontologies-ULL/CO-META#NeighbourhoodIndex
+:NeighbourhoodIndex rdf:type owl:NamedIndividual ,
+                             :Parameter ;
+                    :hasValueDomain :PositiveIntegers ;
+                    :hasDefaultValue 1 ;
+                    rdfs:comment "Index k of the neighbourhood of a variable neighbourhood search that a shaking uses: it applies k random moves. A neighbourhood change usually controls it."@en ,
+                                 "Índice k del vecindario de una búsqueda de vecindario variable que usa una agitación: aplica k movimientos aleatorios. Normalmente lo controla un cambio de vecindario."@es ;
+                    rdfs:label "Neighbourhood Index"@en ,
+                               "Índice de vecindario"@es .
 
 
 ###  https://w3id.org/ontologies-ULL/CO-META#NoTrace
@@ -4081,15 +3914,6 @@
                                         "Tamaño de la segunda dimensión de la solución"@es .
 
 
-###  https://w3id.org/ontologies-ULL/CO-META#Solutions
-:Solutions rdf:type owl:NamedIndividual ,
-                    :BaseType ;
-           rdfs:comment "Conjunto de soluciones candidatas del problema que se resuelve. Es el tipo base de las estructuras de datos que almacenan soluciones (p. ej., archivos o listas tabú)."@es ,
-                        "Set of candidate solutions of the problem being solved. It is the base type of data structures that store solutions (e.g. archives or tabu lists)."@en ;
-           rdfs:label "Soluciones"@es ,
-                      "Solutions"@en .
-
-
 ###  https://w3id.org/ontologies-ULL/CO-META#StorageSize
 :StorageSize rdf:type owl:NamedIndividual ,
                       :Parameter ;
@@ -4109,6 +3933,17 @@
                           "Value of the (weighted) objective that, once reached by a feasible solution, stops the loop."@en ;
              rdfs:label "Target Value"@en ,
                         "Valor objetivo"@es .
+
+
+###  https://w3id.org/ontologies-ULL/CO-META#Temperature
+:Temperature rdf:type owl:NamedIndividual ,
+                      :Parameter ;
+             :hasValueDomain :PositiveReals ;
+             :hasDefaultValue 0.1 ;
+             rdfs:comment "Temperatura de una aceptación de Metropolis: cuanto más alta, más probable es que acepte una candidata peor. Es una fracción del valor actual del objetivo, ya que la aceptación usa empeoramientos relativos. Normalmente la controla un programa de enfriamiento."@es ,
+                          "Temperature of a Metropolis acceptance: the higher, the likelier it accepts a worse candidate. It is a fraction of the current objective value, since the acceptance uses relative degradations. A cooling schedule usually controls it."@en ;
+             rdfs:label "Temperatura"@es ,
+                        "Temperature"@en .
 
 
 ###  https://w3id.org/ontologies-ULL/CO-META#Time
@@ -4230,7 +4065,6 @@
   owl:distinctMembers ( :Booleans
                         :Integers
                         :Reals
-                        :Solutions
                       )
 ] .
 

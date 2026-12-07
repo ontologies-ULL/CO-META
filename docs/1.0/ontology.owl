@@ -113,6 +113,21 @@
     
 
 
+    <!-- https://w3id.org/ontologies-ULL/CO-META#controlsParameter -->
+
+
+    <owl:ObjectProperty rdf:about="https://w3id.org/ontologies-ULL/CO-META#controlsParameter">
+        <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#InverseFunctionalProperty"/>
+        <rdfs:domain rdf:resource="https://w3id.org/ontologies-ULL/CO-META#ParameterControlComponent"/>
+        <rdfs:range rdf:resource="https://w3id.org/ontologies-ULL/CO-META#ComponentParameter"/>
+        <rdfs:comment xml:lang="en">Component parameter whose value the component changes while the algorithm runs (parameter control), e.g. the temperature of a Metropolis acceptance, lowered by a cooling schedule. The controlling component sets its value from the start, so a configuration does not give it one. A component parameter has at most one controlling component.</rdfs:comment>
+        <rdfs:comment xml:lang="es">Parámetro de componente cuyo valor cambia el componente mientras se ejecuta el algoritmo (control de parámetros), p. ej. la temperatura de una aceptación de Metropolis, que baja un programa de enfriamiento. El componente que lo controla le da valor desde el principio, así que una configuración no se lo da. Un parámetro de componente tiene como mucho un componente que lo controla.</rdfs:comment>
+        <rdfs:label xml:lang="es">controla el parámetro</rdfs:label>
+        <rdfs:label xml:lang="en">controls parameter</rdfs:label>
+    </owl:ObjectProperty>
+    
+
+
     <!-- https://w3id.org/ontologies-ULL/CO-META#hasBaseType -->
 
 
@@ -376,21 +391,6 @@
     
 
 
-    <!-- https://w3id.org/ontologies-ULL/CO-META#hasInitialValue -->
-
-
-    <owl:ObjectProperty rdf:about="https://w3id.org/ontologies-ULL/CO-META#hasInitialValue">
-        <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
-        <rdfs:domain rdf:resource="https://w3id.org/ontologies-ULL/CO-META#DataStructure"/>
-        <rdfs:range rdf:resource="https://w3id.org/ontologies-ULL/CO-META#ValueSpecification"/>
-        <rdfs:comment xml:lang="es">Valor de cada elemento de una estructura de datos numérica al empezar el algoritmo.</rdfs:comment>
-        <rdfs:comment xml:lang="en">Value of every element of a numeric data structure when the algorithm starts.</rdfs:comment>
-        <rdfs:label xml:lang="en">has initial value</rdfs:label>
-        <rdfs:label xml:lang="es">tiene valor inicial</rdfs:label>
-    </owl:ObjectProperty>
-    
-
-
     <!-- https://w3id.org/ontologies-ULL/CO-META#hasInput -->
 
 
@@ -591,9 +591,9 @@
     <owl:ObjectProperty rdf:about="https://w3id.org/ontologies-ULL/CO-META#hasResult">
         <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
         <rdfs:domain rdf:resource="https://w3id.org/ontologies-ULL/CO-META#Metaheuristic"/>
-        <rdfs:range rdf:resource="https://w3id.org/ontologies-ULL/CO-META#DataStructure"/>
-        <rdfs:comment xml:lang="en">Data structure whose solutions are the result of the metaheuristic. Without it, the result is the best solution found or, with several objectives, the non-dominated solutions found.</rdfs:comment>
-        <rdfs:comment xml:lang="es">Estructura de datos cuyas soluciones son el resultado de la metaheurística. Si no se indica, el resultado es la mejor solución encontrada o, con varios objetivos, las soluciones no dominadas encontradas.</rdfs:comment>
+        <rdfs:range rdf:resource="https://w3id.org/ontologies-ULL/CO-META#SolutionMemory"/>
+        <rdfs:comment xml:lang="es">Memoria de soluciones cuyas soluciones son el resultado de la metaheurística (p. ej. el archivo externo de un algoritmo multiobjetivo). Si no se indica, el resultado es la mejor solución encontrada o, con varios objetivos, las soluciones no dominadas encontradas.</rdfs:comment>
+        <rdfs:comment xml:lang="en">Solution memory whose solutions are the result of the metaheuristic (e.g. the external archive of a multi-objective algorithm). Without it, the result is the best solution found or, with several objectives, the non-dominated solutions found.</rdfs:comment>
         <rdfs:label xml:lang="en">has result</rdfs:label>
         <rdfs:label xml:lang="es">tiene resultado</rdfs:label>
     </owl:ObjectProperty>
@@ -654,15 +654,14 @@
         <rdfs:domain>
             <owl:Class>
                 <owl:unionOf rdf:parseType="Collection">
-                    <rdf:Description rdf:about="https://w3id.org/ontologies-ULL/CO-META#DataStructure"/>
                     <rdf:Description rdf:about="https://w3id.org/ontologies-ULL/CO-META#DecisionVariable"/>
                     <rdf:Description rdf:about="https://w3id.org/ontologies-ULL/CO-META#ProblemData"/>
                 </owl:unionOf>
             </owl:Class>
         </rdfs:domain>
         <rdfs:range rdf:resource="https://w3id.org/ontologies-ULL/CO-META#DataShape"/>
-        <rdfs:comment xml:lang="es">Forma en que se organizan los valores de una magnitud o de una estructura de datos.</rdfs:comment>
-        <rdfs:comment xml:lang="en">Shape in which the values of a quantity or of a data structure are organized.</rdfs:comment>
+        <rdfs:comment xml:lang="es">Forma en que se organizan los valores de una magnitud.</rdfs:comment>
+        <rdfs:comment xml:lang="en">Shape in which the values of a quantity are organized.</rdfs:comment>
         <rdfs:label xml:lang="en">has shape</rdfs:label>
         <rdfs:label xml:lang="es">tiene forma</rdfs:label>
     </owl:ObjectProperty>
@@ -781,7 +780,6 @@
                 <owl:unionOf rdf:parseType="Collection">
                     <rdf:Description rdf:about="https://w3id.org/ontologies-ULL/CO-META#Column"/>
                     <rdf:Description rdf:about="https://w3id.org/ontologies-ULL/CO-META#ComponentParameter"/>
-                    <rdf:Description rdf:about="https://w3id.org/ontologies-ULL/CO-META#DataStructure"/>
                     <rdf:Description rdf:about="https://w3id.org/ontologies-ULL/CO-META#DecisionVariable"/>
                     <rdf:Description rdf:about="https://w3id.org/ontologies-ULL/CO-META#InputParameter"/>
                     <rdf:Description rdf:about="https://w3id.org/ontologies-ULL/CO-META#Parameter"/>
@@ -789,8 +787,8 @@
             </owl:Class>
         </rdfs:domain>
         <rdfs:range rdf:resource="https://w3id.org/ontologies-ULL/CO-META#ValueDomain"/>
-        <rdfs:comment xml:lang="es">Conjunto de valores que puede tomar una magnitud del problema, una estructura de datos o un parámetro del algoritmo. El dominio de valores de un parámetro de componente restringe el de su parámetro.</rdfs:comment>
-        <rdfs:comment xml:lang="en">Set of values that a quantity of the problem, a data structure or a parameter of the algorithm can take. The value domain of a component parameter narrows that of its parameter.</rdfs:comment>
+        <rdfs:comment xml:lang="es">Conjunto de valores que puede tomar una magnitud del problema o un parámetro del algoritmo. El dominio de valores de un parámetro de componente restringe el de su parámetro.</rdfs:comment>
+        <rdfs:comment xml:lang="en">Set of values that a quantity of the problem or a parameter of the algorithm can take. The value domain of a component parameter narrows that of its parameter.</rdfs:comment>
         <rdfs:label xml:lang="en">has value domain</rdfs:label>
         <rdfs:label xml:lang="es">tiene dominio de valores</rdfs:label>
     </owl:ObjectProperty>
@@ -1795,11 +1793,24 @@
     
 
 
+    <!-- https://w3id.org/ontologies-ULL/CO-META#AdaptiveParameterControlComponent -->
+
+
+    <owl:Class rdf:about="https://w3id.org/ontologies-ULL/CO-META#AdaptiveParameterControlComponent">
+        <rdfs:subClassOf rdf:resource="https://w3id.org/ontologies-ULL/CO-META#ParameterControlComponent"/>
+        <rdfs:comment xml:lang="es">Control de parámetros que cambia el valor según información de la búsqueda, como si la candidata mejoró la solución actual (p. ej. el cambio de vecindario de una búsqueda de vecindario variable).</rdfs:comment>
+        <rdfs:comment xml:lang="en">Parameter control that changes the value from feedback of the search, such as whether the candidate improved the current solution (e.g. the neighbourhood change of a variable neighbourhood search).</rdfs:comment>
+        <rdfs:label xml:lang="en">Adaptive Parameter Control Component</rdfs:label>
+        <rdfs:label xml:lang="es">Componente de control adaptativo de parámetros</rdfs:label>
+    </owl:Class>
+    
+
+
     <!-- https://w3id.org/ontologies-ULL/CO-META#AntConstructionComponent -->
 
 
     <owl:Class rdf:about="https://w3id.org/ontologies-ULL/CO-META#AntConstructionComponent">
-        <rdfs:subClassOf rdf:resource="https://w3id.org/ontologies-ULL/CO-META#ConstructionComponent"/>
+        <rdfs:subClassOf rdf:resource="https://w3id.org/ontologies-ULL/CO-META#ModelBasedConstructionComponent"/>
         <rdfs:subClassOf>
             <owl:Restriction>
                 <owl:onProperty rdf:resource="https://w3id.org/ontologies-ULL/CO-META#hasParameter"/>
@@ -1807,6 +1818,17 @@
                     <owl:Restriction>
                         <owl:onProperty rdf:resource="https://w3id.org/ontologies-ULL/CO-META#hasType"/>
                         <owl:hasValue rdf:resource="https://w3id.org/ontologies-ULL/CO-META#HeuristicInfluence"/>
+                    </owl:Restriction>
+                </owl:someValuesFrom>
+            </owl:Restriction>
+        </rdfs:subClassOf>
+        <rdfs:subClassOf>
+            <owl:Restriction>
+                <owl:onProperty rdf:resource="https://w3id.org/ontologies-ULL/CO-META#hasParameter"/>
+                <owl:someValuesFrom>
+                    <owl:Restriction>
+                        <owl:onProperty rdf:resource="https://w3id.org/ontologies-ULL/CO-META#hasType"/>
+                        <owl:hasValue rdf:resource="https://w3id.org/ontologies-ULL/CO-META#InitialPheromone"/>
                     </owl:Restriction>
                 </owl:someValuesFrom>
             </owl:Restriction>
@@ -1825,11 +1847,11 @@
         <rdfs:subClassOf>
             <owl:Restriction>
                 <owl:onProperty rdf:resource="https://w3id.org/ontologies-ULL/CO-META#readsData"/>
-                <owl:someValuesFrom rdf:resource="https://w3id.org/ontologies-ULL/CO-META#PheromoneMatrix"/>
+                <owl:someValuesFrom rdf:resource="https://w3id.org/ontologies-ULL/CO-META#PheromoneModel"/>
             </owl:Restriction>
         </rdfs:subClassOf>
-        <rdfs:comment xml:lang="es">Componente de construcción que crea cada solución eligiendo el siguiente elemento con probabilidad proporcional a feromona^alfa · heurística^beta, donde las feromonas son la matriz que lee el componente, y alfa y beta sus parámetros de influencia de la feromona y de la heurística.</rdfs:comment>
-        <rdfs:comment xml:lang="en">Construction component that builds each solution by choosing the next element with probability proportional to pheromone^alpha · heuristic^beta, where the pheromones are the matrix the component reads, and alpha and beta its pheromone and heuristic influence parameters.</rdfs:comment>
+        <rdfs:comment xml:lang="es">Construcción basada en modelo de la optimización por colonia de hormigas: crea cada solución eligiendo el siguiente elemento con probabilidad proporcional a feromona^alfa · heurística^beta, donde las feromonas son el modelo de feromonas que lee el componente, que inicia con la feromona inicial (tau0), y alfa y beta son sus parámetros de influencia de la feromona y de la heurística.</rdfs:comment>
+        <rdfs:comment xml:lang="en">Model-based construction of ant colony optimization: it builds each solution by choosing the next element with probability proportional to pheromone^alpha · heuristic^beta, where the pheromones are the pheromone model the component reads, which it initializes with the initial pheromone (tau0), and alpha and beta are its pheromone and heuristic influence parameters.</rdfs:comment>
         <rdfs:label xml:lang="en">Ant Construction Component</rdfs:label>
         <rdfs:label xml:lang="es">Componente de construcción por hormigas</rdfs:label>
     </owl:Class>
@@ -1840,7 +1862,7 @@
 
 
     <owl:Class rdf:about="https://w3id.org/ontologies-ULL/CO-META#ArchiveUpdateComponent">
-        <rdfs:subClassOf rdf:resource="https://w3id.org/ontologies-ULL/CO-META#DataHandlerComponent"/>
+        <rdfs:subClassOf rdf:resource="https://w3id.org/ontologies-ULL/CO-META#MemoryUpdateComponent"/>
         <rdfs:subClassOf>
             <owl:Restriction>
                 <owl:onProperty rdf:resource="https://w3id.org/ontologies-ULL/CO-META#hasParameter"/>
@@ -1852,14 +1874,8 @@
                 </owl:someValuesFrom>
             </owl:Restriction>
         </rdfs:subClassOf>
-        <rdfs:subClassOf>
-            <owl:Restriction>
-                <owl:onProperty rdf:resource="https://w3id.org/ontologies-ULL/CO-META#writesData"/>
-                <owl:someValuesFrom rdf:resource="https://w3id.org/ontologies-ULL/CO-META#SolutionArchive"/>
-            </owl:Restriction>
-        </rdfs:subClassOf>
-        <rdfs:comment xml:lang="en">Data handler that replaces the content of the archive it writes with the solutions it receives, and passes them on.</rdfs:comment>
-        <rdfs:comment xml:lang="es">Manejador de datos que sustituye el contenido del archivo que escribe por las soluciones que recibe, y las deja pasar.</rdfs:comment>
+        <rdfs:comment xml:lang="es">Actualización de memoria que sustituye el contenido de la memoria que escribe por las soluciones que recibe, hasta el tamaño de almacenamiento (p. ej. el archivo externo de SPEA2), y las deja pasar.</rdfs:comment>
+        <rdfs:comment xml:lang="en">Memory update that replaces the content of the memory it writes with the solutions it receives, up to the storage size (e.g. the external archive of SPEA2), and passes them on.</rdfs:comment>
         <rdfs:label xml:lang="en">Archive Update Component</rdfs:label>
         <rdfs:label xml:lang="es">Componente de actualización del archivo</rdfs:label>
     </owl:Class>
@@ -1876,12 +1892,11 @@
                     <rdf:Description rdf:about="https://w3id.org/ontologies-ULL/CO-META#Booleans"/>
                     <rdf:Description rdf:about="https://w3id.org/ontologies-ULL/CO-META#Integers"/>
                     <rdf:Description rdf:about="https://w3id.org/ontologies-ULL/CO-META#Reals"/>
-                    <rdf:Description rdf:about="https://w3id.org/ontologies-ULL/CO-META#Solutions"/>
                 </owl:oneOf>
             </owl:Class>
         </owl:equivalentClass>
-        <rdfs:comment xml:lang="es">Conjunto en el que se basa un dominio de valores: booleanos, enteros, reales o soluciones candidatas.</rdfs:comment>
-        <rdfs:comment xml:lang="en">Set on which a value domain is based: booleans, integers, reals or candidate solutions.</rdfs:comment>
+        <rdfs:comment xml:lang="es">Conjunto en el que se basa un dominio de valores: booleanos, enteros o reales.</rdfs:comment>
+        <rdfs:comment xml:lang="en">Set on which a value domain is based: booleans, integers or reals.</rdfs:comment>
         <rdfs:label xml:lang="en">Base Type</rdfs:label>
         <rdfs:label xml:lang="es">Tipo base</rdfs:label>
     </owl:Class>
@@ -2341,8 +2356,8 @@
 
 
     <owl:Class rdf:about="https://w3id.org/ontologies-ULL/CO-META#DataStructure">
-        <rdfs:comment xml:lang="en">Data structure that stores information used by the algorithm during its execution.</rdfs:comment>
-        <rdfs:comment xml:lang="es">Estructura de datos que almacena información utilizada por el algoritmo durante su ejecución.</rdfs:comment>
+        <rdfs:comment xml:lang="es">Memoria del algoritmo: información que conserva entre iteraciones y que leen y escriben varios de sus componentes (memoria adaptativa), como una memoria de soluciones o un modelo probabilístico.</rdfs:comment>
+        <rdfs:comment xml:lang="en">Memory of the algorithm: information that it keeps across iterations and that several of its components read and write (adaptive memory), such as a solution memory or a probabilistic model.</rdfs:comment>
         <rdfs:label xml:lang="en">Data Structure</rdfs:label>
         <rdfs:label xml:lang="es">Estructura de datos</rdfs:label>
     </owl:Class>
@@ -2359,6 +2374,19 @@
         <rdfs:comment xml:lang="en">Quantity whose value is chosen by the solution method. An assignment of values to all the decision variables of a problem is a candidate solution.</rdfs:comment>
         <rdfs:label xml:lang="en">Decision Variable</rdfs:label>
         <rdfs:label xml:lang="es">Variable de decisión</rdfs:label>
+    </owl:Class>
+    
+
+
+    <!-- https://w3id.org/ontologies-ULL/CO-META#DeterministicParameterControlComponent -->
+
+
+    <owl:Class rdf:about="https://w3id.org/ontologies-ULL/CO-META#DeterministicParameterControlComponent">
+        <rdfs:subClassOf rdf:resource="https://w3id.org/ontologies-ULL/CO-META#ParameterControlComponent"/>
+        <rdfs:comment xml:lang="es">Control de parámetros que cambia el valor según una regla fija, sin información de la búsqueda, normalmente en función del tiempo o de las iteraciones consumidas (p. ej. un programa de enfriamiento).</rdfs:comment>
+        <rdfs:comment xml:lang="en">Parameter control that changes the value by a fixed rule, without feedback from the search, usually as a function of the time or the iterations spent (e.g. a cooling schedule).</rdfs:comment>
+        <rdfs:label xml:lang="es">Componente de control determinista de parámetros</rdfs:label>
+        <rdfs:label xml:lang="en">Deterministic Parameter Control Component</rdfs:label>
     </owl:Class>
     
 
@@ -2555,7 +2583,18 @@
 
 
     <owl:Class rdf:about="https://w3id.org/ontologies-ULL/CO-META#GeometricCoolingComponent">
-        <rdfs:subClassOf rdf:resource="https://w3id.org/ontologies-ULL/CO-META#DataHandlerComponent"/>
+        <rdfs:subClassOf rdf:resource="https://w3id.org/ontologies-ULL/CO-META#DeterministicParameterControlComponent"/>
+        <rdfs:subClassOf>
+            <owl:Restriction>
+                <owl:onProperty rdf:resource="https://w3id.org/ontologies-ULL/CO-META#controlsParameter"/>
+                <owl:someValuesFrom>
+                    <owl:Restriction>
+                        <owl:onProperty rdf:resource="https://w3id.org/ontologies-ULL/CO-META#hasType"/>
+                        <owl:hasValue rdf:resource="https://w3id.org/ontologies-ULL/CO-META#Temperature"/>
+                    </owl:Restriction>
+                </owl:someValuesFrom>
+            </owl:Restriction>
+        </rdfs:subClassOf>
         <rdfs:subClassOf>
             <owl:Restriction>
                 <owl:onProperty rdf:resource="https://w3id.org/ontologies-ULL/CO-META#hasParameter"/>
@@ -2578,41 +2617,73 @@
                 </owl:someValuesFrom>
             </owl:Restriction>
         </rdfs:subClassOf>
-        <rdfs:subClassOf>
-            <owl:Restriction>
-                <owl:onProperty rdf:resource="https://w3id.org/ontologies-ULL/CO-META#writesData"/>
-                <owl:someValuesFrom rdf:resource="https://w3id.org/ontologies-ULL/CO-META#Temperature"/>
-            </owl:Restriction>
-        </rdfs:subClassOf>
-        <rdfs:comment xml:lang="en">Data handler that lowers the temperature it writes geometrically, from the maximum temperature at the start to the minimum one when the iteration budget of the enclosing stopping criterion is spent.</rdfs:comment>
-        <rdfs:comment xml:lang="es">Manejador de datos que reduce de forma geométrica la temperatura que escribe, desde la temperatura máxima al principio hasta la mínima cuando se agota el presupuesto de iteraciones del criterio de parada que lo contiene.</rdfs:comment>
+        <rdfs:comment xml:lang="es">Control determinista (programa de enfriamiento) que reduce de forma geométrica la temperatura que controla, desde la temperatura máxima al principio hasta la mínima cuando se agota el presupuesto de iteraciones del criterio de parada que lo contiene.</rdfs:comment>
+        <rdfs:comment xml:lang="en">Deterministic parameter control (cooling schedule) that lowers geometrically the temperature it controls, from the maximum temperature at the start to the minimum one when the iteration budget of the enclosing stopping criterion is spent.</rdfs:comment>
         <rdfs:label xml:lang="es">Componente de enfriamiento geométrico</rdfs:label>
         <rdfs:label xml:lang="en">Geometric Cooling Component</rdfs:label>
     </owl:Class>
     
 
 
-    <!-- https://w3id.org/ontologies-ULL/CO-META#GlobalBest -->
+    <!-- https://w3id.org/ontologies-ULL/CO-META#GeometricScheduleComponent -->
 
 
-    <owl:Class rdf:about="https://w3id.org/ontologies-ULL/CO-META#GlobalBest">
-        <rdfs:subClassOf rdf:resource="https://w3id.org/ontologies-ULL/CO-META#DataStructure"/>
+    <owl:Class rdf:about="https://w3id.org/ontologies-ULL/CO-META#GeometricScheduleComponent">
+        <rdfs:subClassOf rdf:resource="https://w3id.org/ontologies-ULL/CO-META#DeterministicParameterControlComponent"/>
         <rdfs:subClassOf>
             <owl:Restriction>
-                <owl:onProperty rdf:resource="https://w3id.org/ontologies-ULL/CO-META#hasShape"/>
-                <owl:hasValue rdf:resource="https://w3id.org/ontologies-ULL/CO-META#Scalar"/>
+                <owl:onProperty rdf:resource="https://w3id.org/ontologies-ULL/CO-META#controlsParameter"/>
+                <owl:someValuesFrom>
+                    <owl:Restriction>
+                        <owl:onProperty rdf:resource="https://w3id.org/ontologies-ULL/CO-META#hasType"/>
+                        <owl:someValuesFrom>
+                            <owl:Class>
+                                <owl:oneOf rdf:parseType="Collection">
+                                    <rdf:Description rdf:about="https://w3id.org/ontologies-ULL/CO-META#BlendAlpha"/>
+                                    <rdf:Description rdf:about="https://w3id.org/ontologies-ULL/CO-META#CrossoverProbability"/>
+                                    <rdf:Description rdf:about="https://w3id.org/ontologies-ULL/CO-META#GlobalBestInfluence"/>
+                                    <rdf:Description rdf:about="https://w3id.org/ontologies-ULL/CO-META#HeuristicInfluence"/>
+                                    <rdf:Description rdf:about="https://w3id.org/ontologies-ULL/CO-META#InertiaFactor"/>
+                                    <rdf:Description rdf:about="https://w3id.org/ontologies-ULL/CO-META#MutationProbability"/>
+                                    <rdf:Description rdf:about="https://w3id.org/ontologies-ULL/CO-META#MutationStrength"/>
+                                    <rdf:Description rdf:about="https://w3id.org/ontologies-ULL/CO-META#PersonalBestInfluence"/>
+                                    <rdf:Description rdf:about="https://w3id.org/ontologies-ULL/CO-META#PheromoneEvaporation"/>
+                                    <rdf:Description rdf:about="https://w3id.org/ontologies-ULL/CO-META#PheromoneInfluence"/>
+                                    <rdf:Description rdf:about="https://w3id.org/ontologies-ULL/CO-META#RCLRandomness"/>
+                                    <rdf:Description rdf:about="https://w3id.org/ontologies-ULL/CO-META#Temperature"/>
+                                </owl:oneOf>
+                            </owl:Class>
+                        </owl:someValuesFrom>
+                    </owl:Restriction>
+                </owl:someValuesFrom>
             </owl:Restriction>
         </rdfs:subClassOf>
         <rdfs:subClassOf>
             <owl:Restriction>
-                <owl:onProperty rdf:resource="https://w3id.org/ontologies-ULL/CO-META#hasValueDomain"/>
-                <owl:hasValue rdf:resource="https://w3id.org/ontologies-ULL/CO-META#AnySolution"/>
+                <owl:onProperty rdf:resource="https://w3id.org/ontologies-ULL/CO-META#hasParameter"/>
+                <owl:someValuesFrom>
+                    <owl:Restriction>
+                        <owl:onProperty rdf:resource="https://w3id.org/ontologies-ULL/CO-META#hasType"/>
+                        <owl:hasValue rdf:resource="https://w3id.org/ontologies-ULL/CO-META#FinalValue"/>
+                    </owl:Restriction>
+                </owl:someValuesFrom>
             </owl:Restriction>
         </rdfs:subClassOf>
-        <rdfs:comment xml:lang="en">Best solution found so far by the whole population (e.g. in particle swarm optimization).</rdfs:comment>
-        <rdfs:comment xml:lang="es">Mejor solución encontrada hasta el momento por toda la población (p. ej. en la optimización por enjambre de partículas).</rdfs:comment>
-        <rdfs:label xml:lang="en">Global Best</rdfs:label>
-        <rdfs:label xml:lang="es">Mejor global</rdfs:label>
+        <rdfs:subClassOf>
+            <owl:Restriction>
+                <owl:onProperty rdf:resource="https://w3id.org/ontologies-ULL/CO-META#hasParameter"/>
+                <owl:someValuesFrom>
+                    <owl:Restriction>
+                        <owl:onProperty rdf:resource="https://w3id.org/ontologies-ULL/CO-META#hasType"/>
+                        <owl:hasValue rdf:resource="https://w3id.org/ontologies-ULL/CO-META#InitialValue"/>
+                    </owl:Restriction>
+                </owl:someValuesFrom>
+            </owl:Restriction>
+        </rdfs:subClassOf>
+        <rdfs:comment xml:lang="es">Control determinista que cambia de forma geométrica el parámetro que controla, desde su valor inicial al principio hasta su valor final cuando se agota el presupuesto del criterio de parada que lo contiene. Los dos valores deben ser positivos.</rdfs:comment>
+        <rdfs:comment xml:lang="en">Deterministic parameter control that changes geometrically the parameter it controls, from its initial value at the start to its final value when the budget of the enclosing stopping criterion is spent. Both values must be positive.</rdfs:comment>
+        <rdfs:label xml:lang="es">Componente de programa geométrico</rdfs:label>
+        <rdfs:label xml:lang="en">Geometric Schedule Component</rdfs:label>
     </owl:Class>
     
 
@@ -2768,6 +2839,69 @@
         <rdfs:comment xml:lang="en">Crossover component that splits the parents at k cut points and exchanges the resulting segments. It has a parameter for the number of cut points.</rdfs:comment>
         <rdfs:label xml:lang="es">Componente de cruce de k puntos</rdfs:label>
         <rdfs:label xml:lang="en">K-Point Crossover Component</rdfs:label>
+    </owl:Class>
+    
+
+
+    <!-- https://w3id.org/ontologies-ULL/CO-META#LinearScheduleComponent -->
+
+
+    <owl:Class rdf:about="https://w3id.org/ontologies-ULL/CO-META#LinearScheduleComponent">
+        <rdfs:subClassOf rdf:resource="https://w3id.org/ontologies-ULL/CO-META#DeterministicParameterControlComponent"/>
+        <rdfs:subClassOf>
+            <owl:Restriction>
+                <owl:onProperty rdf:resource="https://w3id.org/ontologies-ULL/CO-META#controlsParameter"/>
+                <owl:someValuesFrom>
+                    <owl:Restriction>
+                        <owl:onProperty rdf:resource="https://w3id.org/ontologies-ULL/CO-META#hasType"/>
+                        <owl:someValuesFrom>
+                            <owl:Class>
+                                <owl:oneOf rdf:parseType="Collection">
+                                    <rdf:Description rdf:about="https://w3id.org/ontologies-ULL/CO-META#BlendAlpha"/>
+                                    <rdf:Description rdf:about="https://w3id.org/ontologies-ULL/CO-META#CrossoverProbability"/>
+                                    <rdf:Description rdf:about="https://w3id.org/ontologies-ULL/CO-META#GlobalBestInfluence"/>
+                                    <rdf:Description rdf:about="https://w3id.org/ontologies-ULL/CO-META#HeuristicInfluence"/>
+                                    <rdf:Description rdf:about="https://w3id.org/ontologies-ULL/CO-META#InertiaFactor"/>
+                                    <rdf:Description rdf:about="https://w3id.org/ontologies-ULL/CO-META#MutationProbability"/>
+                                    <rdf:Description rdf:about="https://w3id.org/ontologies-ULL/CO-META#MutationStrength"/>
+                                    <rdf:Description rdf:about="https://w3id.org/ontologies-ULL/CO-META#PersonalBestInfluence"/>
+                                    <rdf:Description rdf:about="https://w3id.org/ontologies-ULL/CO-META#PheromoneEvaporation"/>
+                                    <rdf:Description rdf:about="https://w3id.org/ontologies-ULL/CO-META#PheromoneInfluence"/>
+                                    <rdf:Description rdf:about="https://w3id.org/ontologies-ULL/CO-META#RCLRandomness"/>
+                                    <rdf:Description rdf:about="https://w3id.org/ontologies-ULL/CO-META#Temperature"/>
+                                </owl:oneOf>
+                            </owl:Class>
+                        </owl:someValuesFrom>
+                    </owl:Restriction>
+                </owl:someValuesFrom>
+            </owl:Restriction>
+        </rdfs:subClassOf>
+        <rdfs:subClassOf>
+            <owl:Restriction>
+                <owl:onProperty rdf:resource="https://w3id.org/ontologies-ULL/CO-META#hasParameter"/>
+                <owl:someValuesFrom>
+                    <owl:Restriction>
+                        <owl:onProperty rdf:resource="https://w3id.org/ontologies-ULL/CO-META#hasType"/>
+                        <owl:hasValue rdf:resource="https://w3id.org/ontologies-ULL/CO-META#FinalValue"/>
+                    </owl:Restriction>
+                </owl:someValuesFrom>
+            </owl:Restriction>
+        </rdfs:subClassOf>
+        <rdfs:subClassOf>
+            <owl:Restriction>
+                <owl:onProperty rdf:resource="https://w3id.org/ontologies-ULL/CO-META#hasParameter"/>
+                <owl:someValuesFrom>
+                    <owl:Restriction>
+                        <owl:onProperty rdf:resource="https://w3id.org/ontologies-ULL/CO-META#hasType"/>
+                        <owl:hasValue rdf:resource="https://w3id.org/ontologies-ULL/CO-META#InitialValue"/>
+                    </owl:Restriction>
+                </owl:someValuesFrom>
+            </owl:Restriction>
+        </rdfs:subClassOf>
+        <rdfs:comment xml:lang="es">Control determinista que cambia de forma lineal el parámetro que controla, desde su valor inicial al principio hasta su valor final cuando se agota el presupuesto del criterio de parada que lo contiene (p. ej. el factor de inercia decreciente de un enjambre de partículas).</rdfs:comment>
+        <rdfs:comment xml:lang="en">Deterministic parameter control that changes linearly the parameter it controls, from its initial value at the start to its final value when the budget of the enclosing stopping criterion is spent (e.g. the decreasing inertia factor of a particle swarm).</rdfs:comment>
+        <rdfs:label xml:lang="es">Componente de programa lineal</rdfs:label>
+        <rdfs:label xml:lang="en">Linear Schedule Component</rdfs:label>
     </owl:Class>
     
 
@@ -2961,6 +3095,25 @@
     
 
 
+    <!-- https://w3id.org/ontologies-ULL/CO-META#MemoryUpdateComponent -->
+
+
+    <owl:Class rdf:about="https://w3id.org/ontologies-ULL/CO-META#MemoryUpdateComponent">
+        <rdfs:subClassOf rdf:resource="https://w3id.org/ontologies-ULL/CO-META#DataHandlerComponent"/>
+        <rdfs:subClassOf>
+            <owl:Restriction>
+                <owl:onProperty rdf:resource="https://w3id.org/ontologies-ULL/CO-META#writesData"/>
+                <owl:someValuesFrom rdf:resource="https://w3id.org/ontologies-ULL/CO-META#SolutionMemory"/>
+            </owl:Restriction>
+        </rdfs:subClassOf>
+        <rdfs:comment xml:lang="en">Data handler that stores the solutions it receives in the solution memory it writes, and passes them on. Each subclass states how the memory changes: which solutions it keeps and which it discards.</rdfs:comment>
+        <rdfs:comment xml:lang="es">Manejador de datos que guarda las soluciones que recibe en la memoria de soluciones que escribe, y las deja pasar. Cada subclase indica cómo cambia la memoria: qué soluciones conserva y cuáles descarta.</rdfs:comment>
+        <rdfs:label xml:lang="es">Componente de actualización de memoria</rdfs:label>
+        <rdfs:label xml:lang="en">Memory Update Component</rdfs:label>
+    </owl:Class>
+    
+
+
     <!-- https://w3id.org/ontologies-ULL/CO-META#Metaheuristic -->
 
 
@@ -2992,12 +3145,17 @@
         <rdfs:subClassOf rdf:resource="https://w3id.org/ontologies-ULL/CO-META#AcceptanceComponent"/>
         <rdfs:subClassOf>
             <owl:Restriction>
-                <owl:onProperty rdf:resource="https://w3id.org/ontologies-ULL/CO-META#readsData"/>
-                <owl:someValuesFrom rdf:resource="https://w3id.org/ontologies-ULL/CO-META#Temperature"/>
+                <owl:onProperty rdf:resource="https://w3id.org/ontologies-ULL/CO-META#hasParameter"/>
+                <owl:someValuesFrom>
+                    <owl:Restriction>
+                        <owl:onProperty rdf:resource="https://w3id.org/ontologies-ULL/CO-META#hasType"/>
+                        <owl:hasValue rdf:resource="https://w3id.org/ontologies-ULL/CO-META#Temperature"/>
+                    </owl:Restriction>
+                </owl:someValuesFrom>
             </owl:Restriction>
         </rdfs:subClassOf>
-        <rdfs:comment xml:lang="en">Acceptance component that accepts a worse candidate with probability exp(-d / T), where d is the relative degradation (f_candidate - f_current) / |f_current| and T the temperature it reads.</rdfs:comment>
-        <rdfs:comment xml:lang="es">Componente de aceptación que acepta una candidata peor con probabilidad exp(-d / T), donde d es el empeoramiento relativo (f_candidata - f_actual) / |f_actual| y T la temperatura que lee.</rdfs:comment>
+        <rdfs:comment xml:lang="en">Acceptance component that accepts a worse candidate with probability exp(-d / T), where d is the relative degradation (f_candidate - f_current) / |f_current| and T its temperature, usually controlled by a cooling schedule.</rdfs:comment>
+        <rdfs:comment xml:lang="es">Componente de aceptación que acepta una candidata peor con probabilidad exp(-d / T), donde d es el empeoramiento relativo (f_candidata - f_actual) / |f_actual| y T su temperatura, que normalmente controla un programa de enfriamiento.</rdfs:comment>
         <rdfs:label xml:lang="es">Componente de aceptación de Metropolis</rdfs:label>
         <rdfs:label xml:lang="en">Metropolis Acceptance Component</rdfs:label>
     </owl:Class>
@@ -3013,6 +3171,25 @@
         <rdfs:comment xml:lang="es">Objetivo de un problema de optimización cuyo valor debe minimizarse.</rdfs:comment>
         <rdfs:label xml:lang="en">Minimization Objective</rdfs:label>
         <rdfs:label xml:lang="es">Objetivo de minimización</rdfs:label>
+    </owl:Class>
+    
+
+
+    <!-- https://w3id.org/ontologies-ULL/CO-META#ModelBasedConstructionComponent -->
+
+
+    <owl:Class rdf:about="https://w3id.org/ontologies-ULL/CO-META#ModelBasedConstructionComponent">
+        <rdfs:subClassOf rdf:resource="https://w3id.org/ontologies-ULL/CO-META#ConstructionComponent"/>
+        <rdfs:subClassOf>
+            <owl:Restriction>
+                <owl:onProperty rdf:resource="https://w3id.org/ontologies-ULL/CO-META#readsData"/>
+                <owl:someValuesFrom rdf:resource="https://w3id.org/ontologies-ULL/CO-META#ProbabilisticModel"/>
+            </owl:Restriction>
+        </rdfs:subClassOf>
+        <rdfs:comment xml:lang="es">Componente de construcción que crea cada solución muestreando el modelo probabilístico que lee (búsqueda basada en modelos, p. ej. la construcción de las hormigas en la optimización por colonia de hormigas).</rdfs:comment>
+        <rdfs:comment xml:lang="en">Construction component that builds each solution by sampling the probabilistic model it reads (model-based search, e.g. the construction of the ants in ant colony optimization).</rdfs:comment>
+        <rdfs:label xml:lang="es">Componente de construcción basada en modelo</rdfs:label>
+        <rdfs:label xml:lang="en">Model-Based Construction Component</rdfs:label>
     </owl:Class>
     
 
@@ -3112,7 +3289,18 @@
 
 
     <owl:Class rdf:about="https://w3id.org/ontologies-ULL/CO-META#NeighbourhoodChangeComponent">
-        <rdfs:subClassOf rdf:resource="https://w3id.org/ontologies-ULL/CO-META#DataHandlerComponent"/>
+        <rdfs:subClassOf rdf:resource="https://w3id.org/ontologies-ULL/CO-META#AdaptiveParameterControlComponent"/>
+        <rdfs:subClassOf>
+            <owl:Restriction>
+                <owl:onProperty rdf:resource="https://w3id.org/ontologies-ULL/CO-META#controlsParameter"/>
+                <owl:someValuesFrom>
+                    <owl:Restriction>
+                        <owl:onProperty rdf:resource="https://w3id.org/ontologies-ULL/CO-META#hasType"/>
+                        <owl:hasValue rdf:resource="https://w3id.org/ontologies-ULL/CO-META#NeighbourhoodIndex"/>
+                    </owl:Restriction>
+                </owl:someValuesFrom>
+            </owl:Restriction>
+        </rdfs:subClassOf>
         <rdfs:subClassOf>
             <owl:Restriction>
                 <owl:onProperty rdf:resource="https://w3id.org/ontologies-ULL/CO-META#hasParameter"/>
@@ -3124,14 +3312,8 @@
                 </owl:someValuesFrom>
             </owl:Restriction>
         </rdfs:subClassOf>
-        <rdfs:subClassOf>
-            <owl:Restriction>
-                <owl:onProperty rdf:resource="https://w3id.org/ontologies-ULL/CO-META#writesData"/>
-                <owl:someValuesFrom rdf:resource="https://w3id.org/ontologies-ULL/CO-META#NeighbourhoodIndex"/>
-            </owl:Restriction>
-        </rdfs:subClassOf>
-        <rdfs:comment xml:lang="en">Data handler that resets the neighbourhood index it writes to 1 when the candidate improves the current solution and increases it otherwise, back to 1 after its upper bound.</rdfs:comment>
-        <rdfs:comment xml:lang="es">Manejador de datos que reinicia a 1 el índice de vecindario que escribe cuando la candidata mejora la solución actual y lo incrementa en otro caso, volviendo a 1 tras su cota superior.</rdfs:comment>
+        <rdfs:comment xml:lang="en">Adaptive parameter control that resets the neighbourhood index it controls to 1 when the candidate improves the current solution and increases it otherwise, back to 1 after the neighbourhood count.</rdfs:comment>
+        <rdfs:comment xml:lang="es">Control adaptativo que pone a 1 el índice de vecindario que controla cuando la candidata mejora la solución actual y lo incrementa en otro caso, volviendo a 1 tras el número de vecindarios.</rdfs:comment>
         <rdfs:label xml:lang="es">Componente de cambio de vecindario</rdfs:label>
         <rdfs:label xml:lang="en">Neighbourhood Change Component</rdfs:label>
     </owl:Class>
@@ -3147,74 +3329,6 @@
         <rdfs:comment xml:lang="en">Modification component that generates neighbouring solutions of a given solution by applying a move operator.</rdfs:comment>
         <rdfs:label xml:lang="es">Componente de vecindario</rdfs:label>
         <rdfs:label xml:lang="en">Neighbourhood Component</rdfs:label>
-    </owl:Class>
-    
-
-
-    <!-- https://w3id.org/ontologies-ULL/CO-META#NeighbourhoodIndex -->
-
-
-    <owl:Class rdf:about="https://w3id.org/ontologies-ULL/CO-META#NeighbourhoodIndex">
-        <rdfs:subClassOf rdf:resource="https://w3id.org/ontologies-ULL/CO-META#DataStructure"/>
-        <rdfs:subClassOf>
-            <owl:Restriction>
-                <owl:onProperty rdf:resource="https://w3id.org/ontologies-ULL/CO-META#hasValueDomain"/>
-                <owl:someValuesFrom>
-                    <owl:Class>
-                        <owl:intersectionOf rdf:parseType="Collection">
-                            <owl:Restriction>
-                                <owl:onProperty rdf:resource="https://w3id.org/ontologies-ULL/CO-META#hasUpperBound"/>
-                                <owl:someValuesFrom>
-                                    <owl:Class>
-                                        <owl:intersectionOf rdf:parseType="Collection">
-                                            <rdf:Description rdf:about="https://w3id.org/ontologies-ULL/CO-META#ParameterReference"/>
-                                            <owl:Restriction>
-                                                <owl:onProperty rdf:resource="https://w3id.org/ontologies-ULL/CO-META#refersTo"/>
-                                                <owl:someValuesFrom>
-                                                    <owl:Class>
-                                                        <owl:intersectionOf rdf:parseType="Collection">
-                                                            <rdf:Description rdf:about="https://w3id.org/ontologies-ULL/CO-META#ComponentParameter"/>
-                                                            <owl:Restriction>
-                                                                <owl:onProperty rdf:resource="https://w3id.org/ontologies-ULL/CO-META#hasType"/>
-                                                                <owl:hasValue rdf:resource="https://w3id.org/ontologies-ULL/CO-META#NeighbourhoodCount"/>
-                                                            </owl:Restriction>
-                                                        </owl:intersectionOf>
-                                                    </owl:Class>
-                                                </owl:someValuesFrom>
-                                            </owl:Restriction>
-                                        </owl:intersectionOf>
-                                    </owl:Class>
-                                </owl:someValuesFrom>
-                            </owl:Restriction>
-                            <owl:Restriction>
-                                <owl:onProperty rdf:resource="https://w3id.org/ontologies-ULL/CO-META#hasBaseType"/>
-                                <owl:hasValue rdf:resource="https://w3id.org/ontologies-ULL/CO-META#Integers"/>
-                            </owl:Restriction>
-                            <owl:Restriction>
-                                <owl:onProperty rdf:resource="https://w3id.org/ontologies-ULL/CO-META#hasLowerBound"/>
-                                <owl:hasValue rdf:resource="https://w3id.org/ontologies-ULL/CO-META#One"/>
-                            </owl:Restriction>
-                        </owl:intersectionOf>
-                    </owl:Class>
-                </owl:someValuesFrom>
-            </owl:Restriction>
-        </rdfs:subClassOf>
-        <rdfs:subClassOf>
-            <owl:Restriction>
-                <owl:onProperty rdf:resource="https://w3id.org/ontologies-ULL/CO-META#hasInitialValue"/>
-                <owl:hasValue rdf:resource="https://w3id.org/ontologies-ULL/CO-META#One"/>
-            </owl:Restriction>
-        </rdfs:subClassOf>
-        <rdfs:subClassOf>
-            <owl:Restriction>
-                <owl:onProperty rdf:resource="https://w3id.org/ontologies-ULL/CO-META#hasShape"/>
-                <owl:hasValue rdf:resource="https://w3id.org/ontologies-ULL/CO-META#Scalar"/>
-            </owl:Restriction>
-        </rdfs:subClassOf>
-        <rdfs:comment xml:lang="es">Posición del vecindario en uso entre los vecindarios de una búsqueda de vecindario variable, de 1 al número de vecindarios.</rdfs:comment>
-        <rdfs:comment xml:lang="en">Position of the neighbourhood in use among the neighbourhoods of a variable neighbourhood search, from 1 to the neighbourhood count.</rdfs:comment>
-        <rdfs:label xml:lang="en">Neighbourhood Index</rdfs:label>
-        <rdfs:label xml:lang="es">Índice de vecindario</rdfs:label>
     </owl:Class>
     
 
@@ -3306,6 +3420,19 @@
     
 
 
+    <!-- https://w3id.org/ontologies-ULL/CO-META#ParameterControlComponent -->
+
+
+    <owl:Class rdf:about="https://w3id.org/ontologies-ULL/CO-META#ParameterControlComponent">
+        <rdfs:subClassOf rdf:resource="https://w3id.org/ontologies-ULL/CO-META#MetaheuristicComponent"/>
+        <rdfs:comment xml:lang="en">Component that changes, while the algorithm runs, the value of a parameter of another component (parameter control), instead of keeping the value a configuration gives it.</rdfs:comment>
+        <rdfs:comment xml:lang="es">Componente que cambia, mientras se ejecuta el algoritmo, el valor de un parámetro de otro componente (control de parámetros), en lugar de mantener el valor que le da una configuración.</rdfs:comment>
+        <rdfs:label xml:lang="es">Componente de control de parámetros</rdfs:label>
+        <rdfs:label xml:lang="en">Parameter Control Component</rdfs:label>
+    </owl:Class>
+    
+
+
     <!-- https://w3id.org/ontologies-ULL/CO-META#ParameterReference -->
 
 
@@ -3392,69 +3519,6 @@
     
 
 
-    <!-- https://w3id.org/ontologies-ULL/CO-META#PersonalBests -->
-
-
-    <owl:Class rdf:about="https://w3id.org/ontologies-ULL/CO-META#PersonalBests">
-        <rdfs:subClassOf rdf:resource="https://w3id.org/ontologies-ULL/CO-META#DataStructure"/>
-        <rdfs:subClassOf>
-            <owl:Restriction>
-                <owl:onProperty rdf:resource="https://w3id.org/ontologies-ULL/CO-META#hasShape"/>
-                <owl:someValuesFrom>
-                    <owl:Class>
-                        <owl:intersectionOf rdf:parseType="Collection">
-                            <rdf:Description rdf:about="https://w3id.org/ontologies-ULL/CO-META#CollectionShape"/>
-                            <owl:Restriction>
-                                <owl:onProperty rdf:resource="https://w3id.org/ontologies-ULL/CO-META#hasLength"/>
-                                <owl:someValuesFrom>
-                                    <owl:Class>
-                                        <owl:intersectionOf rdf:parseType="Collection">
-                                            <rdf:Description rdf:about="https://w3id.org/ontologies-ULL/CO-META#ParameterReference"/>
-                                            <owl:Restriction>
-                                                <owl:onProperty rdf:resource="https://w3id.org/ontologies-ULL/CO-META#refersTo"/>
-                                                <owl:someValuesFrom>
-                                                    <owl:Class>
-                                                        <owl:intersectionOf rdf:parseType="Collection">
-                                                            <rdf:Description rdf:about="https://w3id.org/ontologies-ULL/CO-META#ComponentParameter"/>
-                                                            <owl:Restriction>
-                                                                <owl:onProperty rdf:resource="https://w3id.org/ontologies-ULL/CO-META#hasType"/>
-                                                                <owl:hasValue rdf:resource="https://w3id.org/ontologies-ULL/CO-META#PopulationSize"/>
-                                                            </owl:Restriction>
-                                                        </owl:intersectionOf>
-                                                    </owl:Class>
-                                                </owl:someValuesFrom>
-                                            </owl:Restriction>
-                                        </owl:intersectionOf>
-                                    </owl:Class>
-                                </owl:someValuesFrom>
-                            </owl:Restriction>
-                            <owl:Restriction>
-                                <owl:onProperty rdf:resource="https://w3id.org/ontologies-ULL/CO-META#isDistinct"/>
-                                <owl:hasValue rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">false</owl:hasValue>
-                            </owl:Restriction>
-                            <owl:Restriction>
-                                <owl:onProperty rdf:resource="https://w3id.org/ontologies-ULL/CO-META#isOrdered"/>
-                                <owl:hasValue rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">true</owl:hasValue>
-                            </owl:Restriction>
-                        </owl:intersectionOf>
-                    </owl:Class>
-                </owl:someValuesFrom>
-            </owl:Restriction>
-        </rdfs:subClassOf>
-        <rdfs:subClassOf>
-            <owl:Restriction>
-                <owl:onProperty rdf:resource="https://w3id.org/ontologies-ULL/CO-META#hasValueDomain"/>
-                <owl:hasValue rdf:resource="https://w3id.org/ontologies-ULL/CO-META#AnySolution"/>
-            </owl:Restriction>
-        </rdfs:subClassOf>
-        <rdfs:comment xml:lang="en">Best solution found so far by each individual of the population, in the order of the population (e.g. in particle swarm optimization).</rdfs:comment>
-        <rdfs:comment xml:lang="es">Mejor solución encontrada hasta el momento por cada individuo de la población, en el orden de la población (p. ej. en la optimización por enjambre de partículas).</rdfs:comment>
-        <rdfs:label xml:lang="es">Mejores personales</rdfs:label>
-        <rdfs:label xml:lang="en">Personal Bests</rdfs:label>
-    </owl:Class>
-    
-
-
     <!-- https://w3id.org/ontologies-ULL/CO-META#PerturbationComponent -->
 
 
@@ -3510,7 +3574,7 @@
         <rdfs:subClassOf>
             <owl:Restriction>
                 <owl:onProperty rdf:resource="https://w3id.org/ontologies-ULL/CO-META#writesData"/>
-                <owl:someValuesFrom rdf:resource="https://w3id.org/ontologies-ULL/CO-META#PheromoneMatrix"/>
+                <owl:someValuesFrom rdf:resource="https://w3id.org/ontologies-ULL/CO-META#PheromoneModel"/>
             </owl:Restriction>
         </rdfs:subClassOf>
         <rdfs:comment xml:lang="en">Data handler that adds, on the elements used by each solution it receives, the pheromone addition divided by the solution&apos;s cost.</rdfs:comment>
@@ -3540,7 +3604,7 @@
         <rdfs:subClassOf>
             <owl:Restriction>
                 <owl:onProperty rdf:resource="https://w3id.org/ontologies-ULL/CO-META#writesData"/>
-                <owl:someValuesFrom rdf:resource="https://w3id.org/ontologies-ULL/CO-META#PheromoneMatrix"/>
+                <owl:someValuesFrom rdf:resource="https://w3id.org/ontologies-ULL/CO-META#PheromoneModel"/>
             </owl:Restriction>
         </rdfs:subClassOf>
         <rdfs:comment xml:lang="en">Data handler that multiplies every pheromone it writes by (1 - evaporation rate).</rdfs:comment>
@@ -3551,47 +3615,15 @@
     
 
 
-    <!-- https://w3id.org/ontologies-ULL/CO-META#PheromoneMatrix -->
+    <!-- https://w3id.org/ontologies-ULL/CO-META#PheromoneModel -->
 
 
-    <owl:Class rdf:about="https://w3id.org/ontologies-ULL/CO-META#PheromoneMatrix">
-        <rdfs:subClassOf rdf:resource="https://w3id.org/ontologies-ULL/CO-META#DataStructure"/>
-        <rdfs:subClassOf>
-            <owl:Restriction>
-                <owl:onProperty rdf:resource="https://w3id.org/ontologies-ULL/CO-META#hasShape"/>
-                <owl:someValuesFrom>
-                    <owl:Class>
-                        <owl:intersectionOf rdf:parseType="Collection">
-                            <rdf:Description rdf:about="https://w3id.org/ontologies-ULL/CO-META#MatrixShape"/>
-                            <owl:Restriction>
-                                <owl:onProperty rdf:resource="https://w3id.org/ontologies-ULL/CO-META#hasColumnCount"/>
-                                <owl:hasValue rdf:resource="https://w3id.org/ontologies-ULL/CO-META#SolutionFirstDimensionSize"/>
-                            </owl:Restriction>
-                            <owl:Restriction>
-                                <owl:onProperty rdf:resource="https://w3id.org/ontologies-ULL/CO-META#hasRowCount"/>
-                                <owl:hasValue rdf:resource="https://w3id.org/ontologies-ULL/CO-META#SolutionFirstDimensionSize"/>
-                            </owl:Restriction>
-                        </owl:intersectionOf>
-                    </owl:Class>
-                </owl:someValuesFrom>
-            </owl:Restriction>
-        </rdfs:subClassOf>
-        <rdfs:subClassOf>
-            <owl:Restriction>
-                <owl:onProperty rdf:resource="https://w3id.org/ontologies-ULL/CO-META#hasInitialValue"/>
-                <owl:hasValue rdf:resource="https://w3id.org/ontologies-ULL/CO-META#One"/>
-            </owl:Restriction>
-        </rdfs:subClassOf>
-        <rdfs:subClassOf>
-            <owl:Restriction>
-                <owl:onProperty rdf:resource="https://w3id.org/ontologies-ULL/CO-META#hasValueDomain"/>
-                <owl:hasValue rdf:resource="https://w3id.org/ontologies-ULL/CO-META#NonNegativeReals"/>
-            </owl:Restriction>
-        </rdfs:subClassOf>
-        <rdfs:comment xml:lang="en">Pheromone trail between each pair of elements of the solution, which guides the construction of solutions in ant colony optimization.</rdfs:comment>
-        <rdfs:comment xml:lang="es">Rastro de feromona entre cada par de elementos de la solución, que guía la construcción de soluciones en la optimización por colonia de hormigas.</rdfs:comment>
-        <rdfs:label xml:lang="es">Matriz de feromonas</rdfs:label>
-        <rdfs:label xml:lang="en">Pheromone Matrix</rdfs:label>
+    <owl:Class rdf:about="https://w3id.org/ontologies-ULL/CO-META#PheromoneModel">
+        <rdfs:subClassOf rdf:resource="https://w3id.org/ontologies-ULL/CO-META#ProbabilisticModel"/>
+        <rdfs:comment xml:lang="es">Modelo probabilístico de la optimización por colonia de hormigas: un rastro de feromona en cada par de elementos consecutivos de una solución (p. ej. en cada arista en el TSP), que muestrea la construcción de las hormigas, baja la evaporación y sube el depósito.</rdfs:comment>
+        <rdfs:comment xml:lang="en">Probabilistic model of ant colony optimization: a pheromone trail on each pair of consecutive elements of a solution (e.g. on each edge in the TSP), which the construction of the ants samples, the evaporation lowers and the deposit raises.</rdfs:comment>
+        <rdfs:label xml:lang="es">Modelo de feromonas</rdfs:label>
+        <rdfs:label xml:lang="en">Pheromone Model</rdfs:label>
     </owl:Class>
     
 
@@ -3789,6 +3821,20 @@
         <rdfs:comment xml:lang="en">Modification component that operates on whole populations.</rdfs:comment>
         <rdfs:label xml:lang="es">Componente operador de población</rdfs:label>
         <rdfs:label xml:lang="en">Population Operator Component</rdfs:label>
+    </owl:Class>
+    
+
+
+    <!-- https://w3id.org/ontologies-ULL/CO-META#ProbabilisticModel -->
+
+
+    <owl:Class rdf:about="https://w3id.org/ontologies-ULL/CO-META#ProbabilisticModel">
+        <rdfs:subClassOf rdf:resource="https://w3id.org/ontologies-ULL/CO-META#DataStructure"/>
+        <owl:disjointWith rdf:resource="https://w3id.org/ontologies-ULL/CO-META#SolutionMemory"/>
+        <rdfs:comment xml:lang="es">Modelo probabilístico del espacio de búsqueda que una búsqueda basada en modelos muestrea para construir soluciones y actualiza con las soluciones que obtiene, como los rastros de feromona de la optimización por colonia de hormigas o el vector de probabilidades de un algoritmo de estimación de distribuciones.</rdfs:comment>
+        <rdfs:comment xml:lang="en">Probabilistic model of the search space that a model-based search samples to build solutions and updates with the solutions it obtains, such as the pheromone trails of ant colony optimization or the probability vector of an estimation of distribution algorithm.</rdfs:comment>
+        <rdfs:label xml:lang="es">Modelo probabilístico</rdfs:label>
+        <rdfs:label xml:lang="en">Probabilistic Model</rdfs:label>
     </owl:Class>
     
 
@@ -4200,12 +4246,17 @@
         <rdfs:subClassOf rdf:resource="https://w3id.org/ontologies-ULL/CO-META#PerturbationComponent"/>
         <rdfs:subClassOf>
             <owl:Restriction>
-                <owl:onProperty rdf:resource="https://w3id.org/ontologies-ULL/CO-META#readsData"/>
-                <owl:someValuesFrom rdf:resource="https://w3id.org/ontologies-ULL/CO-META#NeighbourhoodIndex"/>
+                <owl:onProperty rdf:resource="https://w3id.org/ontologies-ULL/CO-META#hasParameter"/>
+                <owl:someValuesFrom>
+                    <owl:Restriction>
+                        <owl:onProperty rdf:resource="https://w3id.org/ontologies-ULL/CO-META#hasType"/>
+                        <owl:hasValue rdf:resource="https://w3id.org/ontologies-ULL/CO-META#NeighbourhoodIndex"/>
+                    </owl:Restriction>
+                </owl:someValuesFrom>
             </owl:Restriction>
         </rdfs:subClassOf>
-        <rdfs:comment xml:lang="es">Componente de variación que aplica k movimientos aleatorios del vecindario que usa, donde k es el valor de la estructura de datos que lee (el vecindario actual de una búsqueda de vecindario variable).</rdfs:comment>
-        <rdfs:comment xml:lang="en">Variation component that applies k random moves of the neighbourhood it uses, where k is the value of the data structure it reads (the current neighbourhood of a variable neighbourhood search).</rdfs:comment>
+        <rdfs:comment xml:lang="es">Componente de variación que aplica k movimientos aleatorios del vecindario que usa, donde k es su índice de vecindario, que normalmente controla un cambio de vecindario (búsqueda de vecindario variable).</rdfs:comment>
+        <rdfs:comment xml:lang="en">Variation component that applies k random moves of the neighbourhood it uses, where k is its neighbourhood index, usually controlled by a neighbourhood change (variable neighbourhood search).</rdfs:comment>
         <rdfs:label xml:lang="es">Componente de agitación</rdfs:label>
         <rdfs:label xml:lang="en">Shaking Component</rdfs:label>
     </owl:Class>
@@ -4346,65 +4397,15 @@
     
 
 
-    <!-- https://w3id.org/ontologies-ULL/CO-META#SolutionArchive -->
+    <!-- https://w3id.org/ontologies-ULL/CO-META#SolutionMemory -->
 
 
-    <owl:Class rdf:about="https://w3id.org/ontologies-ULL/CO-META#SolutionArchive">
+    <owl:Class rdf:about="https://w3id.org/ontologies-ULL/CO-META#SolutionMemory">
         <rdfs:subClassOf rdf:resource="https://w3id.org/ontologies-ULL/CO-META#DataStructure"/>
-        <rdfs:subClassOf>
-            <owl:Restriction>
-                <owl:onProperty rdf:resource="https://w3id.org/ontologies-ULL/CO-META#hasShape"/>
-                <owl:someValuesFrom>
-                    <owl:Class>
-                        <owl:intersectionOf rdf:parseType="Collection">
-                            <rdf:Description rdf:about="https://w3id.org/ontologies-ULL/CO-META#CollectionShape"/>
-                            <owl:Restriction>
-                                <owl:onProperty rdf:resource="https://w3id.org/ontologies-ULL/CO-META#hasLength"/>
-                                <owl:someValuesFrom>
-                                    <owl:Class>
-                                        <owl:intersectionOf rdf:parseType="Collection">
-                                            <rdf:Description rdf:about="https://w3id.org/ontologies-ULL/CO-META#ParameterReference"/>
-                                            <owl:Restriction>
-                                                <owl:onProperty rdf:resource="https://w3id.org/ontologies-ULL/CO-META#refersTo"/>
-                                                <owl:someValuesFrom>
-                                                    <owl:Class>
-                                                        <owl:intersectionOf rdf:parseType="Collection">
-                                                            <rdf:Description rdf:about="https://w3id.org/ontologies-ULL/CO-META#ComponentParameter"/>
-                                                            <owl:Restriction>
-                                                                <owl:onProperty rdf:resource="https://w3id.org/ontologies-ULL/CO-META#hasType"/>
-                                                                <owl:hasValue rdf:resource="https://w3id.org/ontologies-ULL/CO-META#StorageSize"/>
-                                                            </owl:Restriction>
-                                                        </owl:intersectionOf>
-                                                    </owl:Class>
-                                                </owl:someValuesFrom>
-                                            </owl:Restriction>
-                                        </owl:intersectionOf>
-                                    </owl:Class>
-                                </owl:someValuesFrom>
-                            </owl:Restriction>
-                            <owl:Restriction>
-                                <owl:onProperty rdf:resource="https://w3id.org/ontologies-ULL/CO-META#isDistinct"/>
-                                <owl:hasValue rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">true</owl:hasValue>
-                            </owl:Restriction>
-                            <owl:Restriction>
-                                <owl:onProperty rdf:resource="https://w3id.org/ontologies-ULL/CO-META#isOrdered"/>
-                                <owl:hasValue rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">false</owl:hasValue>
-                            </owl:Restriction>
-                        </owl:intersectionOf>
-                    </owl:Class>
-                </owl:someValuesFrom>
-            </owl:Restriction>
-        </rdfs:subClassOf>
-        <rdfs:subClassOf>
-            <owl:Restriction>
-                <owl:onProperty rdf:resource="https://w3id.org/ontologies-ULL/CO-META#hasValueDomain"/>
-                <owl:hasValue rdf:resource="https://w3id.org/ontologies-ULL/CO-META#AnySolution"/>
-            </owl:Restriction>
-        </rdfs:subClassOf>
-        <rdfs:comment xml:lang="es">Conjunto de soluciones que se conserva entre iteraciones, sin repeticiones (p. ej. el archivo de SPEA2).</rdfs:comment>
-        <rdfs:comment xml:lang="en">Set of solutions kept across iterations, without repetitions (e.g. the archive of SPEA2).</rdfs:comment>
-        <rdfs:label xml:lang="es">Archivo de soluciones</rdfs:label>
-        <rdfs:label xml:lang="en">Solution Archive</rdfs:label>
+        <rdfs:comment xml:lang="es">Soluciones que el algoritmo conserva entre iteraciones y que comparten varios de sus componentes, como la lista tabú de una búsqueda tabú o el archivo externo de un algoritmo multiobjetivo (memoria adaptativa). Qué soluciones guarda depende del componente de actualización de memoria que la escribe.</rdfs:comment>
+        <rdfs:comment xml:lang="en">Solutions that the algorithm keeps across iterations and that several of its components share, such as the tabu list of a tabu search or the external archive of a multi-objective algorithm (adaptive memory). Which solutions it holds depends on the memory update component that writes it.</rdfs:comment>
+        <rdfs:label xml:lang="es">Memoria de soluciones</rdfs:label>
+        <rdfs:label xml:lang="en">Solution Memory</rdfs:label>
     </owl:Class>
     
 
@@ -4492,8 +4493,8 @@
 
     <owl:Class rdf:about="https://w3id.org/ontologies-ULL/CO-META#SubtractionComponent">
         <rdfs:subClassOf rdf:resource="https://w3id.org/ontologies-ULL/CO-META#PopulationOperatorComponent"/>
-        <rdfs:comment xml:lang="es">Operador de población que elimina de su entrada las soluciones almacenadas en las estructuras de datos que lee (p. ej. una lista tabú).</rdfs:comment>
-        <rdfs:comment xml:lang="en">Population operator that removes from its input the solutions stored in the data structures it reads (e.g. a tabu list).</rdfs:comment>
+        <rdfs:comment xml:lang="es">Operador de población que elimina de su entrada las soluciones guardadas en las memorias de soluciones que lee (p. ej. una lista tabú).</rdfs:comment>
+        <rdfs:comment xml:lang="en">Population operator that removes from its input the solutions stored in the solution memories it reads (e.g. a tabu list).</rdfs:comment>
         <rdfs:label xml:lang="es">Componente de sustracción</rdfs:label>
         <rdfs:label xml:lang="en">Subtraction Component</rdfs:label>
     </owl:Class>
@@ -4569,74 +4570,11 @@
     
 
 
-    <!-- https://w3id.org/ontologies-ULL/CO-META#TabuList -->
-
-
-    <owl:Class rdf:about="https://w3id.org/ontologies-ULL/CO-META#TabuList">
-        <rdfs:subClassOf rdf:resource="https://w3id.org/ontologies-ULL/CO-META#DataStructure"/>
-        <rdfs:subClassOf>
-            <owl:Restriction>
-                <owl:onProperty rdf:resource="https://w3id.org/ontologies-ULL/CO-META#hasShape"/>
-                <owl:someValuesFrom>
-                    <owl:Class>
-                        <owl:intersectionOf rdf:parseType="Collection">
-                            <rdf:Description rdf:about="https://w3id.org/ontologies-ULL/CO-META#CollectionShape"/>
-                            <owl:Restriction>
-                                <owl:onProperty rdf:resource="https://w3id.org/ontologies-ULL/CO-META#hasLength"/>
-                                <owl:someValuesFrom>
-                                    <owl:Class>
-                                        <owl:intersectionOf rdf:parseType="Collection">
-                                            <rdf:Description rdf:about="https://w3id.org/ontologies-ULL/CO-META#ParameterReference"/>
-                                            <owl:Restriction>
-                                                <owl:onProperty rdf:resource="https://w3id.org/ontologies-ULL/CO-META#refersTo"/>
-                                                <owl:someValuesFrom>
-                                                    <owl:Class>
-                                                        <owl:intersectionOf rdf:parseType="Collection">
-                                                            <rdf:Description rdf:about="https://w3id.org/ontologies-ULL/CO-META#ComponentParameter"/>
-                                                            <owl:Restriction>
-                                                                <owl:onProperty rdf:resource="https://w3id.org/ontologies-ULL/CO-META#hasType"/>
-                                                                <owl:hasValue rdf:resource="https://w3id.org/ontologies-ULL/CO-META#StorageSize"/>
-                                                            </owl:Restriction>
-                                                        </owl:intersectionOf>
-                                                    </owl:Class>
-                                                </owl:someValuesFrom>
-                                            </owl:Restriction>
-                                        </owl:intersectionOf>
-                                    </owl:Class>
-                                </owl:someValuesFrom>
-                            </owl:Restriction>
-                            <owl:Restriction>
-                                <owl:onProperty rdf:resource="https://w3id.org/ontologies-ULL/CO-META#isDistinct"/>
-                                <owl:hasValue rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">true</owl:hasValue>
-                            </owl:Restriction>
-                            <owl:Restriction>
-                                <owl:onProperty rdf:resource="https://w3id.org/ontologies-ULL/CO-META#isOrdered"/>
-                                <owl:hasValue rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">true</owl:hasValue>
-                            </owl:Restriction>
-                        </owl:intersectionOf>
-                    </owl:Class>
-                </owl:someValuesFrom>
-            </owl:Restriction>
-        </rdfs:subClassOf>
-        <rdfs:subClassOf>
-            <owl:Restriction>
-                <owl:onProperty rdf:resource="https://w3id.org/ontologies-ULL/CO-META#hasValueDomain"/>
-                <owl:hasValue rdf:resource="https://w3id.org/ontologies-ULL/CO-META#AnySolution"/>
-            </owl:Restriction>
-        </rdfs:subClassOf>
-        <rdfs:comment xml:lang="en">Recently visited solutions, in the order they were visited and without repetitions, which a tabu search excludes from its candidates.</rdfs:comment>
-        <rdfs:comment xml:lang="es">Soluciones visitadas recientemente, en el orden en que se visitaron y sin repeticiones, que una búsqueda tabú excluye de sus candidatas.</rdfs:comment>
-        <rdfs:label xml:lang="es">Lista tabú</rdfs:label>
-        <rdfs:label xml:lang="en">Tabu List</rdfs:label>
-    </owl:Class>
-    
-
-
     <!-- https://w3id.org/ontologies-ULL/CO-META#TabuListUpdateComponent -->
 
 
     <owl:Class rdf:about="https://w3id.org/ontologies-ULL/CO-META#TabuListUpdateComponent">
-        <rdfs:subClassOf rdf:resource="https://w3id.org/ontologies-ULL/CO-META#DataHandlerComponent"/>
+        <rdfs:subClassOf rdf:resource="https://w3id.org/ontologies-ULL/CO-META#MemoryUpdateComponent"/>
         <rdfs:subClassOf>
             <owl:Restriction>
                 <owl:onProperty rdf:resource="https://w3id.org/ontologies-ULL/CO-META#hasParameter"/>
@@ -4648,124 +4586,10 @@
                 </owl:someValuesFrom>
             </owl:Restriction>
         </rdfs:subClassOf>
-        <rdfs:subClassOf>
-            <owl:Restriction>
-                <owl:onProperty rdf:resource="https://w3id.org/ontologies-ULL/CO-META#writesData"/>
-                <owl:someValuesFrom rdf:resource="https://w3id.org/ontologies-ULL/CO-META#TabuList"/>
-            </owl:Restriction>
-        </rdfs:subClassOf>
-        <rdfs:comment xml:lang="en">Data handler that stores the solutions it receives in the list it writes, discarding the oldest beyond the storage size, and passes them on.</rdfs:comment>
-        <rdfs:comment xml:lang="es">Manejador de datos que almacena las soluciones que recibe en la lista que escribe, descartando las más antiguas por encima del tamaño de almacenamiento, y las deja pasar.</rdfs:comment>
+        <rdfs:comment xml:lang="es">Actualización de memoria que conserva en la memoria que escribe las soluciones más recientes que recibe, sin repeticiones y hasta el tamaño de almacenamiento, descartando las más antiguas (la lista tabú de una búsqueda tabú), y las deja pasar.</rdfs:comment>
+        <rdfs:comment xml:lang="en">Memory update that keeps in the memory it writes the most recent solutions it receives, without repetitions and up to the storage size, discarding the oldest (the tabu list of a tabu search), and passes them on.</rdfs:comment>
         <rdfs:label xml:lang="es">Componente de actualización de la lista tabú</rdfs:label>
         <rdfs:label xml:lang="en">Tabu List Update Component</rdfs:label>
-    </owl:Class>
-    
-
-
-    <!-- https://w3id.org/ontologies-ULL/CO-META#Temperature -->
-
-
-    <owl:Class rdf:about="https://w3id.org/ontologies-ULL/CO-META#Temperature">
-        <rdfs:subClassOf rdf:resource="https://w3id.org/ontologies-ULL/CO-META#DataStructure"/>
-        <rdfs:subClassOf>
-            <owl:Restriction>
-                <owl:onProperty rdf:resource="https://w3id.org/ontologies-ULL/CO-META#hasInitialValue"/>
-                <owl:someValuesFrom>
-                    <owl:Class>
-                        <owl:intersectionOf rdf:parseType="Collection">
-                            <rdf:Description rdf:about="https://w3id.org/ontologies-ULL/CO-META#ParameterReference"/>
-                            <owl:Restriction>
-                                <owl:onProperty rdf:resource="https://w3id.org/ontologies-ULL/CO-META#refersTo"/>
-                                <owl:someValuesFrom>
-                                    <owl:Class>
-                                        <owl:intersectionOf rdf:parseType="Collection">
-                                            <rdf:Description rdf:about="https://w3id.org/ontologies-ULL/CO-META#ComponentParameter"/>
-                                            <owl:Restriction>
-                                                <owl:onProperty rdf:resource="https://w3id.org/ontologies-ULL/CO-META#hasType"/>
-                                                <owl:hasValue rdf:resource="https://w3id.org/ontologies-ULL/CO-META#MaxTemperature"/>
-                                            </owl:Restriction>
-                                        </owl:intersectionOf>
-                                    </owl:Class>
-                                </owl:someValuesFrom>
-                            </owl:Restriction>
-                        </owl:intersectionOf>
-                    </owl:Class>
-                </owl:someValuesFrom>
-            </owl:Restriction>
-        </rdfs:subClassOf>
-        <rdfs:subClassOf>
-            <owl:Restriction>
-                <owl:onProperty rdf:resource="https://w3id.org/ontologies-ULL/CO-META#hasValueDomain"/>
-                <owl:someValuesFrom>
-                    <owl:Class>
-                        <owl:intersectionOf rdf:parseType="Collection">
-                            <owl:Restriction>
-                                <owl:onProperty rdf:resource="https://w3id.org/ontologies-ULL/CO-META#hasLowerBound"/>
-                                <owl:someValuesFrom>
-                                    <owl:Class>
-                                        <owl:intersectionOf rdf:parseType="Collection">
-                                            <rdf:Description rdf:about="https://w3id.org/ontologies-ULL/CO-META#ParameterReference"/>
-                                            <owl:Restriction>
-                                                <owl:onProperty rdf:resource="https://w3id.org/ontologies-ULL/CO-META#refersTo"/>
-                                                <owl:someValuesFrom>
-                                                    <owl:Class>
-                                                        <owl:intersectionOf rdf:parseType="Collection">
-                                                            <rdf:Description rdf:about="https://w3id.org/ontologies-ULL/CO-META#ComponentParameter"/>
-                                                            <owl:Restriction>
-                                                                <owl:onProperty rdf:resource="https://w3id.org/ontologies-ULL/CO-META#hasType"/>
-                                                                <owl:hasValue rdf:resource="https://w3id.org/ontologies-ULL/CO-META#MinTemperature"/>
-                                                            </owl:Restriction>
-                                                        </owl:intersectionOf>
-                                                    </owl:Class>
-                                                </owl:someValuesFrom>
-                                            </owl:Restriction>
-                                        </owl:intersectionOf>
-                                    </owl:Class>
-                                </owl:someValuesFrom>
-                            </owl:Restriction>
-                            <owl:Restriction>
-                                <owl:onProperty rdf:resource="https://w3id.org/ontologies-ULL/CO-META#hasUpperBound"/>
-                                <owl:someValuesFrom>
-                                    <owl:Class>
-                                        <owl:intersectionOf rdf:parseType="Collection">
-                                            <rdf:Description rdf:about="https://w3id.org/ontologies-ULL/CO-META#ParameterReference"/>
-                                            <owl:Restriction>
-                                                <owl:onProperty rdf:resource="https://w3id.org/ontologies-ULL/CO-META#refersTo"/>
-                                                <owl:someValuesFrom>
-                                                    <owl:Class>
-                                                        <owl:intersectionOf rdf:parseType="Collection">
-                                                            <rdf:Description rdf:about="https://w3id.org/ontologies-ULL/CO-META#ComponentParameter"/>
-                                                            <owl:Restriction>
-                                                                <owl:onProperty rdf:resource="https://w3id.org/ontologies-ULL/CO-META#hasType"/>
-                                                                <owl:hasValue rdf:resource="https://w3id.org/ontologies-ULL/CO-META#MaxTemperature"/>
-                                                            </owl:Restriction>
-                                                        </owl:intersectionOf>
-                                                    </owl:Class>
-                                                </owl:someValuesFrom>
-                                            </owl:Restriction>
-                                        </owl:intersectionOf>
-                                    </owl:Class>
-                                </owl:someValuesFrom>
-                            </owl:Restriction>
-                            <owl:Restriction>
-                                <owl:onProperty rdf:resource="https://w3id.org/ontologies-ULL/CO-META#hasBaseType"/>
-                                <owl:hasValue rdf:resource="https://w3id.org/ontologies-ULL/CO-META#Reals"/>
-                            </owl:Restriction>
-                        </owl:intersectionOf>
-                    </owl:Class>
-                </owl:someValuesFrom>
-            </owl:Restriction>
-        </rdfs:subClassOf>
-        <rdfs:subClassOf>
-            <owl:Restriction>
-                <owl:onProperty rdf:resource="https://w3id.org/ontologies-ULL/CO-META#hasShape"/>
-                <owl:hasValue rdf:resource="https://w3id.org/ontologies-ULL/CO-META#Scalar"/>
-            </owl:Restriction>
-        </rdfs:subClassOf>
-        <rdfs:comment xml:lang="es">Temperatura de un recocido simulado: empieza en la temperatura máxima y se va bajando hacia la mínima.</rdfs:comment>
-        <rdfs:comment xml:lang="en">Temperature of a simulated annealing: it starts at the maximum temperature and is lowered towards the minimum one.</rdfs:comment>
-        <rdfs:label xml:lang="es">Temperatura</rdfs:label>
-        <rdfs:label xml:lang="en">Temperature</rdfs:label>
     </owl:Class>
     
 
@@ -4894,8 +4718,8 @@
 
     <owl:Class rdf:about="https://w3id.org/ontologies-ULL/CO-META#UnionComponent">
         <rdfs:subClassOf rdf:resource="https://w3id.org/ontologies-ULL/CO-META#PopulationOperatorComponent"/>
-        <rdfs:comment xml:lang="es">Operador de población que une, sin repeticiones, las poblaciones que recibe y las soluciones de las estructuras de datos que lee.</rdfs:comment>
-        <rdfs:comment xml:lang="en">Population operator that joins, without repetitions, the populations it receives and the solutions of the data structures it reads.</rdfs:comment>
+        <rdfs:comment xml:lang="es">Operador de población que une, sin repeticiones, las poblaciones que recibe y las soluciones de las memorias de soluciones que lee.</rdfs:comment>
+        <rdfs:comment xml:lang="en">Population operator that joins, without repetitions, the populations it receives and the solutions of the solution memories it reads.</rdfs:comment>
         <rdfs:label xml:lang="es">Componente de unión</rdfs:label>
         <rdfs:label xml:lang="en">Union Component</rdfs:label>
     </owl:Class>
@@ -4906,22 +4730,20 @@
 
 
     <owl:Class rdf:about="https://w3id.org/ontologies-ULL/CO-META#UpdateBestComponent">
-        <rdfs:subClassOf rdf:resource="https://w3id.org/ontologies-ULL/CO-META#DataHandlerComponent"/>
+        <rdfs:subClassOf rdf:resource="https://w3id.org/ontologies-ULL/CO-META#MemoryUpdateComponent"/>
         <rdfs:subClassOf>
             <owl:Restriction>
-                <owl:onProperty rdf:resource="https://w3id.org/ontologies-ULL/CO-META#writesData"/>
+                <owl:onProperty rdf:resource="https://w3id.org/ontologies-ULL/CO-META#hasParameter"/>
                 <owl:someValuesFrom>
-                    <owl:Class>
-                        <owl:unionOf rdf:parseType="Collection">
-                            <rdf:Description rdf:about="https://w3id.org/ontologies-ULL/CO-META#GlobalBest"/>
-                            <rdf:Description rdf:about="https://w3id.org/ontologies-ULL/CO-META#PersonalBests"/>
-                        </owl:unionOf>
-                    </owl:Class>
+                    <owl:Restriction>
+                        <owl:onProperty rdf:resource="https://w3id.org/ontologies-ULL/CO-META#hasType"/>
+                        <owl:hasValue rdf:resource="https://w3id.org/ontologies-ULL/CO-META#StorageSize"/>
+                    </owl:Restriction>
                 </owl:someValuesFrom>
             </owl:Restriction>
         </rdfs:subClassOf>
-        <rdfs:comment xml:lang="en">Data handler that updates the best solution or solutions found so far by the algorithm. If it writes a data structure, it keeps there the best solution seen: a single one for a scalar structure, or one per position (e.g. per particle) for a collection.</rdfs:comment>
-        <rdfs:comment xml:lang="es">Manejador de datos que actualiza la mejor solución o soluciones encontradas hasta el momento por el algoritmo. Si escribe una estructura de datos, conserva en ella la mejor solución vista: una única para una estructura escalar, o una por posición (p. ej. por partícula) para una colección.</rdfs:comment>
+        <rdfs:comment xml:lang="es">Actualización de memoria que conserva en la memoria que escribe las mejores soluciones que ha recibido, sin repeticiones y hasta el tamaño de almacenamiento (p. ej. el conjunto élite de un GRASP con path relinking), y las deja pasar.</rdfs:comment>
+        <rdfs:comment xml:lang="en">Memory update that keeps in the memory it writes the best solutions it has received, without repetitions and up to the storage size (e.g. the elite set of a GRASP with path relinking), and passes them on.</rdfs:comment>
         <rdfs:label xml:lang="es">Componente de actualización del mejor</rdfs:label>
         <rdfs:label xml:lang="en">Update Best Component</rdfs:label>
     </owl:Class>
@@ -5033,12 +4855,6 @@
         <rdfs:subClassOf rdf:resource="https://w3id.org/ontologies-ULL/CO-META#ModificationComponent"/>
         <rdfs:subClassOf>
             <owl:Restriction>
-                <owl:onProperty rdf:resource="https://w3id.org/ontologies-ULL/CO-META#readsData"/>
-                <owl:someValuesFrom rdf:resource="https://w3id.org/ontologies-ULL/CO-META#VelocityMatrix"/>
-            </owl:Restriction>
-        </rdfs:subClassOf>
-        <rdfs:subClassOf>
-            <owl:Restriction>
                 <owl:onProperty rdf:resource="https://w3id.org/ontologies-ULL/CO-META#hasSafety"/>
                 <owl:hasValue rdf:resource="https://w3id.org/ontologies-ULL/CO-META#Unsafe"/>
             </owl:Restriction>
@@ -5051,76 +4867,11 @@
     
 
 
-    <!-- https://w3id.org/ontologies-ULL/CO-META#VelocityMatrix -->
-
-
-    <owl:Class rdf:about="https://w3id.org/ontologies-ULL/CO-META#VelocityMatrix">
-        <rdfs:subClassOf rdf:resource="https://w3id.org/ontologies-ULL/CO-META#DataStructure"/>
-        <rdfs:subClassOf>
-            <owl:Restriction>
-                <owl:onProperty rdf:resource="https://w3id.org/ontologies-ULL/CO-META#hasShape"/>
-                <owl:someValuesFrom>
-                    <owl:Class>
-                        <owl:intersectionOf rdf:parseType="Collection">
-                            <rdf:Description rdf:about="https://w3id.org/ontologies-ULL/CO-META#MatrixShape"/>
-                            <owl:Restriction>
-                                <owl:onProperty rdf:resource="https://w3id.org/ontologies-ULL/CO-META#hasRowCount"/>
-                                <owl:someValuesFrom>
-                                    <owl:Class>
-                                        <owl:intersectionOf rdf:parseType="Collection">
-                                            <rdf:Description rdf:about="https://w3id.org/ontologies-ULL/CO-META#ParameterReference"/>
-                                            <owl:Restriction>
-                                                <owl:onProperty rdf:resource="https://w3id.org/ontologies-ULL/CO-META#refersTo"/>
-                                                <owl:someValuesFrom>
-                                                    <owl:Class>
-                                                        <owl:intersectionOf rdf:parseType="Collection">
-                                                            <rdf:Description rdf:about="https://w3id.org/ontologies-ULL/CO-META#ComponentParameter"/>
-                                                            <owl:Restriction>
-                                                                <owl:onProperty rdf:resource="https://w3id.org/ontologies-ULL/CO-META#hasType"/>
-                                                                <owl:hasValue rdf:resource="https://w3id.org/ontologies-ULL/CO-META#PopulationSize"/>
-                                                            </owl:Restriction>
-                                                        </owl:intersectionOf>
-                                                    </owl:Class>
-                                                </owl:someValuesFrom>
-                                            </owl:Restriction>
-                                        </owl:intersectionOf>
-                                    </owl:Class>
-                                </owl:someValuesFrom>
-                            </owl:Restriction>
-                            <owl:Restriction>
-                                <owl:onProperty rdf:resource="https://w3id.org/ontologies-ULL/CO-META#hasColumnCount"/>
-                                <owl:hasValue rdf:resource="https://w3id.org/ontologies-ULL/CO-META#SolutionFirstDimensionSize"/>
-                            </owl:Restriction>
-                        </owl:intersectionOf>
-                    </owl:Class>
-                </owl:someValuesFrom>
-            </owl:Restriction>
-        </rdfs:subClassOf>
-        <rdfs:subClassOf>
-            <owl:Restriction>
-                <owl:onProperty rdf:resource="https://w3id.org/ontologies-ULL/CO-META#hasInitialValue"/>
-                <owl:hasValue rdf:resource="https://w3id.org/ontologies-ULL/CO-META#Zero"/>
-            </owl:Restriction>
-        </rdfs:subClassOf>
-        <rdfs:subClassOf>
-            <owl:Restriction>
-                <owl:onProperty rdf:resource="https://w3id.org/ontologies-ULL/CO-META#hasValueDomain"/>
-                <owl:hasValue rdf:resource="https://w3id.org/ontologies-ULL/CO-META#AnyReal"/>
-            </owl:Restriction>
-        </rdfs:subClassOf>
-        <rdfs:comment xml:lang="es">Velocidad de cada partícula de la población en cada dimensión de la solución, en la optimización por enjambre de partículas.</rdfs:comment>
-        <rdfs:comment xml:lang="en">Velocity of each particle of the population in each dimension of the solution, in particle swarm optimization.</rdfs:comment>
-        <rdfs:label xml:lang="es">Matriz de velocidades</rdfs:label>
-        <rdfs:label xml:lang="en">Velocity Matrix</rdfs:label>
-    </owl:Class>
-    
-
-
     <!-- https://w3id.org/ontologies-ULL/CO-META#VelocityUpdateComponent -->
 
 
     <owl:Class rdf:about="https://w3id.org/ontologies-ULL/CO-META#VelocityUpdateComponent">
-        <rdfs:subClassOf rdf:resource="https://w3id.org/ontologies-ULL/CO-META#DataHandlerComponent"/>
+        <rdfs:subClassOf rdf:resource="https://w3id.org/ontologies-ULL/CO-META#ModificationComponent"/>
         <rdfs:subClassOf>
             <owl:Restriction>
                 <owl:onProperty rdf:resource="https://w3id.org/ontologies-ULL/CO-META#hasParameter"/>
@@ -5154,26 +4905,8 @@
                 </owl:someValuesFrom>
             </owl:Restriction>
         </rdfs:subClassOf>
-        <rdfs:subClassOf>
-            <owl:Restriction>
-                <owl:onProperty rdf:resource="https://w3id.org/ontologies-ULL/CO-META#readsData"/>
-                <owl:someValuesFrom rdf:resource="https://w3id.org/ontologies-ULL/CO-META#GlobalBest"/>
-            </owl:Restriction>
-        </rdfs:subClassOf>
-        <rdfs:subClassOf>
-            <owl:Restriction>
-                <owl:onProperty rdf:resource="https://w3id.org/ontologies-ULL/CO-META#readsData"/>
-                <owl:someValuesFrom rdf:resource="https://w3id.org/ontologies-ULL/CO-META#PersonalBests"/>
-            </owl:Restriction>
-        </rdfs:subClassOf>
-        <rdfs:subClassOf>
-            <owl:Restriction>
-                <owl:onProperty rdf:resource="https://w3id.org/ontologies-ULL/CO-META#writesData"/>
-                <owl:someValuesFrom rdf:resource="https://w3id.org/ontologies-ULL/CO-META#VelocityMatrix"/>
-            </owl:Restriction>
-        </rdfs:subClassOf>
-        <rdfs:comment xml:lang="en">Data handler that updates the velocity of each particle it receives from its inertia and the attraction towards its personal best and the global best.</rdfs:comment>
-        <rdfs:comment xml:lang="es">Manejador de datos que actualiza la velocidad de cada partícula que recibe a partir de su inercia y la atracción hacia su mejor posición personal y la mejor global.</rdfs:comment>
+        <rdfs:comment xml:lang="es">Componente de modificación que actualiza la velocidad de cada partícula que recibe a partir de su inercia y la atracción hacia su mejor posición personal y la mejor solución encontrada por el enjambre (topología global). Cada partícula lleva su velocidad y su mejor posición personal, que este componente también actualiza.</rdfs:comment>
+        <rdfs:comment xml:lang="en">Modification component that updates the velocity of each particle it receives from its inertia and the attraction towards its personal best and the best solution found by the swarm (global topology). Each particle carries its velocity and its personal best, which this component also updates.</rdfs:comment>
         <rdfs:label xml:lang="es">Componente de actualización de la velocidad</rdfs:label>
         <rdfs:label xml:lang="en">Velocity Update Component</rdfs:label>
     </owl:Class>
@@ -5230,20 +4963,6 @@
         <rdfs:comment xml:lang="en">Value domain of all real numbers, without bounds.</rdfs:comment>
         <rdfs:label xml:lang="en">Any Real</rdfs:label>
         <rdfs:label xml:lang="es">Cualquier real</rdfs:label>
-    </owl:NamedIndividual>
-    
-
-
-    <!-- https://w3id.org/ontologies-ULL/CO-META#AnySolution -->
-
-
-    <owl:NamedIndividual rdf:about="https://w3id.org/ontologies-ULL/CO-META#AnySolution">
-        <rdf:type rdf:resource="https://w3id.org/ontologies-ULL/CO-META#ValueDomain"/>
-        <hasBaseType rdf:resource="https://w3id.org/ontologies-ULL/CO-META#Solutions"/>
-        <rdfs:comment xml:lang="es">Dominio de valores con todas las soluciones candidatas del problema que se resuelve.</rdfs:comment>
-        <rdfs:comment xml:lang="en">Value domain of all candidate solutions of the problem being solved.</rdfs:comment>
-        <rdfs:label xml:lang="en">Any Solution</rdfs:label>
-        <rdfs:label xml:lang="es">Cualquier solución</rdfs:label>
     </owl:NamedIndividual>
     
 
@@ -5416,6 +5135,20 @@
     
 
 
+    <!-- https://w3id.org/ontologies-ULL/CO-META#FinalValue -->
+
+
+    <owl:NamedIndividual rdf:about="https://w3id.org/ontologies-ULL/CO-META#FinalValue">
+        <rdf:type rdf:resource="https://w3id.org/ontologies-ULL/CO-META#Parameter"/>
+        <hasValueDomain rdf:resource="https://w3id.org/ontologies-ULL/CO-META#AnyReal"/>
+        <rdfs:comment xml:lang="es">Valor que da un programa al parámetro que controla cuando se agota el presupuesto del criterio de parada que lo contiene.</rdfs:comment>
+        <rdfs:comment xml:lang="en">Value that a schedule gives the parameter it controls when the budget of the enclosing stopping criterion is spent.</rdfs:comment>
+        <rdfs:label xml:lang="en">Final Value</rdfs:label>
+        <rdfs:label xml:lang="es">Valor final</rdfs:label>
+    </owl:NamedIndividual>
+    
+
+
     <!-- https://w3id.org/ontologies-ULL/CO-META#GlobalBestInfluence -->
 
 
@@ -5457,6 +5190,35 @@
         <rdfs:comment xml:lang="en">Fraction of its previous velocity that a particle keeps (w).</rdfs:comment>
         <rdfs:label xml:lang="es">Factor de inercia</rdfs:label>
         <rdfs:label xml:lang="en">Inertia Factor</rdfs:label>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- https://w3id.org/ontologies-ULL/CO-META#InitialPheromone -->
+
+
+    <owl:NamedIndividual rdf:about="https://w3id.org/ontologies-ULL/CO-META#InitialPheromone">
+        <rdf:type rdf:resource="https://w3id.org/ontologies-ULL/CO-META#Parameter"/>
+        <hasValueDomain rdf:resource="https://w3id.org/ontologies-ULL/CO-META#NonNegativeReals"/>
+        <hasDefaultValue rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">1.0</hasDefaultValue>
+        <rdfs:comment xml:lang="es">Feromona inicial (tau0) en cada par de elementos del modelo de feromonas.</rdfs:comment>
+        <rdfs:comment xml:lang="en">Initial pheromone (tau0) on every pair of elements of the pheromone model.</rdfs:comment>
+        <rdfs:label xml:lang="es">Feromona inicial</rdfs:label>
+        <rdfs:label xml:lang="en">Initial Pheromone</rdfs:label>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- https://w3id.org/ontologies-ULL/CO-META#InitialValue -->
+
+
+    <owl:NamedIndividual rdf:about="https://w3id.org/ontologies-ULL/CO-META#InitialValue">
+        <rdf:type rdf:resource="https://w3id.org/ontologies-ULL/CO-META#Parameter"/>
+        <hasValueDomain rdf:resource="https://w3id.org/ontologies-ULL/CO-META#AnyReal"/>
+        <rdfs:comment xml:lang="es">Valor que da un programa al parámetro que controla al empezar la ejecución.</rdfs:comment>
+        <rdfs:comment xml:lang="en">Value that a schedule gives the parameter it controls at the start of the run.</rdfs:comment>
+        <rdfs:label xml:lang="en">Initial Value</rdfs:label>
+        <rdfs:label xml:lang="es">Valor inicial</rdfs:label>
     </owl:NamedIndividual>
     
 
@@ -5613,6 +5375,21 @@
         <rdfs:comment xml:lang="es">Número de vecindarios de una búsqueda de vecindario variable.</rdfs:comment>
         <rdfs:label xml:lang="en">Neighbourhood Count</rdfs:label>
         <rdfs:label xml:lang="es">Número de vecindarios</rdfs:label>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- https://w3id.org/ontologies-ULL/CO-META#NeighbourhoodIndex -->
+
+
+    <owl:NamedIndividual rdf:about="https://w3id.org/ontologies-ULL/CO-META#NeighbourhoodIndex">
+        <rdf:type rdf:resource="https://w3id.org/ontologies-ULL/CO-META#Parameter"/>
+        <hasValueDomain rdf:resource="https://w3id.org/ontologies-ULL/CO-META#PositiveIntegers"/>
+        <hasDefaultValue rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">1</hasDefaultValue>
+        <rdfs:comment xml:lang="en">Index k of the neighbourhood of a variable neighbourhood search that a shaking uses: it applies k random moves. A neighbourhood change usually controls it.</rdfs:comment>
+        <rdfs:comment xml:lang="es">Índice k del vecindario de una búsqueda de vecindario variable que usa una agitación: aplica k movimientos aleatorios. Normalmente lo controla un cambio de vecindario.</rdfs:comment>
+        <rdfs:label xml:lang="en">Neighbourhood Index</rdfs:label>
+        <rdfs:label xml:lang="es">Índice de vecindario</rdfs:label>
     </owl:NamedIndividual>
     
 
@@ -5887,19 +5664,6 @@
     
 
 
-    <!-- https://w3id.org/ontologies-ULL/CO-META#Solutions -->
-
-
-    <owl:NamedIndividual rdf:about="https://w3id.org/ontologies-ULL/CO-META#Solutions">
-        <rdf:type rdf:resource="https://w3id.org/ontologies-ULL/CO-META#BaseType"/>
-        <rdfs:comment xml:lang="es">Conjunto de soluciones candidatas del problema que se resuelve. Es el tipo base de las estructuras de datos que almacenan soluciones (p. ej., archivos o listas tabú).</rdfs:comment>
-        <rdfs:comment xml:lang="en">Set of candidate solutions of the problem being solved. It is the base type of data structures that store solutions (e.g. archives or tabu lists).</rdfs:comment>
-        <rdfs:label xml:lang="es">Soluciones</rdfs:label>
-        <rdfs:label xml:lang="en">Solutions</rdfs:label>
-    </owl:NamedIndividual>
-    
-
-
     <!-- https://w3id.org/ontologies-ULL/CO-META#StorageSize -->
 
 
@@ -5925,6 +5689,21 @@
         <rdfs:comment xml:lang="en">Value of the (weighted) objective that, once reached by a feasible solution, stops the loop.</rdfs:comment>
         <rdfs:label xml:lang="en">Target Value</rdfs:label>
         <rdfs:label xml:lang="es">Valor objetivo</rdfs:label>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- https://w3id.org/ontologies-ULL/CO-META#Temperature -->
+
+
+    <owl:NamedIndividual rdf:about="https://w3id.org/ontologies-ULL/CO-META#Temperature">
+        <rdf:type rdf:resource="https://w3id.org/ontologies-ULL/CO-META#Parameter"/>
+        <hasValueDomain rdf:resource="https://w3id.org/ontologies-ULL/CO-META#PositiveReals"/>
+        <hasDefaultValue rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">0.1</hasDefaultValue>
+        <rdfs:comment xml:lang="es">Temperatura de una aceptación de Metropolis: cuanto más alta, más probable es que acepte una candidata peor. Es una fracción del valor actual del objetivo, ya que la aceptación usa empeoramientos relativos. Normalmente la controla un programa de enfriamiento.</rdfs:comment>
+        <rdfs:comment xml:lang="en">Temperature of a Metropolis acceptance: the higher, the likelier it accepts a worse candidate. It is a fraction of the current objective value, since the acceptance uses relative degradations. A cooling schedule usually controls it.</rdfs:comment>
+        <rdfs:label xml:lang="es">Temperatura</rdfs:label>
+        <rdfs:label xml:lang="en">Temperature</rdfs:label>
     </owl:NamedIndividual>
     
 
@@ -6075,7 +5854,6 @@
             <rdf:Description rdf:about="https://w3id.org/ontologies-ULL/CO-META#Booleans"/>
             <rdf:Description rdf:about="https://w3id.org/ontologies-ULL/CO-META#Integers"/>
             <rdf:Description rdf:about="https://w3id.org/ontologies-ULL/CO-META#Reals"/>
-            <rdf:Description rdf:about="https://w3id.org/ontologies-ULL/CO-META#Solutions"/>
         </owl:distinctMembers>
     </rdf:Description>
     <rdf:Description>
