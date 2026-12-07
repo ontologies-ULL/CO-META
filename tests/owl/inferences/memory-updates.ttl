@@ -1,5 +1,6 @@
 # Expected inferences: see memory-updates.rq.
-# The tabu list update and the archive update are memory updates: they write solution memories.
+# The tabu list update, the archive update and the update of the best are memory updates: they
+# write solution memories.
 @prefix owl: <http://www.w3.org/2002/07/owl#> .
 @prefix CO-META: <https://w3id.org/ontologies-ULL/CO-META#> .
 @prefix t: <http://example.org/co-meta-test#> .
@@ -11,3 +12,5 @@ t:tabu_list_update a owl:NamedIndividual , CO-META:TabuListUpdateComponent ;
     CO-META:writesData t:tabu_list .
 
 t:archive_update a owl:NamedIndividual , CO-META:ArchiveUpdateComponent .
+
+t:update_best a owl:NamedIndividual , CO-META:UpdateBestComponent .

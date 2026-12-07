@@ -1783,23 +1783,6 @@ CO-META:GeometricCoolingComponent rdf:type owl:Class ;
                                              "Geometric Cooling Component"@en .
 
 
-###  https://w3id.org/ontologies-ULL/CO-META#GlobalBest
-CO-META:GlobalBest rdf:type owl:Class ;
-                   rdfs:subClassOf CO-META:DataStructure ,
-                                   [ rdf:type owl:Restriction ;
-                                     owl:onProperty CO-META:hasShape ;
-                                     owl:hasValue CO-META:Scalar
-                                   ] ,
-                                   [ rdf:type owl:Restriction ;
-                                     owl:onProperty CO-META:hasValueDomain ;
-                                     owl:hasValue CO-META:AnySolution
-                                   ] ;
-                   rdfs:comment "Best solution found so far by the whole population (e.g. in particle swarm optimization)."@en ,
-                                "Mejor solución encontrada hasta el momento por toda la población (p. ej. en la optimización por enjambre de partículas)."@es ;
-                   rdfs:label "Global Best"@en ,
-                              "Mejor global"@es .
-
-
 ###  https://w3id.org/ontologies-ULL/CO-META#GreedyRandomizedConstructionComponent
 CO-META:GreedyRandomizedConstructionComponent rdf:type owl:Class ;
                                               rdfs:subClassOf CO-META:ConstructionComponent ,
@@ -2313,52 +2296,6 @@ CO-META:PermutationVariable rdf:type owl:Class ;
                                          "Variable de decisión formada por una ordenación de valores sin repeticiones. Cuando su longitud coincide con el número de valores posibles es una permutación completa (p. ej., el recorrido por las ciudades en el TSP); si no, es una permutación parcial. Se deduce de la forma, por lo que no es necesario declararla."@es ;
                             rdfs:label "Permutation Variable"@en ,
                                        "Variable de permutación"@es .
-
-
-###  https://w3id.org/ontologies-ULL/CO-META#PersonalBests
-CO-META:PersonalBests rdf:type owl:Class ;
-                      rdfs:subClassOf CO-META:DataStructure ,
-                                      [ rdf:type owl:Restriction ;
-                                        owl:onProperty CO-META:hasShape ;
-                                        owl:someValuesFrom [ rdf:type owl:Class ;
-                                                             owl:intersectionOf ( CO-META:CollectionShape
-                                                                                  [ rdf:type owl:Restriction ;
-                                                                                    owl:onProperty CO-META:hasLength ;
-                                                                                    owl:someValuesFrom [ rdf:type owl:Class ;
-                                                                                                         owl:intersectionOf ( CO-META:ParameterReference
-                                                                                                                              [ rdf:type owl:Restriction ;
-                                                                                                                                owl:onProperty CO-META:refersTo ;
-                                                                                                                                owl:someValuesFrom [ rdf:type owl:Class ;
-                                                                                                                                                     owl:intersectionOf ( CO-META:ComponentParameter
-                                                                                                                                                                          [ rdf:type owl:Restriction ;
-                                                                                                                                                                            owl:onProperty CO-META:hasType ;
-                                                                                                                                                                            owl:hasValue CO-META:PopulationSize
-                                                                                                                                                                          ]
-                                                                                                                                                                        )
-                                                                                                                                                   ]
-                                                                                                                              ]
-                                                                                                                            )
-                                                                                                       ]
-                                                                                  ]
-                                                                                  [ rdf:type owl:Restriction ;
-                                                                                    owl:onProperty CO-META:isOrdered ;
-                                                                                    owl:hasValue "true"^^xsd:boolean
-                                                                                  ]
-                                                                                  [ rdf:type owl:Restriction ;
-                                                                                    owl:onProperty CO-META:isDistinct ;
-                                                                                    owl:hasValue "false"^^xsd:boolean
-                                                                                  ]
-                                                                                )
-                                                           ]
-                                      ] ,
-                                      [ rdf:type owl:Restriction ;
-                                        owl:onProperty CO-META:hasValueDomain ;
-                                        owl:hasValue CO-META:AnySolution
-                                      ] ;
-                      rdfs:comment "Best solution found so far by each individual of the population, in the order of the population (e.g. in particle swarm optimization)."@en ,
-                                   "Mejor solución encontrada hasta el momento por cada individuo de la población, en el orden de la población (p. ej. en la optimización por enjambre de partículas)."@es ;
-                      rdfs:label "Personal Bests"@en ,
-                                 "Mejores personales"@es .
 
 
 ###  https://w3id.org/ontologies-ULL/CO-META#PerturbationComponent
@@ -3209,17 +3146,16 @@ CO-META:UnionComponent rdf:type owl:Class ;
 
 ###  https://w3id.org/ontologies-ULL/CO-META#UpdateBestComponent
 CO-META:UpdateBestComponent rdf:type owl:Class ;
-                            rdfs:subClassOf CO-META:DataHandlerComponent ,
+                            rdfs:subClassOf CO-META:MemoryUpdateComponent ,
                                             [ rdf:type owl:Restriction ;
-                                              owl:onProperty CO-META:writesData ;
-                                              owl:someValuesFrom [ rdf:type owl:Class ;
-                                                                   owl:unionOf ( CO-META:GlobalBest
-                                                                                 CO-META:PersonalBests
-                                                                               )
+                                              owl:onProperty CO-META:hasParameter ;
+                                              owl:someValuesFrom [ rdf:type owl:Restriction ;
+                                                                   owl:onProperty CO-META:hasType ;
+                                                                   owl:hasValue CO-META:StorageSize
                                                                  ]
                                             ] ;
-                            rdfs:comment "Data handler that updates the best solution or solutions found so far by the algorithm. If it writes a data structure, it keeps there the best solution seen: a single one for a scalar structure, or one per position (e.g. per particle) for a collection."@en ,
-                                         "Manejador de datos que actualiza la mejor solución o soluciones encontradas hasta el momento por el algoritmo. Si escribe una estructura de datos, conserva en ella la mejor solución vista: una única para una estructura escalar, o una por posición (p. ej. por partícula) para una colección."@es ;
+                            rdfs:comment "Actualización de memoria que conserva en la memoria que escribe las mejores soluciones que ha recibido, sin repeticiones y hasta el tamaño de almacenamiento (p. ej. el conjunto élite de un GRASP con path relinking), y las deja pasar."@es ,
+                                         "Memory update that keeps in the memory it writes the best solutions it has received, without repetitions and up to the storage size (e.g. the elite set of a GRASP with path relinking), and passes them on."@en ;
                             rdfs:label "Componente de actualización del mejor"@es ,
                                        "Update Best Component"@en .
 
@@ -3296,10 +3232,6 @@ CO-META:VariationComponent rdf:type owl:Class ;
 CO-META:VelocityApplicationComponent rdf:type owl:Class ;
                                      rdfs:subClassOf CO-META:ModificationComponent ,
                                                      [ rdf:type owl:Restriction ;
-                                                       owl:onProperty CO-META:readsData ;
-                                                       owl:someValuesFrom CO-META:VelocityMatrix
-                                                     ] ,
-                                                     [ rdf:type owl:Restriction ;
                                                        owl:onProperty CO-META:hasSafety ;
                                                        owl:hasValue CO-META:Unsafe
                                                      ] ;
@@ -3309,67 +3241,9 @@ CO-META:VelocityApplicationComponent rdf:type owl:Class ;
                                                 "Velocity Application Component"@en .
 
 
-###  https://w3id.org/ontologies-ULL/CO-META#VelocityMatrix
-CO-META:VelocityMatrix rdf:type owl:Class ;
-                       rdfs:subClassOf CO-META:DataStructure ,
-                                       [ rdf:type owl:Restriction ;
-                                         owl:onProperty CO-META:hasShape ;
-                                         owl:someValuesFrom [ rdf:type owl:Class ;
-                                                              owl:intersectionOf ( CO-META:MatrixShape
-                                                                                   [ rdf:type owl:Restriction ;
-                                                                                     owl:onProperty CO-META:hasRowCount ;
-                                                                                     owl:someValuesFrom [ rdf:type owl:Class ;
-                                                                                                          owl:intersectionOf ( CO-META:ParameterReference
-                                                                                                                               [ rdf:type owl:Restriction ;
-                                                                                                                                 owl:onProperty CO-META:refersTo ;
-                                                                                                                                 owl:someValuesFrom [ rdf:type owl:Class ;
-                                                                                                                                                      owl:intersectionOf ( CO-META:ComponentParameter
-                                                                                                                                                                           [ rdf:type owl:Restriction ;
-                                                                                                                                                                             owl:onProperty CO-META:hasType ;
-                                                                                                                                                                             owl:hasValue CO-META:PopulationSize
-                                                                                                                                                                           ]
-                                                                                                                                                                         )
-                                                                                                                                                    ]
-                                                                                                                               ]
-                                                                                                                             )
-                                                                                                        ]
-                                                                                   ]
-                                                                                   [ rdf:type owl:Restriction ;
-                                                                                     owl:onProperty CO-META:hasColumnCount ;
-                                                                                     owl:hasValue CO-META:SolutionFirstDimensionSize
-                                                                                   ]
-                                                                                 )
-                                                            ]
-                                       ] ,
-                                       [ rdf:type owl:Restriction ;
-                                         owl:onProperty CO-META:hasValueDomain ;
-                                         owl:hasValue CO-META:AnyReal
-                                       ] ,
-                                       [ rdf:type owl:Restriction ;
-                                         owl:onProperty CO-META:hasInitialValue ;
-                                         owl:hasValue CO-META:Zero
-                                       ] ;
-                       rdfs:comment "Velocity of each particle of the population in each dimension of the solution, in particle swarm optimization."@en ,
-                                    "Velocidad de cada partícula de la población en cada dimensión de la solución, en la optimización por enjambre de partículas."@es ;
-                       rdfs:label "Velocity Matrix"@en ,
-                                  "Matriz de velocidades"@es .
-
-
 ###  https://w3id.org/ontologies-ULL/CO-META#VelocityUpdateComponent
 CO-META:VelocityUpdateComponent rdf:type owl:Class ;
-                                rdfs:subClassOf CO-META:DataHandlerComponent ,
-                                                [ rdf:type owl:Restriction ;
-                                                  owl:onProperty CO-META:readsData ;
-                                                  owl:someValuesFrom CO-META:GlobalBest
-                                                ] ,
-                                                [ rdf:type owl:Restriction ;
-                                                  owl:onProperty CO-META:readsData ;
-                                                  owl:someValuesFrom CO-META:PersonalBests
-                                                ] ,
-                                                [ rdf:type owl:Restriction ;
-                                                  owl:onProperty CO-META:writesData ;
-                                                  owl:someValuesFrom CO-META:VelocityMatrix
-                                                ] ,
+                                rdfs:subClassOf CO-META:ModificationComponent ,
                                                 [ rdf:type owl:Restriction ;
                                                   owl:onProperty CO-META:hasParameter ;
                                                   owl:someValuesFrom [ rdf:type owl:Restriction ;
@@ -3391,8 +3265,8 @@ CO-META:VelocityUpdateComponent rdf:type owl:Class ;
                                                                        owl:hasValue CO-META:PersonalBestInfluence
                                                                      ]
                                                 ] ;
-                                rdfs:comment "Manejador de datos que actualiza la velocidad de cada partícula que recibe a partir de su inercia y la atracción hacia su mejor posición personal y la mejor global."@es ,
-                                             "Data handler that updates the velocity of each particle it receives from its inertia and the attraction towards its personal best and the global best."@en ;
+                                rdfs:comment "Componente de modificación que actualiza la velocidad de cada partícula que recibe a partir de su inercia y la atracción hacia su mejor posición personal y la mejor solución encontrada por el enjambre (topología global). Cada partícula lleva su velocidad y su mejor posición personal, que este componente también actualiza."@es ,
+                                             "Modification component that updates the velocity of each particle it receives from its inertia and the attraction towards its personal best and the best solution found by the swarm (global topology). Each particle carries its velocity and its personal best, which this component also updates."@en ;
                                 rdfs:label "Componente de actualización de la velocidad"@es ,
                                            "Velocity Update Component"@en .
 

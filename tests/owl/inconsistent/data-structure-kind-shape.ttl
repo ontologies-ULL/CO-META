@@ -1,6 +1,6 @@
 # Expected: inconsistent.
-# A global best is a single solution (hasShape value Scalar). hasShape is functional and the kinds of
-# shape are disjoint, so a global best cannot be a collection.
+# A pheromone matrix has a matrix shape. hasShape is functional and the kinds of shape are
+# disjoint, so a pheromone matrix cannot be a collection.
 @prefix owl: <http://www.w3.org/2002/07/owl#> .
 @prefix CO-META: <https://w3id.org/ontologies-ULL/CO-META#> .
 @prefix t: <http://example.org/co-meta-test#> .
@@ -8,7 +8,7 @@
 <http://example.org/co-meta-test/data-structure-kind-shape> a owl:Ontology ;
     owl:imports <https://w3id.org/ontologies-ULL/CO-META> .
 
-t:best a owl:NamedIndividual , CO-META:GlobalBest ;
+t:pheromones a owl:NamedIndividual , CO-META:PheromoneMatrix ;
     CO-META:hasShape t:list .
 
 t:list a owl:NamedIndividual , CO-META:CollectionShape .
