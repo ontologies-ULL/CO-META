@@ -1,0 +1,13 @@
+# Expected: inconsistent.
+# The result of a metaheuristic is a solution memory, and a probabilistic model is not one.
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix CO-META: <https://w3id.org/ontologies-ULL/CO-META#> .
+@prefix t: <http://example.org/co-meta-test#> .
+
+<http://example.org/co-meta-test/result-is-a-model> a owl:Ontology ;
+    owl:imports <https://w3id.org/ontologies-ULL/CO-META> .
+
+t:metaheuristic a owl:NamedIndividual , CO-META:Metaheuristic ;
+    CO-META:hasResult t:pheromones .
+
+t:pheromones a owl:NamedIndividual , CO-META:PheromoneModel .

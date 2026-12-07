@@ -268,17 +268,6 @@ CO-META:hasHeuristic rdf:type owl:ObjectProperty ;
                                 "tiene heurística"@es .
 
 
-###  https://w3id.org/ontologies-ULL/CO-META#hasInitialValue
-CO-META:hasInitialValue rdf:type owl:ObjectProperty ,
-                                 owl:FunctionalProperty ;
-                        rdfs:domain CO-META:DataStructure ;
-                        rdfs:range CO-META:ValueSpecification ;
-                        rdfs:comment "Valor de cada elemento de una estructura de datos numérica al empezar el algoritmo."@es ,
-                                     "Value of every element of a numeric data structure when the algorithm starts."@en ;
-                        rdfs:label "has initial value"@en ,
-                                   "tiene valor inicial"@es .
-
-
 ###  https://w3id.org/ontologies-ULL/CO-META#hasInput
 CO-META:hasInput rdf:type owl:ObjectProperty ;
                  rdfs:subPropertyOf CO-META:isConnectedTo ;
@@ -417,9 +406,9 @@ CO-META:hasProblemElement rdf:type owl:ObjectProperty ;
 CO-META:hasResult rdf:type owl:ObjectProperty ,
                            owl:FunctionalProperty ;
                   rdfs:domain CO-META:Metaheuristic ;
-                  rdfs:range CO-META:DataStructure ;
-                  rdfs:comment "Data structure whose solutions are the result of the metaheuristic. Without it, the result is the best solution found or, with several objectives, the non-dominated solutions found."@en ,
-                               "Estructura de datos cuyas soluciones son el resultado de la metaheurística. Si no se indica, el resultado es la mejor solución encontrada o, con varios objetivos, las soluciones no dominadas encontradas."@es ;
+                  rdfs:range CO-META:SolutionMemory ;
+                  rdfs:comment "Solution memory whose solutions are the result of the metaheuristic (e.g. the external archive of a multi-objective algorithm). Without it, the result is the best solution found or, with several objectives, the non-dominated solutions found."@en ,
+                               "Memoria de soluciones cuyas soluciones son el resultado de la metaheurística (p. ej. el archivo externo de un algoritmo multiobjetivo). Si no se indica, el resultado es la mejor solución encontrada o, con varios objetivos, las soluciones no dominadas encontradas."@es ;
                   rdfs:label "has result"@en ,
                              "tiene resultado"@es .
 
@@ -459,14 +448,13 @@ CO-META:hasSafety rdf:type owl:ObjectProperty ;
 CO-META:hasShape rdf:type owl:ObjectProperty ,
                           owl:FunctionalProperty ;
                  rdfs:domain [ rdf:type owl:Class ;
-                               owl:unionOf ( CO-META:DataStructure
-                                             CO-META:DecisionVariable
+                               owl:unionOf ( CO-META:DecisionVariable
                                              CO-META:ProblemData
                                            )
                              ] ;
                  rdfs:range CO-META:DataShape ;
-                 rdfs:comment "Shape in which the values of a quantity or of a data structure are organized."@en ,
-                              "Forma en que se organizan los valores de una magnitud o de una estructura de datos."@es ;
+                 rdfs:comment "Shape in which the values of a quantity are organized."@en ,
+                              "Forma en que se organizan los valores de una magnitud."@es ;
                  rdfs:label "has shape"@en ,
                             "tiene forma"@es .
 
@@ -549,15 +537,14 @@ CO-META:hasValueDomain rdf:type owl:ObjectProperty ,
                        rdfs:domain [ rdf:type owl:Class ;
                                      owl:unionOf ( CO-META:Column
                                                    CO-META:ComponentParameter
-                                                   CO-META:DataStructure
                                                    CO-META:DecisionVariable
                                                    CO-META:InputParameter
                                                    CO-META:Parameter
                                                  )
                                    ] ;
                        rdfs:range CO-META:ValueDomain ;
-                       rdfs:comment "Set of values that a quantity of the problem, a data structure or a parameter of the algorithm can take. The value domain of a component parameter narrows that of its parameter."@en ,
-                                    "Conjunto de valores que puede tomar una magnitud del problema, una estructura de datos o un parámetro del algoritmo. El dominio de valores de un parámetro de componente restringe el de su parámetro."@es ;
+                       rdfs:comment "Set of values that a quantity of the problem or a parameter of the algorithm can take. The value domain of a component parameter narrows that of its parameter."@en ,
+                                    "Conjunto de valores que puede tomar una magnitud del problema o un parámetro del algoritmo. El dominio de valores de un parámetro de componente restringe el de su parámetro."@es ;
                        rdfs:label "has value domain"@en ,
                                   "tiene dominio de valores"@es .
 
@@ -1602,8 +1589,8 @@ CO-META:DataShape rdf:type owl:Class ;
 
 ###  https://w3id.org/ontologies-ULL/CO-META#DataStructure
 CO-META:DataStructure rdf:type owl:Class ;
-                      rdfs:comment "Data structure that stores information used by the algorithm during its execution."@en ,
-                                   "Estructura de datos que almacena información utilizada por el algoritmo durante su ejecución."@es ;
+                      rdfs:comment "Memory of the algorithm: information that it keeps across iterations and that several of its components read and write (adaptive memory), such as a solution memory or a probabilistic model."@en ,
+                                   "Memoria del algoritmo: información que conserva entre iteraciones y que leen y escriben varios de sus componentes (memoria adaptativa), como una memoria de soluciones o un modelo probabilístico."@es ;
                       rdfs:label "Data Structure"@en ,
                                  "Estructura de datos"@es .
 
@@ -2534,8 +2521,9 @@ CO-META:PopulationOperatorComponent rdf:type owl:Class ;
 ###  https://w3id.org/ontologies-ULL/CO-META#ProbabilisticModel
 CO-META:ProbabilisticModel rdf:type owl:Class ;
                            rdfs:subClassOf CO-META:DataStructure ;
-                           rdfs:comment "Probabilistic model of the search space that a model-based search samples to build solutions and updates with the solutions it obtains, such as the pheromone trails of ant colony optimization or the probability vector of an estimation of distribution algorithm. Its size follows from the problem and from the components that use it, so it states neither shape nor value domain."@en ,
-                                        "Modelo probabilístico del espacio de búsqueda que una búsqueda basada en modelos muestrea para construir soluciones y actualiza con las soluciones que obtiene, como los rastros de feromona de la optimización por colonia de hormigas o el vector de probabilidades de un algoritmo de estimación de distribuciones. Su tamaño se deduce del problema y de los componentes que lo usan, así que no declara forma ni dominio de valores."@es ;
+                           owl:disjointWith CO-META:SolutionMemory ;
+                           rdfs:comment "Probabilistic model of the search space that a model-based search samples to build solutions and updates with the solutions it obtains, such as the pheromone trails of ant colony optimization or the probability vector of an estimation of distribution algorithm."@en ,
+                                        "Modelo probabilístico del espacio de búsqueda que una búsqueda basada en modelos muestrea para construir soluciones y actualiza con las soluciones que obtiene, como los rastros de feromona de la optimización por colonia de hormigas o el vector de probabilidades de un algoritmo de estimación de distribuciones."@es ;
                            rdfs:label "Probabilistic Model"@en ,
                                       "Modelo probabilístico"@es .
 

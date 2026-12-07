@@ -18,22 +18,6 @@ cm:DecisionVariableShape
         sh:message "A decision variable must state its shape (use cm:Scalar for single values)." ;
     ] .
 
-# A solution memory holds solutions and its size is that of the memory update that writes it; the
-# size of a probabilistic model follows from the problem and the components that use it. Neither
-# states a shape or a value domain.
-cm:DataStructureShape
-    a sh:NodeShape ;
-    sh:targetClass cm:DataStructure ;
-    sh:or (
-        [ sh:class cm:SolutionMemory ]
-        [ sh:class cm:ProbabilisticModel ]
-        [
-            sh:property [ sh:path cm:hasShape ; sh:minCount 1 ] ;
-            sh:property [ sh:path cm:hasValueDomain ; sh:minCount 1 ] ;
-        ]
-    ) ;
-    sh:message "A data structure that is not a solution memory or a probabilistic model must state its shape (use cm:Scalar for single values) and the domain of the values it stores." .
-
 cm:CollectionShapeShape
     a sh:NodeShape ;
     sh:targetClass cm:CollectionShape ;

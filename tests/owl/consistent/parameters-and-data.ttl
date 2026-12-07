@@ -1,9 +1,7 @@
 # Expected: consistent.
-# Default values, values taken from another component parameter, the initial value
-# of a data structure, a stopping criterion with several limits and the
-# result of a metaheuristic.
+# Default values, values taken from another component parameter, a stopping
+# criterion with several limits and the result of a metaheuristic.
 @prefix owl: <http://www.w3.org/2002/07/owl#> .
-@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
 @prefix CO-META: <https://w3id.org/ontologies-ULL/CO-META#> .
 @prefix t: <http://example.org/co-meta-test#> .
 
@@ -12,8 +10,8 @@
 
 t:metaheuristic a owl:NamedIndividual , CO-META:Metaheuristic ;
     CO-META:hasStart t:generate ;
-    CO-META:hasDataStructure t:temperature ;
-    CO-META:hasResult t:temperature .
+    CO-META:hasDataStructure t:archive ;
+    CO-META:hasResult t:archive .
 
 t:generate a owl:NamedIndividual , CO-META:RandomGenerationComponent ;
     CO-META:hasParameter t:population_size ;
@@ -38,7 +36,4 @@ t:evaluations a owl:NamedIndividual , CO-META:ComponentParameter ;
 t:stagnation a owl:NamedIndividual , CO-META:ComponentParameter ;
     CO-META:hasType CO-META:IterationsWithoutImprovement ; CO-META:hasDefaultValue 100 .
 
-t:temperature a owl:NamedIndividual , CO-META:DataStructure ;
-    CO-META:hasShape CO-META:Scalar ;
-    CO-META:hasValueDomain [ a CO-META:ValueDomain ; CO-META:hasBaseType CO-META:Reals ] ;
-    CO-META:hasInitialValue [ a CO-META:LiteralValue ; CO-META:hasLiteralValue "0.5"^^xsd:double ] .
+t:archive a owl:NamedIndividual , CO-META:DataStructure , CO-META:SolutionMemory .

@@ -1,7 +1,5 @@
 # Expected: consistent (and SHACL-conforming).
-# Algorithm data structures are sized independently of any problem: by the size of the
-# solution, by the value of a parameter of the algorithm, or both. A solution memory states neither
-# shape nor domain: its size is that of the memory update that writes it.
+# The memory of an algorithm: a solution memory and a probabilistic model.
 @prefix owl: <http://www.w3.org/2002/07/owl#> .
 @prefix CO-META: <https://w3id.org/ontologies-ULL/CO-META#> .
 @prefix t: <http://example.org/co-meta-test#> .
@@ -9,35 +7,6 @@
 <http://example.org/co-meta-test/algorithm-data-structures> a owl:Ontology ;
     owl:imports <https://w3id.org/ontologies-ULL/CO-META> .
 
-t:population_size a owl:NamedIndividual , CO-META:ComponentParameter ;
-    CO-META:hasType CO-META:PopulationSize ;
-    CO-META:hasDefaultValue 30 .
-
-# n x n pheromone matrix, n being the length of the solution
-t:pheromones a owl:NamedIndividual , CO-META:DataStructure ;
-    CO-META:hasShape [ a CO-META:MatrixShape ;
-                       CO-META:hasRowCount [ a CO-META:SolutionSizeReference ; CO-META:hasDimensionIndex 1 ] ;
-                       CO-META:hasColumnCount [ a CO-META:SolutionSizeReference ; CO-META:hasDimensionIndex 1 ] ] ;
-    CO-META:hasValueDomain [ a CO-META:ValueDomain ;
-                             CO-META:hasBaseType CO-META:Reals ;
-                             CO-META:hasLowerBound [ a CO-META:LiteralValue ; CO-META:hasLiteralValue 0 ] ] .
-
-# One velocity vector per particle
-t:velocities a owl:NamedIndividual , CO-META:DataStructure ;
-    CO-META:hasShape [ a CO-META:MatrixShape ;
-                       CO-META:hasRowCount [ a CO-META:ParameterReference ; CO-META:refersTo t:population_size ] ;
-                       CO-META:hasColumnCount [ a CO-META:SolutionSizeReference ; CO-META:hasDimensionIndex 1 ] ] ;
-    CO-META:hasValueDomain [ a CO-META:ValueDomain ; CO-META:hasBaseType CO-META:Reals ] .
-
-# Archive of non-dominated solutions
-t:archive a owl:NamedIndividual , CO-META:DataStructure ;
-    CO-META:hasShape [ a CO-META:CollectionShape ;
-                       CO-META:isOrdered false ;
-                       CO-META:isDistinct true ;
-                       CO-META:hasLength [ a CO-META:ParameterReference ; CO-META:refersTo t:population_size ] ] ;
-    CO-META:hasValueDomain [ a CO-META:ValueDomain ; CO-META:hasBaseType CO-META:Solutions ] .
-
-# Tabu list: a solution memory kept by the tabu list update that writes it
 t:storage_size a owl:NamedIndividual , CO-META:ComponentParameter ;
     CO-META:hasType CO-META:StorageSize ;
     CO-META:hasDefaultValue 10 .
@@ -47,3 +16,5 @@ t:tabu_list a owl:NamedIndividual , CO-META:DataStructure , CO-META:SolutionMemo
 t:tabu_list_update a owl:NamedIndividual , CO-META:TabuListUpdateComponent ;
     CO-META:hasParameter t:storage_size ;
     CO-META:writesData t:tabu_list .
+
+t:pheromones a owl:NamedIndividual , CO-META:DataStructure , CO-META:PheromoneModel .
