@@ -1,0 +1,14 @@
+# Expected inferences: see probabilistic-models.rq.
+# The construction of the ants is a model-based construction, and the pheromones it reads are a
+# probabilistic model (model-based search).
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix CO-META: <https://w3id.org/ontologies-ULL/CO-META#> .
+@prefix t: <http://example.org/co-meta-test#> .
+
+<http://example.org/co-meta-test/probabilistic-models> a owl:Ontology ;
+    owl:imports <https://w3id.org/ontologies-ULL/CO-META> .
+
+t:construction a owl:NamedIndividual , CO-META:AntConstructionComponent ;
+    CO-META:readsData t:pheromones .
+
+t:pheromones a owl:NamedIndividual , CO-META:PheromoneModel .

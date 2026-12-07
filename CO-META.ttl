@@ -1232,10 +1232,10 @@ CO-META:AdaptiveParameterControlComponent rdf:type owl:Class ;
 
 ###  https://w3id.org/ontologies-ULL/CO-META#AntConstructionComponent
 CO-META:AntConstructionComponent rdf:type owl:Class ;
-                                 rdfs:subClassOf CO-META:ConstructionComponent ,
+                                 rdfs:subClassOf CO-META:ModelBasedConstructionComponent ,
                                                  [ rdf:type owl:Restriction ;
                                                    owl:onProperty CO-META:readsData ;
-                                                   owl:someValuesFrom CO-META:PheromoneMatrix
+                                                   owl:someValuesFrom CO-META:PheromoneModel
                                                  ] ,
                                                  [ rdf:type owl:Restriction ;
                                                    owl:onProperty CO-META:hasParameter ;
@@ -1248,11 +1248,18 @@ CO-META:AntConstructionComponent rdf:type owl:Class ;
                                                    owl:onProperty CO-META:hasParameter ;
                                                    owl:someValuesFrom [ rdf:type owl:Restriction ;
                                                                         owl:onProperty CO-META:hasType ;
+                                                                        owl:hasValue CO-META:InitialPheromone
+                                                                      ]
+                                                 ] ,
+                                                 [ rdf:type owl:Restriction ;
+                                                   owl:onProperty CO-META:hasParameter ;
+                                                   owl:someValuesFrom [ rdf:type owl:Restriction ;
+                                                                        owl:onProperty CO-META:hasType ;
                                                                         owl:hasValue CO-META:PheromoneInfluence
                                                                       ]
                                                  ] ;
-                                 rdfs:comment "Componente de construcción que crea cada solución eligiendo el siguiente elemento con probabilidad proporcional a feromona^alfa · heurística^beta, donde las feromonas son la matriz que lee el componente, y alfa y beta sus parámetros de influencia de la feromona y de la heurística."@es ,
-                                              "Construction component that builds each solution by choosing the next element with probability proportional to pheromone^alpha · heuristic^beta, where the pheromones are the matrix the component reads, and alpha and beta its pheromone and heuristic influence parameters."@en ;
+                                 rdfs:comment "Construcción basada en modelo de la optimización por colonia de hormigas: crea cada solución eligiendo el siguiente elemento con probabilidad proporcional a feromona^alfa · heurística^beta, donde las feromonas son el modelo de feromonas que lee el componente, que inicia con la feromona inicial (tau0), y alfa y beta son sus parámetros de influencia de la feromona y de la heurística."@es ,
+                                              "Model-based construction of ant colony optimization: it builds each solution by choosing the next element with probability proportional to pheromone^alpha · heuristic^beta, where the pheromones are the pheromone model the component reads, which it initializes with the initial pheromone (tau0), and alpha and beta are its pheromone and heuristic influence parameters."@en ;
                                  rdfs:label "Componente de construcción por hormigas"@es ,
                                             "Ant Construction Component"@en .
 
@@ -2075,6 +2082,19 @@ CO-META:MinimizationObjective rdf:type owl:Class ;
                                          "Objetivo de minimización"@es .
 
 
+###  https://w3id.org/ontologies-ULL/CO-META#ModelBasedConstructionComponent
+CO-META:ModelBasedConstructionComponent rdf:type owl:Class ;
+                                        rdfs:subClassOf CO-META:ConstructionComponent ,
+                                                        [ rdf:type owl:Restriction ;
+                                                          owl:onProperty CO-META:readsData ;
+                                                          owl:someValuesFrom CO-META:ProbabilisticModel
+                                                        ] ;
+                                        rdfs:comment "Construction component that builds each solution by sampling the probabilistic model it reads (model-based search, e.g. the construction of the ants in ant colony optimization)."@en ,
+                                                     "Componente de construcción que crea cada solución muestreando el modelo probabilístico que lee (búsqueda basada en modelos, p. ej. la construcción de las hormigas en la optimización por colonia de hormigas)."@es ;
+                                        rdfs:label "Model-Based Construction Component"@en ,
+                                                   "Componente de construcción basada en modelo"@es .
+
+
 ###  https://w3id.org/ontologies-ULL/CO-META#ModificationComponent
 CO-META:ModificationComponent rdf:type owl:Class ;
                               rdfs:subClassOf CO-META:MetaheuristicComponent ;
@@ -2328,7 +2348,7 @@ CO-META:PheromoneDepositComponent rdf:type owl:Class ;
                                   rdfs:subClassOf CO-META:DataHandlerComponent ,
                                                   [ rdf:type owl:Restriction ;
                                                     owl:onProperty CO-META:writesData ;
-                                                    owl:someValuesFrom CO-META:PheromoneMatrix
+                                                    owl:someValuesFrom CO-META:PheromoneModel
                                                   ] ,
                                                   [ rdf:type owl:Restriction ;
                                                     owl:onProperty CO-META:hasParameter ;
@@ -2348,7 +2368,7 @@ CO-META:PheromoneEvaporationComponent rdf:type owl:Class ;
                                       rdfs:subClassOf CO-META:DataHandlerComponent ,
                                                       [ rdf:type owl:Restriction ;
                                                         owl:onProperty CO-META:writesData ;
-                                                        owl:someValuesFrom CO-META:PheromoneMatrix
+                                                        owl:someValuesFrom CO-META:PheromoneModel
                                                       ] ,
                                                       [ rdf:type owl:Restriction ;
                                                         owl:onProperty CO-META:hasParameter ;
@@ -2363,36 +2383,13 @@ CO-META:PheromoneEvaporationComponent rdf:type owl:Class ;
                                                  "Pheromone Evaporation Component"@en .
 
 
-###  https://w3id.org/ontologies-ULL/CO-META#PheromoneMatrix
-CO-META:PheromoneMatrix rdf:type owl:Class ;
-                        rdfs:subClassOf CO-META:DataStructure ,
-                                        [ rdf:type owl:Restriction ;
-                                          owl:onProperty CO-META:hasShape ;
-                                          owl:someValuesFrom [ rdf:type owl:Class ;
-                                                               owl:intersectionOf ( CO-META:MatrixShape
-                                                                                    [ rdf:type owl:Restriction ;
-                                                                                      owl:onProperty CO-META:hasRowCount ;
-                                                                                      owl:hasValue CO-META:SolutionFirstDimensionSize
-                                                                                    ]
-                                                                                    [ rdf:type owl:Restriction ;
-                                                                                      owl:onProperty CO-META:hasColumnCount ;
-                                                                                      owl:hasValue CO-META:SolutionFirstDimensionSize
-                                                                                    ]
-                                                                                  )
-                                                             ]
-                                        ] ,
-                                        [ rdf:type owl:Restriction ;
-                                          owl:onProperty CO-META:hasValueDomain ;
-                                          owl:hasValue CO-META:NonNegativeReals
-                                        ] ,
-                                        [ rdf:type owl:Restriction ;
-                                          owl:onProperty CO-META:hasInitialValue ;
-                                          owl:hasValue CO-META:One
-                                        ] ;
-                        rdfs:comment "Pheromone trail between each pair of elements of the solution, which guides the construction of solutions in ant colony optimization."@en ,
-                                     "Rastro de feromona entre cada par de elementos de la solución, que guía la construcción de soluciones en la optimización por colonia de hormigas."@es ;
-                        rdfs:label "Pheromone Matrix"@en ,
-                                   "Matriz de feromonas"@es .
+###  https://w3id.org/ontologies-ULL/CO-META#PheromoneModel
+CO-META:PheromoneModel rdf:type owl:Class ;
+                       rdfs:subClassOf CO-META:ProbabilisticModel ;
+                       rdfs:comment "Probabilistic model of ant colony optimization: a pheromone trail on each pair of consecutive elements of a solution (e.g. on each edge in the TSP), which the construction of the ants samples, the evaporation lowers and the deposit raises."@en ,
+                                    "Modelo probabilístico de la optimización por colonia de hormigas: un rastro de feromona en cada par de elementos consecutivos de una solución (p. ej. en cada arista en el TSP), que muestrea la construcción de las hormigas, baja la evaporación y sube el depósito."@es ;
+                       rdfs:label "Pheromone Model"@en ,
+                                  "Modelo de feromonas"@es .
 
 
 ###  https://w3id.org/ontologies-ULL/CO-META#PopulationBasedMetaheuristic
@@ -2532,6 +2529,15 @@ CO-META:PopulationOperatorComponent rdf:type owl:Class ;
                                                  "Modification component that operates on whole populations."@en ;
                                     rdfs:label "Componente operador de población"@es ,
                                                "Population Operator Component"@en .
+
+
+###  https://w3id.org/ontologies-ULL/CO-META#ProbabilisticModel
+CO-META:ProbabilisticModel rdf:type owl:Class ;
+                           rdfs:subClassOf CO-META:DataStructure ;
+                           rdfs:comment "Probabilistic model of the search space that a model-based search samples to build solutions and updates with the solutions it obtains, such as the pheromone trails of ant colony optimization or the probability vector of an estimation of distribution algorithm. Its size follows from the problem and from the components that use it, so it states neither shape nor value domain."@en ,
+                                        "Modelo probabilístico del espacio de búsqueda que una búsqueda basada en modelos muestrea para construir soluciones y actualiza con las soluciones que obtiene, como los rastros de feromona de la optimización por colonia de hormigas o el vector de probabilidades de un algoritmo de estimación de distribuciones. Su tamaño se deduce del problema y de los componentes que lo usan, así que no declara forma ni dominio de valores."@es ;
+                           rdfs:label "Probabilistic Model"@en ,
+                                      "Modelo probabilístico"@es .
 
 
 ###  https://w3id.org/ontologies-ULL/CO-META#Problem
@@ -3466,6 +3472,17 @@ CO-META:InertiaFactor rdf:type owl:NamedIndividual ,
                                    "Fraction of its previous velocity that a particle keeps (w)."@en ;
                       rdfs:label "Factor de inercia"@es ,
                                  "Inertia Factor"@en .
+
+
+###  https://w3id.org/ontologies-ULL/CO-META#InitialPheromone
+CO-META:InitialPheromone rdf:type owl:NamedIndividual ,
+                                  CO-META:Parameter ;
+                         CO-META:hasDefaultValue "1.0"^^xsd:decimal ;
+                         CO-META:hasValueDomain CO-META:NonNegativeReals ;
+                         rdfs:comment "Initial pheromone (tau0) on every pair of elements of the pheromone model."@en ,
+                                      "Feromona inicial (tau0) en cada par de elementos del modelo de feromonas."@es ;
+                         rdfs:label "Feromona inicial"@es ,
+                                    "Initial Pheromone"@en .
 
 
 ###  https://w3id.org/ontologies-ULL/CO-META#InlineFormat
