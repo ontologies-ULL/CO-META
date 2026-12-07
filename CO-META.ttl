@@ -3065,7 +3065,15 @@ CO-META:StrengthFitnessComponent rdf:type owl:Class ;
 
 ###  https://w3id.org/ontologies-ULL/CO-META#SubtractionComponent
 CO-META:SubtractionComponent rdf:type owl:Class ;
-                             rdfs:subClassOf CO-META:PopulationOperatorComponent ;
+                             rdfs:subClassOf CO-META:PopulationOperatorComponent ,
+                                             [ rdf:type owl:Restriction ;
+                                               owl:onProperty CO-META:readsData ;
+                                               owl:someValuesFrom CO-META:SolutionMemory
+                                             ] ,
+                                             [ rdf:type owl:Restriction ;
+                                               owl:onProperty CO-META:readsData ;
+                                               owl:allValuesFrom CO-META:SolutionMemory
+                                             ] ;
                              rdfs:comment "Operador de población que elimina de su entrada las soluciones guardadas en las memorias de soluciones que lee (p. ej. una lista tabú)."@es ,
                                           "Population operator that removes from its input the solutions stored in the solution memories it reads (e.g. a tabu list)."@en ;
                              rdfs:label "Componente de sustracción"@es ,
@@ -3218,7 +3226,11 @@ CO-META:TwoOptNeighbourhoodComponent rdf:type owl:Class ;
 
 ###  https://w3id.org/ontologies-ULL/CO-META#UnionComponent
 CO-META:UnionComponent rdf:type owl:Class ;
-                       rdfs:subClassOf CO-META:PopulationOperatorComponent ;
+                       rdfs:subClassOf CO-META:PopulationOperatorComponent ,
+                                       [ rdf:type owl:Restriction ;
+                                         owl:onProperty CO-META:readsData ;
+                                         owl:allValuesFrom CO-META:SolutionMemory
+                                       ] ;
                        rdfs:comment "Operador de población que une, sin repeticiones, las poblaciones que recibe y las soluciones de las memorias de soluciones que lee."@es ,
                                     "Population operator that joins, without repetitions, the populations it receives and the solutions of the solution memories it reads."@en ;
                        rdfs:label "Componente de unión"@es ,
