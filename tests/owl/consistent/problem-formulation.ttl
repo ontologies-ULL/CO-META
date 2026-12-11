@@ -1,7 +1,7 @@
 # Expected: consistent.
 # A soft constraint with a penalty weight, a constraint implied by the shape of
-# the variables, heuristic information and normalization values of an
-# objective.
+# the variables, heuristic information, normalization values of an objective,
+# weights given by the data and objectives aggregated by a weighted sum.
 @prefix owl: <http://www.w3.org/2002/07/owl#> .
 @prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
 @prefix CO-META: <https://w3id.org/ontologies-ULL/CO-META#> .
@@ -11,8 +11,9 @@
     owl:imports <https://w3id.org/ontologies-ULL/CO-META> .
 
 t:problem a owl:NamedIndividual , CO-META:Problem ;
-    CO-META:hasProblemElement t:n , t:d , t:x ;
-    CO-META:hasObjective t:length ;
+    CO-META:hasProblemElement t:n , t:d , t:w , t:x ;
+    CO-META:hasObjective t:length , t:legs ;
+    CO-META:hasObjectiveAggregation CO-META:WeightedSum ;
     CO-META:hasConstraint t:visit_once , t:short_legs .
 
 t:n a owl:NamedIndividual , CO-META:InputParameter ;
@@ -24,6 +25,12 @@ t:d a owl:NamedIndividual , CO-META:ProblemData ;
     CO-META:hasShape [ a CO-META:MatrixShape ;
                        CO-META:hasRowCount [ a CO-META:ParameterReference ; CO-META:refersTo t:n ] ;
                        CO-META:hasColumnCount [ a CO-META:ParameterReference ; CO-META:refersTo t:n ] ] .
+t:w a owl:NamedIndividual , CO-META:ProblemData ;
+    CO-META:hasLatexSymbol "w" ;
+    CO-META:hasShape [ a CO-META:CollectionShape ;
+                       CO-META:isOrdered true ;
+                       CO-META:isDistinct false ;
+                       CO-META:hasLength [ a CO-META:LiteralValue ; CO-META:hasLiteralValue 2 ] ] .
 t:x a owl:NamedIndividual , CO-META:DecisionVariable ;
     CO-META:hasLatexSymbol "x" ;
     CO-META:hasShape [ a CO-META:CollectionShape ;
@@ -42,7 +49,11 @@ t:x a owl:NamedIndividual , CO-META:DecisionVariable ;
 t:length a owl:NamedIndividual , CO-META:MinimizationObjective ;
     CO-META:hasLatexExpression "\\sum_{i=1}^{N} d_{x_i, x_{(i \\bmod N) + 1}}" ;
     CO-META:hasIdealValue "0.0"^^xsd:double ;
-    CO-META:hasNadirValue "1000.0"^^xsd:double .
+    CO-META:hasNadirValue "1000.0"^^xsd:double ;
+    CO-META:hasWeight [ a CO-META:ExpressionValue ; CO-META:hasLatexExpression "w_1" ] .
+t:legs a owl:NamedIndividual , CO-META:MinimizationObjective ;
+    CO-META:hasLatexExpression "N" ;
+    CO-META:hasWeight [ a CO-META:ExpressionValue ; CO-META:hasLatexExpression "w_2 \\cdot N" ] .
 
 t:visit_once a owl:NamedIndividual , CO-META:Constraint ;
     CO-META:hasLatexExpression "\\left|\\{ i \\in \\{1, \\ldots, N\\} : x_i = j \\}\\right| = 1 \\quad \\forall j \\in \\{1, \\ldots, N\\}" ;
@@ -50,4 +61,4 @@ t:visit_once a owl:NamedIndividual , CO-META:Constraint ;
 t:short_legs a owl:NamedIndividual , CO-META:Constraint ;
     CO-META:hasLatexExpression "d_{x_i, x_{i + 1}} \\leq 100 \\quad \\forall i \\in \\{1, \\ldots, N - 1\\}" ;
     CO-META:isHard false ;
-    CO-META:hasPenaltyWeight "2.5"^^xsd:double .
+    CO-META:hasPenaltyWeight [ a CO-META:LiteralValue ; CO-META:hasLiteralValue "2.5"^^xsd:double ] .

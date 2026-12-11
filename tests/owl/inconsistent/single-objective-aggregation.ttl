@@ -1,0 +1,11 @@
+# Expected: inconsistent.
+# A problem aggregates its objectives in one way.
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix CO-META: <https://w3id.org/ontologies-ULL/CO-META#> .
+@prefix t: <http://example.org/co-meta-test#> .
+
+<http://example.org/co-meta-test/single-objective-aggregation> a owl:Ontology ;
+    owl:imports <https://w3id.org/ontologies-ULL/CO-META> .
+
+t:problem a owl:NamedIndividual , CO-META:Problem ;
+    CO-META:hasObjectiveAggregation CO-META:WeightedSum , CO-META:ParetoDominance .

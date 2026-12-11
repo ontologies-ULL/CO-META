@@ -1,0 +1,12 @@
+# Expected: SHACL violation (ExpressionValueShape).
+# OWL accepts an expression value without its expression (open world), but SHACL requires it.
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix CO-META: <https://w3id.org/ontologies-ULL/CO-META#> .
+@prefix t: <http://example.org/co-meta-test#> .
+
+<http://example.org/co-meta-test/expression-value-without-expression> a owl:Ontology ;
+    owl:imports <https://w3id.org/ontologies-ULL/CO-META> .
+
+t:objective a owl:NamedIndividual , CO-META:MinimizationObjective ;
+    CO-META:hasLatexExpression "1" ;
+    CO-META:hasWeight [ a CO-META:ExpressionValue ] .

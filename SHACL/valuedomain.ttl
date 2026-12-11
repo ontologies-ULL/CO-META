@@ -63,3 +63,12 @@ cm:SolutionSizeReferenceShape
         sh:minCount 1 ;
         sh:message "A solution size reference must state the dimension it refers to." ;
     ] .
+
+cm:ExpressionValueShape
+    a sh:NodeShape ;
+    sh:targetClass cm:ExpressionValue ;
+    sh:property [
+        sh:path cm:hasLatexExpression ;
+        sh:minCount 1 ;
+        sh:message "An expression value must state its expression." ;
+    ] .
