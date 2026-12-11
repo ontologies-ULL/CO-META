@@ -491,6 +491,21 @@
     
 
 
+    <!-- https://w3id.org/ontologies-ULL/CO-META#hasObjectiveAggregation -->
+
+
+    <owl:ObjectProperty rdf:about="https://w3id.org/ontologies-ULL/CO-META#hasObjectiveAggregation">
+        <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
+        <rdfs:domain rdf:resource="https://w3id.org/ontologies-ULL/CO-META#Problem"/>
+        <rdfs:range rdf:resource="https://w3id.org/ontologies-ULL/CO-META#ObjectiveAggregation"/>
+        <rdfs:comment xml:lang="es">Cómo se combinan los objetivos de un problema con varios objetivos para comparar soluciones. Si no se indica, se comparan por dominancia de Pareto (ParetoDominance).</rdfs:comment>
+        <rdfs:comment xml:lang="en">How the objectives of a problem with several objectives are combined to compare solutions. If it is not stated, they are compared by Pareto dominance (ParetoDominance).</rdfs:comment>
+        <rdfs:label xml:lang="en">has objective aggregation</rdfs:label>
+        <rdfs:label xml:lang="es">tiene agregación de objetivos</rdfs:label>
+    </owl:ObjectProperty>
+    
+
+
     <!-- https://w3id.org/ontologies-ULL/CO-META#hasObjectiveValue -->
 
 
@@ -567,6 +582,21 @@
         <rdfs:comment xml:lang="en">Value that the configuration gives to one of the parameters of its metaheuristic. The parameters without one take their default value.</rdfs:comment>
         <rdfs:label xml:lang="en">has parameter value</rdfs:label>
         <rdfs:label xml:lang="es">tiene valor de parámetro</rdfs:label>
+    </owl:ObjectProperty>
+    
+
+
+    <!-- https://w3id.org/ontologies-ULL/CO-META#hasPenaltyWeight -->
+
+
+    <owl:ObjectProperty rdf:about="https://w3id.org/ontologies-ULL/CO-META#hasPenaltyWeight">
+        <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
+        <rdfs:domain rdf:resource="https://w3id.org/ontologies-ULL/CO-META#Constraint"/>
+        <rdfs:range rdf:resource="https://w3id.org/ontologies-ULL/CO-META#ValueSpecification"/>
+        <rdfs:comment xml:lang="es">Peso de la violación de la restricción cuando se penaliza: un literal o un valor dado por los datos de cada instancia. Vale 1 si no se indica.</rdfs:comment>
+        <rdfs:comment xml:lang="en">Weight of the violation of the constraint when it is penalized: a literal, or a value given by the data of each instance. It is 1 if it is not stated.</rdfs:comment>
+        <rdfs:label xml:lang="en">has penalty weight</rdfs:label>
+        <rdfs:label xml:lang="es">tiene peso de penalización</rdfs:label>
     </owl:ObjectProperty>
     
 
@@ -791,6 +821,21 @@
         <rdfs:comment xml:lang="en">Set of values that a quantity of the problem or a parameter of the algorithm can take. The value domain of a component parameter narrows that of its parameter.</rdfs:comment>
         <rdfs:label xml:lang="en">has value domain</rdfs:label>
         <rdfs:label xml:lang="es">tiene dominio de valores</rdfs:label>
+    </owl:ObjectProperty>
+    
+
+
+    <!-- https://w3id.org/ontologies-ULL/CO-META#hasWeight -->
+
+
+    <owl:ObjectProperty rdf:about="https://w3id.org/ontologies-ULL/CO-META#hasWeight">
+        <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
+        <rdfs:domain rdf:resource="https://w3id.org/ontologies-ULL/CO-META#Objective"/>
+        <rdfs:range rdf:resource="https://w3id.org/ontologies-ULL/CO-META#ValueSpecification"/>
+        <rdfs:comment xml:lang="es">Importancia relativa de un objetivo cuando los objetivos se agregan por suma ponderada (WeightedSum): un literal o un valor dado por los datos de cada instancia. Vale 1 si no se indica.</rdfs:comment>
+        <rdfs:comment xml:lang="en">Relative importance of an objective when the objectives are aggregated by a weighted sum (WeightedSum): a literal, or a value given by the data of each instance. It is 1 if it is not stated.</rdfs:comment>
+        <rdfs:label xml:lang="en">has weight</rdfs:label>
+        <rdfs:label xml:lang="es">tiene peso</rdfs:label>
     </owl:ObjectProperty>
     
 
@@ -1281,14 +1326,15 @@
             <owl:Class>
                 <owl:unionOf rdf:parseType="Collection">
                     <rdf:Description rdf:about="https://w3id.org/ontologies-ULL/CO-META#Constraint"/>
+                    <rdf:Description rdf:about="https://w3id.org/ontologies-ULL/CO-META#ExpressionValue"/>
                     <rdf:Description rdf:about="https://w3id.org/ontologies-ULL/CO-META#HeuristicInformation"/>
                     <rdf:Description rdf:about="https://w3id.org/ontologies-ULL/CO-META#Objective"/>
                 </owl:unionOf>
             </owl:Class>
         </rdfs:domain>
         <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
-        <rdfs:comment xml:lang="es">Expresión LaTeX de un objetivo, de una restricción o de información heurística, en un perfil cerrado. En las restricciones incluye el comparador (=, \neq, &lt;, \leq, &gt;, \geq; se admiten cadenas como 0 \leq x_i \leq 1), las condiciones se combinan con \land, \lor, \neg y \Rightarrow (de menor a mayor precedencia: \Rightarrow, \lor, \land, \neg), y el cuantificador universal, si lo hay, va antes o después de la condición (\forall i \in S). Los índices empiezan en 1. Un subíndice es un índice (x_i, d_{ij}, X_{x_i}): los términos yuxtapuestos en un subíndice son índices distintos, por lo que un producto en un índice se escribe con \cdot. Una columna de una tabla se indexa por registro (v_i), una matriz por fila y columna (d_{ij}), y los valores de las variables de decisión pueden usarse como índices. Conjuntos: \{a, \ldots, b\}, \{a, b, c\} y \{ i \in S : P(i) \}, con |S| su tamaño. Agregados: \sum, \prod, \min y \max, sobre _{i=a}^{b}, _{i \in S} o _{i \in S : P(i)}. [P] vale 1 si se cumple la condición P y 0 si no (corchete de Iverson); los corchetes alrededor de una expresión solo la agrupan. Funciones: \sqrt, \frac, |x|, \lfloor x \rfloor, \lceil x \rceil, \exp, \ln, \log (logaritmo natural), \min(a, b), \max(a, b) y \bmod.</rdfs:comment>
-        <rdfs:comment xml:lang="en">LaTeX expression of an objective, a constraint or heuristic information, in a closed profile. For constraints it includes the comparator (=, \neq, &lt;, \leq, &gt;, \geq; chains such as 0 \leq x_i \leq 1 are allowed), conditions are combined with \land, \lor, \neg and \Rightarrow (from the weakest: \Rightarrow, \lor, \land, \neg), and the universal quantifier, if any, goes before or after the condition (\forall i \in S). Indices start at 1. A subscript is an index (x_i, d_{ij}, X_{x_i}): juxtaposed terms in a subscript are separate indices, so a product in an index is written with \cdot. A column of a table is indexed by record (v_i), a matrix by row and column (d_{ij}), and values of decision variables can be used as indices. Sets: \{a, \ldots, b\}, \{a, b, c\} and \{ i \in S : P(i) \}, with |S| their size. Aggregates: \sum, \prod, \min and \max, over _{i=a}^{b}, _{i \in S} or _{i \in S : P(i)}. [P] is 1 when the condition P holds and 0 otherwise (Iverson bracket); brackets around an expression only group it. Functions: \sqrt, \frac, |x|, \lfloor x \rfloor, \lceil x \rceil, \exp, \ln, \log (natural logarithm), \min(a, b), \max(a, b) and \bmod.</rdfs:comment>
+        <rdfs:comment xml:lang="es">Expresión LaTeX de un objetivo, de una restricción, de información heurística o de un valor derivado de los datos, en un perfil cerrado. En las restricciones incluye el comparador (=, \neq, &lt;, \leq, &gt;, \geq; se admiten cadenas como 0 \leq x_i \leq 1), las condiciones se combinan con \land, \lor, \neg y \Rightarrow (de menor a mayor precedencia: \Rightarrow, \lor, \land, \neg), y el cuantificador universal, si lo hay, va antes o después de la condición (\forall i \in S). Los índices empiezan en 1. Un subíndice es un índice (x_i, d_{ij}, X_{x_i}): los términos yuxtapuestos en un subíndice son índices distintos, por lo que un producto en un índice se escribe con \cdot. Una columna de una tabla se indexa por registro (v_i), una matriz por fila y columna (d_{ij}), y los valores de las variables de decisión pueden usarse como índices. Conjuntos: \{a, \ldots, b\}, \{a, b, c\} y \{ i \in S : P(i) \}, con |S| su tamaño. Agregados: \sum, \prod, \min y \max, sobre _{i=a}^{b}, _{i \in S} o _{i \in S : P(i)}; sobre un conjunto vacío, la suma vale 0, el producto 1, el mínimo +\infty y el máximo -\infty (ínfimo y supremo del conjunto vacío). [P] vale 1 si se cumple la condición P y 0 si no (corchete de Iverson); los corchetes alrededor de una expresión solo la agrupan. Funciones: \sqrt, \frac, |x|, \lfloor x \rfloor, \lceil x \rceil, \exp, \ln, \log (logaritmo natural), \min(a, b), \max(a, b) y \bmod.</rdfs:comment>
+        <rdfs:comment xml:lang="en">LaTeX expression of an objective, a constraint, heuristic information or a value derived from the data, in a closed profile. For constraints it includes the comparator (=, \neq, &lt;, \leq, &gt;, \geq; chains such as 0 \leq x_i \leq 1 are allowed), conditions are combined with \land, \lor, \neg and \Rightarrow (from the weakest: \Rightarrow, \lor, \land, \neg), and the universal quantifier, if any, goes before or after the condition (\forall i \in S). Indices start at 1. A subscript is an index (x_i, d_{ij}, X_{x_i}): juxtaposed terms in a subscript are separate indices, so a product in an index is written with \cdot. A column of a table is indexed by record (v_i), a matrix by row and column (d_{ij}), and values of decision variables can be used as indices. Sets: \{a, \ldots, b\}, \{a, b, c\} and \{ i \in S : P(i) \}, with |S| their size. Aggregates: \sum, \prod, \min and \max, over _{i=a}^{b}, _{i \in S} or _{i \in S : P(i)}; over an empty set, the sum is 0, the product 1, the minimum +\infty and the maximum -\infty (infimum and supremum of the empty set). [P] is 1 when the condition P holds and 0 otherwise (Iverson bracket); brackets around an expression only group it. Functions: \sqrt, \frac, |x|, \lfloor x \rfloor, \lceil x \rceil, \exp, \ln, \log (natural logarithm), \min(a, b), \max(a, b) and \bmod.</rdfs:comment>
         <rdfs:label xml:lang="en">has LaTeX expression</rdfs:label>
         <rdfs:label xml:lang="es">tiene expresión LaTeX</rdfs:label>
     </owl:DatatypeProperty>
@@ -1354,21 +1400,6 @@
         <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
         <rdfs:domain rdf:resource="https://w3id.org/ontologies-ULL/CO-META#MetaheuristicComponent"/>
         <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#integer"/>
-    </owl:DatatypeProperty>
-    
-
-
-    <!-- https://w3id.org/ontologies-ULL/CO-META#hasPenaltyWeight -->
-
-
-    <owl:DatatypeProperty rdf:about="https://w3id.org/ontologies-ULL/CO-META#hasPenaltyWeight">
-        <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
-        <rdfs:domain rdf:resource="https://w3id.org/ontologies-ULL/CO-META#Constraint"/>
-        <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#double"/>
-        <rdfs:comment xml:lang="es">Peso de la violación de la restricción cuando se penaliza (1 por defecto).</rdfs:comment>
-        <rdfs:comment xml:lang="en">Weight of the violation of the constraint when it is penalized (1 by default).</rdfs:comment>
-        <rdfs:label xml:lang="en">has penalty weight</rdfs:label>
-        <rdfs:label xml:lang="es">tiene peso de penalización</rdfs:label>
     </owl:DatatypeProperty>
     
 
@@ -1547,21 +1578,6 @@
         <rdfs:comment xml:lang="es">Cantidad en la que la solución viola la restricción: 0 si la cumple.</rdfs:comment>
         <rdfs:label xml:lang="en">has violation</rdfs:label>
         <rdfs:label xml:lang="es">tiene violación</rdfs:label>
-    </owl:DatatypeProperty>
-    
-
-
-    <!-- https://w3id.org/ontologies-ULL/CO-META#hasWeight -->
-
-
-    <owl:DatatypeProperty rdf:about="https://w3id.org/ontologies-ULL/CO-META#hasWeight">
-        <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
-        <rdfs:domain rdf:resource="https://w3id.org/ontologies-ULL/CO-META#Objective"/>
-        <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#double"/>
-        <rdfs:comment xml:lang="es">Importancia relativa de un objetivo cuando se agrega con otros objetivos en una única función.</rdfs:comment>
-        <rdfs:comment xml:lang="en">Relative importance of an objective when it is aggregated with other objectives into a single function.</rdfs:comment>
-        <rdfs:label xml:lang="en">has weight</rdfs:label>
-        <rdfs:label xml:lang="es">tiene peso</rdfs:label>
     </owl:DatatypeProperty>
     
 
@@ -2505,6 +2521,25 @@
     
 
 
+    <!-- https://w3id.org/ontologies-ULL/CO-META#ExpressionValue -->
+
+
+    <owl:Class rdf:about="https://w3id.org/ontologies-ULL/CO-META#ExpressionValue">
+        <rdfs:subClassOf rdf:resource="https://w3id.org/ontologies-ULL/CO-META#ValueSpecification"/>
+        <rdfs:subClassOf>
+            <owl:Restriction>
+                <owl:onProperty rdf:resource="https://w3id.org/ontologies-ULL/CO-META#hasLatexExpression"/>
+                <owl:cardinality rdf:datatype="http://www.w3.org/2001/XMLSchema#nonNegativeInteger">1</owl:cardinality>
+            </owl:Restriction>
+        </rdfs:subClassOf>
+        <rdfs:comment xml:lang="es">Especificación de valor dada por una expresión LaTeX sobre los datos del problema, que solo se conoce para una instancia concreta del problema (p. ej., J \cdot D, el número de turnos de un horizonte de D días con J turnos cada uno, o \omega_1, el primer elemento de una colección de pesos). No puede usar variables de decisión.</rdfs:comment>
+        <rdfs:comment xml:lang="en">Value specification given by a LaTeX expression over the data of the problem, which is only known for a specific problem instance (e.g. J \cdot D, the number of shifts of a horizon of D days with J shifts each, or \omega_1, the first element of a collection of weights). It cannot use decision variables.</rdfs:comment>
+        <rdfs:label xml:lang="en">Expression Value</rdfs:label>
+        <rdfs:label xml:lang="es">Valor de expresión</rdfs:label>
+    </owl:Class>
+    
+
+
     <!-- https://w3id.org/ontologies-ULL/CO-META#FirstImprovementLocalSearchComponent -->
 
 
@@ -3355,6 +3390,26 @@
         <rdfs:comment xml:lang="es">Objetivo de un problema de optimización. Esta clase no debe instanciarse directamente; deben usarse sus subclases.</rdfs:comment>
         <rdfs:label xml:lang="en">Objective</rdfs:label>
         <rdfs:label xml:lang="es">Objetivo</rdfs:label>
+    </owl:Class>
+    
+
+
+    <!-- https://w3id.org/ontologies-ULL/CO-META#ObjectiveAggregation -->
+
+
+    <owl:Class rdf:about="https://w3id.org/ontologies-ULL/CO-META#ObjectiveAggregation">
+        <owl:equivalentClass>
+            <owl:Class>
+                <owl:oneOf rdf:parseType="Collection">
+                    <rdf:Description rdf:about="https://w3id.org/ontologies-ULL/CO-META#ParetoDominance"/>
+                    <rdf:Description rdf:about="https://w3id.org/ontologies-ULL/CO-META#WeightedSum"/>
+                </owl:oneOf>
+            </owl:Class>
+        </owl:equivalentClass>
+        <rdfs:comment xml:lang="es">Cómo se combinan los objetivos de un problema con varios objetivos para comparar soluciones: antes de la búsqueda, en una única función (método a priori), o por dominancia de Pareto, buscando el conjunto de soluciones no dominadas (método a posteriori) (Miettinen, 1999).</rdfs:comment>
+        <rdfs:comment xml:lang="en">How the objectives of a problem with several objectives are combined to compare solutions: before the search, into a single function (a priori method), or by Pareto dominance, looking for the set of non-dominated solutions (a posteriori method) (Miettinen, 1999).</rdfs:comment>
+        <rdfs:label xml:lang="es">Agregación de objetivos</rdfs:label>
+        <rdfs:label xml:lang="en">Objective Aggregation</rdfs:label>
     </owl:Class>
     
 
@@ -4839,8 +4894,8 @@
 
 
     <owl:Class rdf:about="https://w3id.org/ontologies-ULL/CO-META#ValueSpecification">
-        <rdfs:comment xml:lang="en">Number used as a size or as a bound, given explicitly or by reference to a parameter or to the size of the solution. This class should not be instantiated directly; its subclasses should be used instead.</rdfs:comment>
-        <rdfs:comment xml:lang="es">Número usado como tamaño o como cota, indicado explícitamente o mediante una referencia a un parámetro o al tamaño de la solución. Esta clase no debe instanciarse directamente; deben usarse sus subclases.</rdfs:comment>
+        <rdfs:comment xml:lang="en">Number used as a size, a bound or a weight, given explicitly, by reference to a parameter or to the size of the solution, or by an expression over the data of the problem. This class should not be instantiated directly; its subclasses should be used instead.</rdfs:comment>
+        <rdfs:comment xml:lang="es">Número usado como tamaño, cota o peso, indicado explícitamente, mediante una referencia a un parámetro o al tamaño de la solución, o mediante una expresión sobre los datos del problema. Esta clase no debe instanciarse directamente; deben usarse sus subclases.</rdfs:comment>
         <rdfs:label xml:lang="es">Especificación de valor</rdfs:label>
         <rdfs:label xml:lang="en">Value Specification</rdfs:label>
     </owl:Class>
@@ -5469,6 +5524,19 @@
     
 
 
+    <!-- https://w3id.org/ontologies-ULL/CO-META#ParetoDominance -->
+
+
+    <owl:NamedIndividual rdf:about="https://w3id.org/ontologies-ULL/CO-META#ParetoDominance">
+        <rdf:type rdf:resource="https://w3id.org/ontologies-ULL/CO-META#ObjectiveAggregation"/>
+        <rdfs:comment xml:lang="es">Los objetivos se mantienen separados y las soluciones se comparan por dominancia de Pareto: el resultado es el conjunto de soluciones no dominadas (frente de Pareto).</rdfs:comment>
+        <rdfs:comment xml:lang="en">The objectives are kept apart and solutions are compared by Pareto dominance: the result is the set of non-dominated solutions (Pareto front).</rdfs:comment>
+        <rdfs:label xml:lang="es">Dominancia de Pareto</rdfs:label>
+        <rdfs:label xml:lang="en">Pareto Dominance</rdfs:label>
+    </owl:NamedIndividual>
+    
+
+
     <!-- https://w3id.org/ontologies-ULL/CO-META#PenaltyHandling -->
 
 
@@ -5785,6 +5853,19 @@
     
 
 
+    <!-- https://w3id.org/ontologies-ULL/CO-META#WeightedSum -->
+
+
+    <owl:NamedIndividual rdf:about="https://w3id.org/ontologies-ULL/CO-META#WeightedSum">
+        <rdf:type rdf:resource="https://w3id.org/ontologies-ULL/CO-META#ObjectiveAggregation"/>
+        <rdfs:comment xml:lang="es">Los objetivos se suman en una única función, cada uno multiplicado por su peso (hasWeight) y, si indica sus valores ideal y nadir, normalizado antes (método de la suma ponderada; Zadeh, 1963).</rdfs:comment>
+        <rdfs:comment xml:lang="en">The objectives are added into a single function, each multiplied by its weight (hasWeight) and, if it states its ideal and nadir values, normalized first (weighted sum method; Zadeh, 1963).</rdfs:comment>
+        <rdfs:label xml:lang="es">Suma ponderada</rdfs:label>
+        <rdfs:label xml:lang="en">Weighted Sum</rdfs:label>
+    </owl:NamedIndividual>
+    
+
+
     <!-- https://w3id.org/ontologies-ULL/CO-META#Zero -->
 
 
@@ -5827,6 +5908,7 @@
             <rdf:Description rdf:about="https://w3id.org/ontologies-ULL/CO-META#HeuristicInformation"/>
             <rdf:Description rdf:about="https://w3id.org/ontologies-ULL/CO-META#Metaheuristic"/>
             <rdf:Description rdf:about="https://w3id.org/ontologies-ULL/CO-META#MetaheuristicComponent"/>
+            <rdf:Description rdf:about="https://w3id.org/ontologies-ULL/CO-META#ObjectiveAggregation"/>
             <rdf:Description rdf:about="https://w3id.org/ontologies-ULL/CO-META#ObjectiveValue"/>
             <rdf:Description rdf:about="https://w3id.org/ontologies-ULL/CO-META#Parameter"/>
             <rdf:Description rdf:about="https://w3id.org/ontologies-ULL/CO-META#ParameterValue"/>
@@ -5861,6 +5943,7 @@
     <rdf:Description>
         <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#AllDisjointClasses"/>
         <owl:members rdf:parseType="Collection">
+            <rdf:Description rdf:about="https://w3id.org/ontologies-ULL/CO-META#ExpressionValue"/>
             <rdf:Description rdf:about="https://w3id.org/ontologies-ULL/CO-META#LiteralValue"/>
             <rdf:Description rdf:about="https://w3id.org/ontologies-ULL/CO-META#ParameterReference"/>
             <rdf:Description rdf:about="https://w3id.org/ontologies-ULL/CO-META#SolutionSizeReference"/>
@@ -5897,6 +5980,13 @@
             <rdf:Description rdf:about="https://w3id.org/ontologies-ULL/CO-META#FeasibilityFirstHandling"/>
             <rdf:Description rdf:about="https://w3id.org/ontologies-ULL/CO-META#PenaltyHandling"/>
             <rdf:Description rdf:about="https://w3id.org/ontologies-ULL/CO-META#RepairHandling"/>
+        </owl:distinctMembers>
+    </rdf:Description>
+    <rdf:Description>
+        <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#AllDifferent"/>
+        <owl:distinctMembers rdf:parseType="Collection">
+            <rdf:Description rdf:about="https://w3id.org/ontologies-ULL/CO-META#ParetoDominance"/>
+            <rdf:Description rdf:about="https://w3id.org/ontologies-ULL/CO-META#WeightedSum"/>
         </owl:distinctMembers>
     </rdf:Description>
 </rdf:RDF>

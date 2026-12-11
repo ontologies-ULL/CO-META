@@ -21,6 +21,7 @@
             CO-META:hasConstraint :capacity ;
             CO-META:hasObjective :maximum_first_value ,
                                  :maximum_second_value ;
+            CO-META:hasObjectiveAggregation CO-META:ParetoDominance ;
             CO-META:hasProblemElement :Items ,
                                       :N ,
                                       :W ,
@@ -110,7 +111,6 @@
 :maximum_first_value rdf:type owl:NamedIndividual ,
                               CO-META:MaximizationObjective ;
                      CO-META:hasLatexExpression "\\sum_{i=1}^{N} u_i x_i" ;
-                     CO-META:hasWeight "1.0"^^xsd:double ;
                      rdfs:label "Maximum total first value"@en ,
                                 "Primer valor total máximo"@es .
 
@@ -119,7 +119,6 @@
 :maximum_second_value rdf:type owl:NamedIndividual ,
                                CO-META:MaximizationObjective ;
                       CO-META:hasLatexExpression "\\sum_{i=1}^{N} v_i x_i" ;
-                      CO-META:hasWeight "1.0"^^xsd:double ;
                       rdfs:label "Maximum total second value"@en ,
                                  "Segundo valor total máximo"@es .
 
