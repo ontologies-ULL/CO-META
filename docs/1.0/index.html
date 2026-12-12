@@ -17,7 +17,7 @@
 
 
 <!-- SCHEMA.ORG METADATA -->
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","url":"https://w3id.org/ontologies-ULL/CO-META","image":"http://vowl.visualdataweb.org/webvowl/#iri=https://w3id.org/ontologies-ULL/CO-META","name":"https://w3id.org/ontologies-ULL/CO-META", "headline":"This ontology provides a structured framework for the interoperability of data sources and applications in the context of combinatorial optimization metaheuristics.", "dateReleased":"Fri Dec 11 23:06:16 UTC 2026", "license":"http://creativecommons.org/licenses/by-nc-sa/4.0/", "author":[{"@type":"Person","name":"Eduardo Segredo (https://orcid.org/0000-0002-4085-4356)"},{"@type":"Person","name":"Gara Miranda Valladares (http://orcid.org/0000-0002-2181-0067)"},{"@type":"Person","name":"Iván Castilla Rodríguez (http://orcid.org/0000-0003-3933-2582)"},{"@type":"Person","name":"Miguel Luna García (http://orcid.org/0009-0006-6611-4360)"}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","url":"https://w3id.org/ontologies-ULL/CO-META","image":"http://vowl.visualdataweb.org/webvowl/#iri=https://w3id.org/ontologies-ULL/CO-META","name":"https://w3id.org/ontologies-ULL/CO-META", "headline":"This ontology provides a structured framework for the interoperability of data sources and applications in the context of combinatorial optimization metaheuristics.", "dateReleased":"Sat Dec 12 00:51:07 UTC 2026", "license":"http://creativecommons.org/licenses/by-nc-sa/4.0/", "author":[{"@type":"Person","name":"Eduardo Segredo (https://orcid.org/0000-0002-4085-4356)"},{"@type":"Person","name":"Gara Miranda Valladares (http://orcid.org/0000-0002-2181-0067)"},{"@type":"Person","name":"Iván Castilla Rodríguez (http://orcid.org/0000-0003-3933-2582)"},{"@type":"Person","name":"Miguel Luna García (http://orcid.org/0009-0006-6611-4360)"}]}</script>
 
 <script src="resources/jquery.js"></script> 
 <script src="resources/marked.min.js"></script> 
@@ -241,6 +241,10 @@ This ontology has the following classes and properties.</span>
    <li>
       <a href="#DecisionVariable"
          title="https://w3id.org/ontologies-ULL/CO-META#DecisionVariable">Decision Variable</a>
+   </li>
+   <li>
+      <a href="#DerivedQuantity"
+         title="https://w3id.org/ontologies-ULL/CO-META#DerivedQuantity">Derived Quantity</a>
    </li>
    <li>
       <a href="#DeterministicParameterControlComponent"
@@ -1475,6 +1479,7 @@ This section provides details for each class and property defined by CO-META.
   <li><a href="#DataShape" title="https://w3id.org/ontologies-ULL/CO-META#DataShape">Data Shape</a></li>
   <li><a href="#DataStructure" title="https://w3id.org/ontologies-ULL/CO-META#DataStructure">Data Structure</a></li>
   <li><a href="#DecisionVariable" title="https://w3id.org/ontologies-ULL/CO-META#DecisionVariable">Decision Variable</a></li>
+  <li><a href="#DerivedQuantity" title="https://w3id.org/ontologies-ULL/CO-META#DerivedQuantity">Derived Quantity</a></li>
   <li><a href="#DeterministicParameterControlComponent" title="https://w3id.org/ontologies-ULL/CO-META#DeterministicParameterControlComponent">Deterministic Parameter Control Component</a></li>
   <li><a href="#DistinctSequenceShape" title="https://w3id.org/ontologies-ULL/CO-META#DistinctSequenceShape">Distinct Sequence Shape</a></li>
   <li><a href="#DiversityPreservationComponent" title="https://w3id.org/ontologies-ULL/CO-META#DiversityPreservationComponent">Diversity Preservation Component</a></li>
@@ -2375,7 +2380,34 @@ This section provides details for each class and property defined by CO-META.
     is disjoint with
    </dt>
    <dd>
-    <a href="#ProblemData" title="https://w3id.org/ontologies-ULL/CO-META#ProblemData">Problem Data</a> <sup class="type-c" title="class">c</sup>
+    <a href="#DerivedQuantity" title="https://w3id.org/ontologies-ULL/CO-META#DerivedQuantity">Derived Quantity</a> <sup class="type-c" title="class">c</sup>, <a href="#ProblemData" title="https://w3id.org/ontologies-ULL/CO-META#ProblemData">Problem Data</a> <sup class="type-c" title="class">c</sup>
+   </dd>
+  </dl>
+ </div>
+ <div class="entity" id="DerivedQuantity">
+  <h3>Derived Quantity<sup class="type-c" title="class">c</sup> <span class="backlink"> back to <a href="#toc">ToC</a> or <a href="#classes">Class ToC</a> </span></h3>
+  <p><strong>IRI:</strong> https://w3id.org/ontologies-ULL/CO-META#DerivedQuantity</p>
+  <div class="comment">
+   <span class="markdown">Quantity, or indexed collection of quantities, computed from the data and the decision variables, which the expressions of the problem use as one more datum. Its expression is its definition, in the form of an equality constraint whose left-hand side is its symbol with its indices and whose quantifiers give the range of each index (e.g. \pi_{p,d} = [a_p \leq d &lt; a_p + \ell_p] \quad \forall p \in \{1, \ldots, P\}, d \in \{1, \ldots, D\}, the presence of patient p on day d). Ranges start at 1 and depend only on the data. It may use other derived quantities, without cycles. The solution method does not choose its value. It corresponds to the decision expressions of OPL and the defined variables of AMPL. Its value domain, if stated, is checked.</span>
+  </div>
+  <dl class="description">
+   <dt>
+    has super-classes
+   </dt>
+   <dd>
+    <a href="#ProblemQuantity" title="https://w3id.org/ontologies-ULL/CO-META#ProblemQuantity">Problem Quantity</a> <sup class="type-c" title="class">c</sup>
+   </dd>
+   <dt>
+    is in domain of
+   </dt>
+   <dd>
+    <a href="#hasLatexExpression" title="https://w3id.org/ontologies-ULL/CO-META#hasLatexExpression">has LaTeX expression</a> <sup class="type-dp" title="data property">dp</sup>, <a href="#hasValueDomain" title="https://w3id.org/ontologies-ULL/CO-META#hasValueDomain">has value domain</a> <sup class="type-op" title="object property">op</sup>
+   </dd>
+   <dt>
+    is disjoint with
+   </dt>
+   <dd>
+    <a href="#DecisionVariable" title="https://w3id.org/ontologies-ULL/CO-META#DecisionVariable">Decision Variable</a> <sup class="type-c" title="class">c</sup>, <a href="#ProblemData" title="https://w3id.org/ontologies-ULL/CO-META#ProblemData">Problem Data</a> <sup class="type-c" title="class">c</sup>
    </dd>
   </dl>
  </div>
@@ -3886,7 +3918,7 @@ This section provides details for each class and property defined by CO-META.
     is disjoint with
    </dt>
    <dd>
-    <a href="#DecisionVariable" title="https://w3id.org/ontologies-ULL/CO-META#DecisionVariable">Decision Variable</a> <sup class="type-c" title="class">c</sup>
+    <a href="#DecisionVariable" title="https://w3id.org/ontologies-ULL/CO-META#DecisionVariable">Decision Variable</a> <sup class="type-c" title="class">c</sup>, <a href="#DerivedQuantity" title="https://w3id.org/ontologies-ULL/CO-META#DerivedQuantity">Derived Quantity</a> <sup class="type-c" title="class">c</sup>
    </dd>
   </dl>
  </div>
@@ -3948,7 +3980,7 @@ This section provides details for each class and property defined by CO-META.
   <h3>Problem Quantity<sup class="type-c" title="class">c</sup> <span class="backlink"> back to <a href="#toc">ToC</a> or <a href="#classes">Class ToC</a> </span></h3>
   <p><strong>IRI:</strong> https://w3id.org/ontologies-ULL/CO-META#ProblemQuantity</p>
   <div class="comment">
-   <span class="markdown">Quantity, or indexed collection of quantities, that takes part in the formulation of the problem and is represented by a symbol in its expressions. Its value is either known in advance (data) or sought when solving the problem (decision variable). It does not refer to a physical quantity.</span>
+   <span class="markdown">Quantity, or indexed collection of quantities, that takes part in the formulation of the problem and is represented by a symbol in its expressions. Its value is known in advance (data), sought when solving the problem (decision variable) or computed from both (derived quantity). It does not refer to a physical quantity.</span>
   </div>
   <dl class="description">
    <dt>
@@ -3961,7 +3993,7 @@ This section provides details for each class and property defined by CO-META.
     has sub-classes
    </dt>
    <dd>
-    <a href="#DecisionVariable" title="https://w3id.org/ontologies-ULL/CO-META#DecisionVariable">Decision Variable</a> <sup class="type-c" title="class">c</sup>, <a href="#ProblemData" title="https://w3id.org/ontologies-ULL/CO-META#ProblemData">Problem Data</a> <sup class="type-c" title="class">c</sup>
+    <a href="#DecisionVariable" title="https://w3id.org/ontologies-ULL/CO-META#DecisionVariable">Decision Variable</a> <sup class="type-c" title="class">c</sup>, <a href="#DerivedQuantity" title="https://w3id.org/ontologies-ULL/CO-META#DerivedQuantity">Derived Quantity</a> <sup class="type-c" title="class">c</sup>, <a href="#ProblemData" title="https://w3id.org/ontologies-ULL/CO-META#ProblemData">Problem Data</a> <sup class="type-c" title="class">c</sup>
    </dd>
    <dt>
     is in domain of
@@ -6163,7 +6195,7 @@ This section provides details for each class and property defined by CO-META.
      has domain
     </dt>
     <dd>
-     <a href="#Column" title="https://w3id.org/ontologies-ULL/CO-META#Column">Column</a> <sup class="type-c" title="class">c</sup> <span class="logic">or</span> <a href="#ComponentParameter" title="https://w3id.org/ontologies-ULL/CO-META#ComponentParameter">Component Parameter</a> <sup class="type-c" title="class">c</sup> <span class="logic">or</span> <a href="#DecisionVariable" title="https://w3id.org/ontologies-ULL/CO-META#DecisionVariable">Decision Variable</a> <sup class="type-c" title="class">c</sup> <span class="logic">or</span> <a href="#InputParameter" title="https://w3id.org/ontologies-ULL/CO-META#InputParameter">Input Parameter</a> <sup class="type-c" title="class">c</sup> <span class="logic">or</span> <a href="#Parameter" title="https://w3id.org/ontologies-ULL/CO-META#Parameter">Parameter</a> <sup class="type-c" title="class">c</sup>
+     <a href="#Column" title="https://w3id.org/ontologies-ULL/CO-META#Column">Column</a> <sup class="type-c" title="class">c</sup> <span class="logic">or</span> <a href="#ComponentParameter" title="https://w3id.org/ontologies-ULL/CO-META#ComponentParameter">Component Parameter</a> <sup class="type-c" title="class">c</sup> <span class="logic">or</span> <a href="#DecisionVariable" title="https://w3id.org/ontologies-ULL/CO-META#DecisionVariable">Decision Variable</a> <sup class="type-c" title="class">c</sup> <span class="logic">or</span> <a href="#DerivedQuantity" title="https://w3id.org/ontologies-ULL/CO-META#DerivedQuantity">Derived Quantity</a> <sup class="type-c" title="class">c</sup> <span class="logic">or</span> <a href="#InputParameter" title="https://w3id.org/ontologies-ULL/CO-META#InputParameter">Input Parameter</a> <sup class="type-c" title="class">c</sup> <span class="logic">or</span> <a href="#Parameter" title="https://w3id.org/ontologies-ULL/CO-META#Parameter">Parameter</a> <sup class="type-c" title="class">c</sup>
     </dd>
     <dt>
      has range
@@ -6932,7 +6964,7 @@ This section provides details for each class and property defined by CO-META.
   <h3>has LaTeX expression<sup class="type-dp" title="data property">dp</sup> <span class="backlink"> back to <a href="#toc">ToC</a> or <a href="#dataproperties">Data Property ToC</a> </span></h3>
   <p><strong>IRI:</strong> https://w3id.org/ontologies-ULL/CO-META#hasLatexExpression</p>
   <div class="comment">
-   <span class="markdown">LaTeX expression of an objective, a constraint, heuristic information or a value derived from the data, in a closed profile. For constraints it includes the comparator (=, \neq, &lt;, \leq, &gt;, \geq; chains such as 0 \leq x_i \leq 1 are allowed), conditions are combined with \land, \lor, \neg and \Rightarrow (from the weakest: \Rightarrow, \lor, \land, \neg), and the universal quantifier, if any, goes before or after the condition (\forall i \in S). Indices start at 1. A subscript is an index (x_i, d_{ij}, X_{x_i}): juxtaposed terms in a subscript are separate indices, so a product in an index is written with \cdot. A column of a table is indexed by record (v_i), a matrix by row and column (d_{ij}), and values of decision variables can be used as indices. Sets: \{a, \ldots, b\}, \{a, b, c\} and \{ i \in S : P(i) \}, with |S| their size. Aggregates: \sum, \prod, \min and \max, over _{i=a}^{b}, _{i \in S} or _{i \in S : P(i)}; over an empty set, the sum is 0, the product 1, the minimum +\infty and the maximum -\infty (infimum and supremum of the empty set). [P] is 1 when the condition P holds and 0 otherwise (Iverson bracket); brackets around an expression only group it. Functions: \sqrt, \frac, |x|, \lfloor x \rfloor, \lceil x \rceil, \exp, \ln, \log (natural logarithm), \min(a, b), \max(a, b) and \bmod.</span>
+   <span class="markdown">LaTeX expression of an objective, a constraint, heuristic information, a value derived from the data or the definition of a derived quantity, in a closed profile. For constraints and definitions it includes the comparator (=, \neq, &lt;, \leq, &gt;, \geq; chains such as 0 \leq x_i \leq 1 are allowed), conditions are combined with \land, \lor, \neg and \Rightarrow (from the weakest: \Rightarrow, \lor, \land, \neg), and the universal quantifier, if any, goes before or after the condition (\forall i \in S). Indices start at 1. A subscript is an index (x_i, d_{ij}, X_{x_i}): juxtaposed terms in a subscript are separate indices, so a product in an index is written with \cdot. A column of a table is indexed by record (v_i), a matrix by row and column (d_{ij}), and values of decision variables can be used as indices. Sets: \{a, \ldots, b\}, \{a, b, c\} and \{ i \in S : P(i) \}, with |S| their size. Aggregates: \sum, \prod, \min and \max, over _{i=a}^{b}, _{i \in S} or _{i \in S : P(i)}; over an empty set, the sum is 0, the product 1, the minimum +\infty and the maximum -\infty (infimum and supremum of the empty set). [P] is 1 when the condition P holds and 0 otherwise (Iverson bracket); brackets around an expression only group it. Functions: \sqrt, \frac, |x|, \lfloor x \rfloor, \lceil x \rceil, \exp, \ln, \log (natural logarithm), \min(a, b), \max(a, b) and \bmod.</span>
   </div>
   <div class="description">
    <p><strong>has characteristics: </strong> functional</p>
@@ -6941,7 +6973,7 @@ This section provides details for each class and property defined by CO-META.
      has domain
     </dt>
     <dd>
-     <a href="#Constraint" title="https://w3id.org/ontologies-ULL/CO-META#Constraint">Constraint</a> <sup class="type-c" title="class">c</sup> <span class="logic">or</span> <a href="#ExpressionValue" title="https://w3id.org/ontologies-ULL/CO-META#ExpressionValue">Expression Value</a> <sup class="type-c" title="class">c</sup> <span class="logic">or</span> <a href="#HeuristicInformation" title="https://w3id.org/ontologies-ULL/CO-META#HeuristicInformation">Heuristic Information</a> <sup class="type-c" title="class">c</sup> <span class="logic">or</span> <a href="#Objective" title="https://w3id.org/ontologies-ULL/CO-META#Objective">Objective</a> <sup class="type-c" title="class">c</sup>
+     <a href="#Constraint" title="https://w3id.org/ontologies-ULL/CO-META#Constraint">Constraint</a> <sup class="type-c" title="class">c</sup> <span class="logic">or</span> <a href="#DerivedQuantity" title="https://w3id.org/ontologies-ULL/CO-META#DerivedQuantity">Derived Quantity</a> <sup class="type-c" title="class">c</sup> <span class="logic">or</span> <a href="#ExpressionValue" title="https://w3id.org/ontologies-ULL/CO-META#ExpressionValue">Expression Value</a> <sup class="type-c" title="class">c</sup> <span class="logic">or</span> <a href="#HeuristicInformation" title="https://w3id.org/ontologies-ULL/CO-META#HeuristicInformation">Heuristic Information</a> <sup class="type-c" title="class">c</sup> <span class="logic">or</span> <a href="#Objective" title="https://w3id.org/ontologies-ULL/CO-META#Objective">Objective</a> <sup class="type-c" title="class">c</sup>
     </dd>
     <dt>
      has range
