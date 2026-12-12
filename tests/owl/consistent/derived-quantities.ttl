@@ -1,0 +1,33 @@
+# Expected: consistent.
+# Derived quantities: the load of each bin, computed from the assignment of the
+# items, with a value domain, and whether each bin is used, computed from the load.
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix CO-META: <https://w3id.org/ontologies-ULL/CO-META#> .
+@prefix t: <http://example.org/co-meta-test#> .
+
+<http://example.org/co-meta-test/derived-quantities> a owl:Ontology ;
+    owl:imports <https://w3id.org/ontologies-ULL/CO-META> .
+
+t:problem a owl:NamedIndividual , CO-META:Problem ;
+    CO-META:hasProblemElement t:n , t:m , t:x , t:load , t:used ;
+    CO-META:hasObjective t:bins .
+
+t:n a owl:NamedIndividual , CO-META:InputParameter ;
+    CO-META:hasLatexSymbol "N" .
+t:m a owl:NamedIndividual , CO-META:InputParameter ;
+    CO-META:hasLatexSymbol "M" .
+t:x a owl:NamedIndividual , CO-META:DecisionVariable ;
+    CO-META:hasLatexSymbol "x" ;
+    CO-META:hasShape [ a CO-META:CollectionShape ;
+                       CO-META:isOrdered true ;
+                       CO-META:isDistinct false ;
+                       CO-META:hasLength [ a CO-META:ParameterReference ; CO-META:refersTo t:n ] ] .
+t:load a owl:NamedIndividual , CO-META:DerivedQuantity ;
+    CO-META:hasLatexSymbol "\\ell" ;
+    CO-META:hasLatexExpression "\\ell_b = |\\{i \\in \\{1, \\ldots, N\\} : x_i = b\\}| \\quad \\forall b \\in \\{1, \\ldots, M\\}" ;
+    CO-META:hasValueDomain [ a CO-META:ValueDomain ; CO-META:hasBaseType CO-META:Integers ] .
+t:used a owl:NamedIndividual , CO-META:DerivedQuantity ;
+    CO-META:hasLatexSymbol "u" ;
+    CO-META:hasLatexExpression "u_b = [\\ell_b \\geq 1] \\quad \\forall b \\in \\{1, \\ldots, M\\}" .
+t:bins a owl:NamedIndividual , CO-META:MinimizationObjective ;
+    CO-META:hasLatexExpression "\\sum_{b=1}^{M} u_b" .

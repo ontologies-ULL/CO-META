@@ -18,6 +18,20 @@ cm:DecisionVariableShape
         sh:message "A decision variable must state its shape (use cm:Scalar for single values)." ;
     ] .
 
+cm:DerivedQuantityShape
+    a sh:NodeShape ;
+    sh:targetClass cm:DerivedQuantity ;
+    sh:property [
+        sh:path cm:hasLatexExpression ;
+        sh:minCount 1 ;
+        sh:message "A derived quantity must state its definition." ;
+    ] ;
+    sh:property [
+        sh:path cm:hasLatexSymbol ;
+        sh:minCount 1 ;
+        sh:message "A derived quantity must state its symbol." ;
+    ] .
+
 cm:CollectionShapeShape
     a sh:NodeShape ;
     sh:targetClass cm:CollectionShape ;

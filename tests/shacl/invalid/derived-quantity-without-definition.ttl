@@ -1,0 +1,11 @@
+# Expected: SHACL violation (DerivedQuantityShape).
+# OWL accepts a derived quantity without its definition (open world), but SHACL requires it.
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix CO-META: <https://w3id.org/ontologies-ULL/CO-META#> .
+@prefix t: <http://example.org/co-meta-test#> .
+
+<http://example.org/co-meta-test/derived-quantity-without-definition> a owl:Ontology ;
+    owl:imports <https://w3id.org/ontologies-ULL/CO-META> .
+
+t:load a owl:NamedIndividual , CO-META:DerivedQuantity ;
+    CO-META:hasLatexSymbol "l" .
