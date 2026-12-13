@@ -377,6 +377,21 @@
     
 
 
+    <!-- https://w3id.org/ontologies-ULL/CO-META#hasFieldDefault -->
+
+
+    <owl:ObjectProperty rdf:about="https://w3id.org/ontologies-ULL/CO-META#hasFieldDefault">
+        <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
+        <rdfs:domain rdf:resource="https://w3id.org/ontologies-ULL/CO-META#ColumnMapping"/>
+        <rdfs:range rdf:resource="https://w3id.org/ontologies-ULL/CO-META#ValueSpecification"/>
+        <rdfs:comment xml:lang="es">Valor de la columna en los registros cuyo campo falta o es null, como el default de una columna en CSVW (Tennison y Kellogg, 2015); null es un valor ausente, como en RML (rml:null). Puede referirse a parámetros del problema. Sin campo, todos los registros lo toman. Si ningún registro tiene el campo, el origen es erróneo.</rdfs:comment>
+        <rdfs:comment xml:lang="en">Value of the column in the records whose field is missing or null, like the default of a column in CSVW (Tennison and Kellogg, 2015); null is a missing value, as in RML (rml:null). It can refer to parameters of the problem. Without a field, every record takes it. If no record has the field, the source is wrong.</rdfs:comment>
+        <rdfs:label xml:lang="en">has field default</rdfs:label>
+        <rdfs:label xml:lang="es">tiene valor por defecto del campo</rdfs:label>
+    </owl:ObjectProperty>
+    
+
+
     <!-- https://w3id.org/ontologies-ULL/CO-META#hasHeuristic -->
 
 
@@ -597,6 +612,21 @@
         <rdfs:comment xml:lang="en">Value that the configuration gives to one of the parameters of its metaheuristic. The parameters without one take their default value.</rdfs:comment>
         <rdfs:label xml:lang="en">has parameter value</rdfs:label>
         <rdfs:label xml:lang="es">tiene valor de parámetro</rdfs:label>
+    </owl:ObjectProperty>
+    
+
+
+    <!-- https://w3id.org/ontologies-ULL/CO-META#hasPart -->
+
+
+    <owl:ObjectProperty rdf:about="https://w3id.org/ontologies-ULL/CO-META#hasPart">
+        <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#InverseFunctionalProperty"/>
+        <rdfs:domain rdf:resource="https://w3id.org/ontologies-ULL/CO-META#DataBinding"/>
+        <rdfs:range rdf:resource="https://w3id.org/ontologies-ULL/CO-META#DataBinding"/>
+        <rdfs:comment xml:lang="en">Binding whose records are part of the records of this one: the bound datum takes the records of its parts one after another, in the order of their positions (hasPosition), like the union of two logical sources in RML. Each part states its own source; the column mappings and the key field of the whole apply to every part.</rdfs:comment>
+        <rdfs:comment xml:lang="es">Enlace cuyos registros forman parte de los de este: el dato enlazado toma los registros de sus partes uno tras otro, en el orden de sus posiciones (hasPosition), como la unión de dos fuentes lógicas en RML. Cada parte indica su propio origen; las correspondencias de columna y el campo clave del todo valen para cada parte.</rdfs:comment>
+        <rdfs:label xml:lang="en">has part</rdfs:label>
+        <rdfs:label xml:lang="es">tiene parte</rdfs:label>
     </owl:ObjectProperty>
     
 
@@ -1489,6 +1519,21 @@
     
 
 
+    <!-- https://w3id.org/ontologies-ULL/CO-META#hasPaddingValue -->
+
+
+    <owl:DatatypeProperty rdf:about="https://w3id.org/ontologies-ULL/CO-META#hasPaddingValue">
+        <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
+        <rdfs:domain rdf:resource="https://w3id.org/ontologies-ULL/CO-META#DataBinding"/>
+        <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#double"/>
+        <rdfs:comment xml:lang="es">Valor que rellena las filas más cortas de una matriz hasta la longitud de la más larga. Sin él, las filas deben tener la misma longitud.</rdfs:comment>
+        <rdfs:comment xml:lang="en">Value that fills the shorter rows of a matrix up to the length of the longest one. Without it, the rows must have the same length.</rdfs:comment>
+        <rdfs:label xml:lang="en">has padding value</rdfs:label>
+        <rdfs:label xml:lang="es">tiene valor de relleno</rdfs:label>
+    </owl:DatatypeProperty>
+    
+
+
     <!-- https://w3id.org/ontologies-ULL/CO-META#hasPosition -->
 
 
@@ -1498,13 +1543,14 @@
             <owl:Class>
                 <owl:unionOf rdf:parseType="Collection">
                     <rdf:Description rdf:about="https://w3id.org/ontologies-ULL/CO-META#Column"/>
+                    <rdf:Description rdf:about="https://w3id.org/ontologies-ULL/CO-META#DataBinding"/>
                     <rdf:Description rdf:about="https://w3id.org/ontologies-ULL/CO-META#DomainMember"/>
                 </owl:unionOf>
             </owl:Class>
         </rdfs:domain>
         <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#integer"/>
-        <rdfs:comment xml:lang="es">Posición de un atributo en el orden en que se describen los registros de su tabla, o de un miembro de un dominio enumerado, que es su valor (desde 1).</rdfs:comment>
-        <rdfs:comment xml:lang="en">Position of an attribute in the order in which the records of its table are described, or of a member of an enumerated domain, which is its value (from 1).</rdfs:comment>
+        <rdfs:comment xml:lang="es">Posición de un atributo en el orden en que se describen los registros de su tabla, de un miembro de un dominio enumerado, que es su valor (desde 1), o de una parte de un enlace de datos (hasPart).</rdfs:comment>
+        <rdfs:comment xml:lang="en">Position of an attribute in the order in which the records of its table are described, of a member of an enumerated domain, which is its value (from 1), or of a part of a data binding (hasPart).</rdfs:comment>
         <rdfs:label xml:lang="en">has position</rdfs:label>
         <rdfs:label xml:lang="es">tiene posición</rdfs:label>
     </owl:DatatypeProperty>
@@ -2171,8 +2217,8 @@
 
 
     <owl:Class rdf:about="https://w3id.org/ontologies-ULL/CO-META#ColumnMapping">
-        <rdfs:comment xml:lang="es">Campo del origen que contiene los valores de una columna de una tabla. Sin correspondencias, los campos se emparejan con los identificadores de las columnas.</rdfs:comment>
-        <rdfs:comment xml:lang="en">Field of the source that holds the values of a column of a table. Without mappings, the fields are matched with the identifiers of the columns.</rdfs:comment>
+        <rdfs:comment xml:lang="es">Campo del origen que contiene los valores de una columna de una tabla, o el valor de la columna cuando el campo falta (hasFieldDefault). Sin correspondencias, los campos se emparejan con los identificadores de las columnas.</rdfs:comment>
+        <rdfs:comment xml:lang="en">Field of the source that holds the values of a column of a table, or the value of the column when the field is missing (hasFieldDefault). Without mappings, the fields are matched with the identifiers of the columns.</rdfs:comment>
         <rdfs:label xml:lang="en">Column Mapping</rdfs:label>
         <rdfs:label xml:lang="es">Correspondencia de columna</rdfs:label>
     </owl:Class>
@@ -2428,8 +2474,8 @@
 
 
     <owl:Class rdf:about="https://w3id.org/ontologies-ULL/CO-META#DataBinding">
-        <rdfs:comment xml:lang="es">Fuente de los valores de un dato del problema en una instancia: un valor en línea o un fichero.</rdfs:comment>
-        <rdfs:comment xml:lang="en">Source of the values of one problem datum in an instance: an inline value or a file.</rdfs:comment>
+        <rdfs:comment xml:lang="es">Fuente de los valores de un dato del problema en una instancia: un valor en línea, un fichero o varias partes (hasPart).</rdfs:comment>
+        <rdfs:comment xml:lang="en">Source of the values of one problem datum in an instance: an inline value, a file or several parts (hasPart).</rdfs:comment>
         <rdfs:label xml:lang="en">Data Binding</rdfs:label>
         <rdfs:label xml:lang="es">Ligadura de datos</rdfs:label>
     </owl:Class>
