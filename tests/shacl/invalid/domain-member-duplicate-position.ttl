@@ -1,0 +1,14 @@
+# Expected: SHACL violation (ValueDomainShape).
+# Two members of the same domain cannot share a position.
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix CO-META: <https://w3id.org/ontologies-ULL/CO-META#> .
+@prefix t: <http://example.org/co-meta-test#> .
+
+<http://example.org/co-meta-test/domain-member-duplicate-position> a owl:Ontology ;
+    owl:imports <https://w3id.org/ontologies-ULL/CO-META> .
+
+t:gender a owl:NamedIndividual , CO-META:DecisionVariable ;
+    CO-META:hasShape CO-META:Scalar ;
+    CO-META:hasValueDomain [ a CO-META:ValueDomain ; CO-META:hasBaseType CO-META:Integers ;
+                             CO-META:hasMember [ a CO-META:DomainMember ; CO-META:hasIdentifier "A" ; CO-META:hasPosition 1 ] ,
+                                               [ a CO-META:DomainMember ; CO-META:hasIdentifier "B" ; CO-META:hasPosition 1 ] ] .

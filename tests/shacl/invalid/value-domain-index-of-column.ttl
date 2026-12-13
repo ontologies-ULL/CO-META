@@ -1,0 +1,14 @@
+# Expected: SHACL violation (ValueDomainShape).
+# An index numbers the records of a table or the values up to an input parameter, not a column.
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix CO-META: <https://w3id.org/ontologies-ULL/CO-META#> .
+@prefix t: <http://example.org/co-meta-test#> .
+
+<http://example.org/co-meta-test/value-domain-index-of-column> a owl:Ontology ;
+    owl:imports <https://w3id.org/ontologies-ULL/CO-META> .
+
+t:capacity a owl:NamedIndividual , CO-META:Column ; CO-META:hasIdentifier "Capacity" ; CO-META:hasPosition 1 .
+t:room a owl:NamedIndividual , CO-META:DecisionVariable ;
+    CO-META:hasShape CO-META:Scalar ;
+    CO-META:hasValueDomain [ a CO-META:ValueDomain ; CO-META:hasBaseType CO-META:Integers ;
+                             CO-META:isIndexOf t:capacity ] .

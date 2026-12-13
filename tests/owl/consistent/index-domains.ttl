@@ -1,0 +1,69 @@
+# Expected: consistent.
+# Enumerated domains: the room of each patient is an index of the table of rooms,
+# whose binding gives the key of each room; the age group is an ordinal index of
+# a number of groups given by a list of labels; the admission day an index of the
+# number of days, counted from 0 by the source; the gender, a nominal domain with
+# its own members.
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+@prefix CO-META: <https://w3id.org/ontologies-ULL/CO-META#> .
+@prefix t: <http://example.org/co-meta-test#> .
+
+<http://example.org/co-meta-test/index-domains> a owl:Ontology ;
+    owl:imports <https://w3id.org/ontologies-ULL/CO-META> .
+
+t:R a owl:NamedIndividual , CO-META:InputParameter ;
+    CO-META:hasIdentifier "R" ; CO-META:hasLatexSymbol "R" ; CO-META:hasShape CO-META:Scalar .
+t:A a owl:NamedIndividual , CO-META:InputParameter ;
+    CO-META:hasIdentifier "A" ; CO-META:hasLatexSymbol "A" ; CO-META:hasShape CO-META:Scalar .
+t:D a owl:NamedIndividual , CO-META:InputParameter ;
+    CO-META:hasIdentifier "D" ; CO-META:hasLatexSymbol "D" ; CO-META:hasShape CO-META:Scalar .
+
+t:rooms a owl:NamedIndividual , CO-META:ProblemData ;
+    CO-META:hasIdentifier "Rooms" ;
+    CO-META:hasShape [ a CO-META:TableShape ;
+                       CO-META:hasRowCount [ a CO-META:ParameterReference ; CO-META:refersTo t:R ] ;
+                       CO-META:hasColumn t:capacity ] .
+t:capacity a owl:NamedIndividual , CO-META:Column ;
+    CO-META:hasIdentifier "Capacity" ; CO-META:hasPosition 1 .
+
+t:patients a owl:NamedIndividual , CO-META:ProblemData ;
+    CO-META:hasIdentifier "Patients" ;
+    CO-META:hasShape [ a CO-META:TableShape ;
+                       CO-META:hasRowCount [ a CO-META:LiteralValue ; CO-META:hasLiteralValue 3 ] ;
+                       CO-META:hasColumn t:room , t:age , t:release , t:gender ] .
+t:room a owl:NamedIndividual , CO-META:Column ;
+    CO-META:hasIdentifier "FixedRoom" ; CO-META:hasPosition 1 ;
+    CO-META:hasValueDomain [ a CO-META:ValueDomain ; CO-META:hasBaseType CO-META:Integers ;
+                             CO-META:isIndexOf t:rooms ] .
+t:age a owl:NamedIndividual , CO-META:Column ;
+    CO-META:hasIdentifier "AgeGroup" ; CO-META:hasPosition 2 ;
+    CO-META:hasValueDomain [ a CO-META:ValueDomain ; CO-META:hasBaseType CO-META:Integers ;
+                             CO-META:isIndexOf t:A ; CO-META:isOrdered true ] .
+t:release a owl:NamedIndividual , CO-META:Column ;
+    CO-META:hasIdentifier "Release" ; CO-META:hasPosition 3 ;
+    CO-META:hasValueDomain [ a CO-META:ValueDomain ; CO-META:hasBaseType CO-META:Integers ;
+                             CO-META:isIndexOf t:D ; CO-META:isOrdered true ] .
+t:gender a owl:NamedIndividual , CO-META:Column ;
+    CO-META:hasIdentifier "Gender" ; CO-META:hasPosition 4 ;
+    CO-META:hasValueDomain [ a CO-META:ValueDomain ; CO-META:hasBaseType CO-META:Integers ;
+                             CO-META:hasMember [ a CO-META:DomainMember ; CO-META:hasIdentifier "A" ; CO-META:hasPosition 1 ] ,
+                                               [ a CO-META:DomainMember ; CO-META:hasIdentifier "B" ; CO-META:hasPosition 2 ] ] .
+
+t:rooms_binding a owl:NamedIndividual , CO-META:DataBinding ;
+    CO-META:bindsQuantity t:rooms ;
+    CO-META:hasSourceFormat CO-META:JsonFormat ;
+    CO-META:hasSourceLocation "instance.json"^^xsd:anyURI ;
+    CO-META:hasKeyField "/rooms/*/id" ;
+    CO-META:hasColumnMapping [ a CO-META:ColumnMapping ; CO-META:mapsColumn t:capacity ;
+                               CO-META:hasSourceField "/rooms/*/capacity" ] .
+t:A_binding a owl:NamedIndividual , CO-META:DataBinding ;
+    CO-META:bindsQuantity t:A ;
+    CO-META:hasSourceFormat CO-META:JsonFormat ;
+    CO-META:hasSourceLocation "instance.json#/age_groups"^^xsd:anyURI ;
+    CO-META:hasKeyField "" .
+t:D_binding a owl:NamedIndividual , CO-META:DataBinding ;
+    CO-META:bindsQuantity t:D ;
+    CO-META:hasSourceFormat CO-META:JsonFormat ;
+    CO-META:hasSourceLocation "instance.json#/days"^^xsd:anyURI ;
+    CO-META:hasIndexBase 0 .

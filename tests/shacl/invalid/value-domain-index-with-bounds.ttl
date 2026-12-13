@@ -1,0 +1,15 @@
+# Expected: SHACL violation (ValueDomainShape).
+# An enumerated domain cannot also have bounds.
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix CO-META: <https://w3id.org/ontologies-ULL/CO-META#> .
+@prefix t: <http://example.org/co-meta-test#> .
+
+<http://example.org/co-meta-test/value-domain-index-with-bounds> a owl:Ontology ;
+    owl:imports <https://w3id.org/ontologies-ULL/CO-META> .
+
+t:R a owl:NamedIndividual , CO-META:InputParameter ;
+    CO-META:hasIdentifier "R" ; CO-META:hasLatexSymbol "R" ; CO-META:hasShape CO-META:Scalar .
+t:room a owl:NamedIndividual , CO-META:DecisionVariable ;
+    CO-META:hasShape CO-META:Scalar ;
+    CO-META:hasValueDomain [ a CO-META:ValueDomain ; CO-META:hasBaseType CO-META:Integers ;
+                             CO-META:isIndexOf t:R ; CO-META:hasLowerBound CO-META:One ] .

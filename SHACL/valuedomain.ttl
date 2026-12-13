@@ -35,6 +35,76 @@ cm:ValueDomainShape
                         (?lowerProperty = cm:hasExclusiveLowerBound || ?upperProperty = cm:hasExclusiveUpperBound)))
             }
         """ ;
+    ] ;
+
+    # An enumerated domain (isIndexOf or hasMember) is one of integers without
+    # bounds, and its values come from a single place
+    sh:sparql [
+        a sh:SPARQLConstraint ;
+        sh:message "{$this} is enumerated, so it must be a domain of integers without bounds, and with either isIndexOf or hasMember." ;
+        sh:select """
+            PREFIX cm: <https://w3id.org/ontologies-ULL/CO-META#>
+            SELECT $this
+            WHERE {
+                $this cm:isIndexOf|cm:hasMember ?any .
+                {
+                    $this cm:hasBaseType ?base .
+                    FILTER (?base != cm:Integers)
+                } UNION {
+                    $this cm:hasLowerBound|cm:hasUpperBound|cm:hasExclusiveLowerBound|cm:hasExclusiveUpperBound ?bound .
+                } UNION {
+                    $this cm:isIndexOf ?datum ; cm:hasMember ?member .
+                }
+            }
+        """ ;
+    ] ;
+
+    # An index numbers the records of a table or the values up to an input parameter
+    sh:sparql [
+        a sh:SPARQLConstraint ;
+        sh:message "{$this} is an index of {?datum}, which is neither a table nor an input parameter." ;
+        sh:select """
+            PREFIX cm: <https://w3id.org/ontologies-ULL/CO-META#>
+            SELECT $this ?datum
+            WHERE {
+                $this cm:isIndexOf ?datum .
+                FILTER NOT EXISTS { ?datum a cm:InputParameter }
+                FILTER NOT EXISTS { ?datum a cm:TableData }
+                FILTER NOT EXISTS { ?datum cm:hasShape/a cm:TableShape }
+            }
+        """ ;
+    ] ;
+
+    # Two members of the same domain cannot share a position or a label
+    sh:sparql [
+        a sh:SPARQLConstraint ;
+        sh:message "Members {?first} and {?second} of {$this} share a position or a label." ;
+        sh:select """
+            PREFIX cm: <https://w3id.org/ontologies-ULL/CO-META#>
+            SELECT $this ?first ?second
+            WHERE {
+                $this cm:hasMember ?first , ?second .
+                FILTER (STR(?first) < STR(?second))
+                { ?first cm:hasPosition ?position . ?second cm:hasPosition ?position . }
+                UNION
+                { ?first cm:hasIdentifier ?label . ?second cm:hasIdentifier ?label . }
+            }
+        """ ;
+    ] .
+
+cm:DomainMemberShape
+    a sh:NodeShape ;
+    sh:targetClass cm:DomainMember ;
+    sh:property [
+        sh:path cm:hasIdentifier ;
+        sh:minCount 1 ;
+        sh:message "A member of a domain must state its label (hasIdentifier)." ;
+    ] ;
+    sh:property [
+        sh:path cm:hasPosition ;
+        sh:minCount 1 ;
+        sh:minInclusive 1 ;
+        sh:message "A member of a domain must state its position, from 1." ;
     ] .
 
 cm:LiteralValueShape
