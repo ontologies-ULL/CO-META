@@ -8760,11 +8760,11 @@
   "@id" : "https://w3id.org/ontologies-ULL/CO-META#hasSourceField",
   "@type" : [ "http://www.w3.org/2002/07/owl#DatatypeProperty", "http://www.w3.org/2002/07/owl#FunctionalProperty" ],
   "http://www.w3.org/2000/01/rdf-schema#comment" : [ {
-    "@language" : "en",
-    "@value" : "Name of the field of the source that holds the values of the column (e.g. the header of a CSV column)."
-  }, {
     "@language" : "es",
-    "@value" : "Nombre del campo del origen que contiene los valores de la columna (p. ej. la cabecera de una columna CSV)."
+    "@value" : "Campo del origen que contiene los valores de la columna: la cabecera de una columna CSV o, en un fichero JSON, un JSON Pointer dentro del valor de la ligadura que lleva a una lista (p. ej., /patients/*/age)."
+  }, {
+    "@language" : "en",
+    "@value" : "Field of the source that holds the values of the column: the header of a CSV column or, in a JSON file, a JSON Pointer into the value of the binding that leads to a list (e.g. /patients/*/age)."
   } ],
   "http://www.w3.org/2000/01/rdf-schema#domain" : [ {
     "@id" : "https://w3id.org/ontologies-ULL/CO-META#ColumnMapping"
@@ -8807,10 +8807,10 @@
   "@type" : [ "http://www.w3.org/2002/07/owl#DatatypeProperty", "http://www.w3.org/2002/07/owl#FunctionalProperty" ],
   "http://www.w3.org/2000/01/rdf-schema#comment" : [ {
     "@language" : "en",
-    "@value" : "Location of the source file, absolute or relative to the document that states it."
+    "@value" : "Location of the source file, absolute or relative to the document that states it. In a JSON file, the fragment is a JSON Pointer (RFC 6901) to the value, in which a * segment walks every element of a list (/patients/*/age is the age of each patient), like the [*] of JSONPath; without a fragment, the value is the whole file."
   }, {
     "@language" : "es",
-    "@value" : "Ubicación del fichero de origen, absoluta o relativa al documento que la indica."
+    "@value" : "Ubicación del fichero de origen, absoluta o relativa al documento que la indica. En un fichero JSON, el fragmento es un JSON Pointer (RFC 6901) al valor, en el que un segmento * recorre cada elemento de una lista (/patients/*/age es la edad de cada paciente), como el [*] de JSONPath; sin fragmento, el valor es el fichero entero."
   } ],
   "http://www.w3.org/2000/01/rdf-schema#domain" : [ {
     "@id" : "https://w3id.org/ontologies-ULL/CO-META#DataBinding"

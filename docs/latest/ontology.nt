@@ -999,8 +999,8 @@ _:genid42 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2
 <https://w3id.org/ontologies-ULL/CO-META#hasSourceField> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#FunctionalProperty> .
 <https://w3id.org/ontologies-ULL/CO-META#hasSourceField> <http://www.w3.org/2000/01/rdf-schema#domain> <https://w3id.org/ontologies-ULL/CO-META#ColumnMapping> .
 <https://w3id.org/ontologies-ULL/CO-META#hasSourceField> <http://www.w3.org/2000/01/rdf-schema#range> <http://www.w3.org/2001/XMLSchema#string> .
-<https://w3id.org/ontologies-ULL/CO-META#hasSourceField> <http://www.w3.org/2000/01/rdf-schema#comment> "Name of the field of the source that holds the values of the column (e.g. the header of a CSV column)."@en .
-<https://w3id.org/ontologies-ULL/CO-META#hasSourceField> <http://www.w3.org/2000/01/rdf-schema#comment> "Nombre del campo del origen que contiene los valores de la columna (p. ej. la cabecera de una columna CSV)."@es .
+<https://w3id.org/ontologies-ULL/CO-META#hasSourceField> <http://www.w3.org/2000/01/rdf-schema#comment> "Campo del origen que contiene los valores de la columna: la cabecera de una columna CSV o, en un fichero JSON, un JSON Pointer dentro del valor de la ligadura que lleva a una lista (p. ej., /patients/*/age)."@es .
+<https://w3id.org/ontologies-ULL/CO-META#hasSourceField> <http://www.w3.org/2000/01/rdf-schema#comment> "Field of the source that holds the values of the column: the header of a CSV column or, in a JSON file, a JSON Pointer into the value of the binding that leads to a list (e.g. /patients/*/age)."@en .
 <https://w3id.org/ontologies-ULL/CO-META#hasSourceField> <http://www.w3.org/2000/01/rdf-schema#label> "has source field"@en .
 <https://w3id.org/ontologies-ULL/CO-META#hasSourceField> <http://www.w3.org/2000/01/rdf-schema#label> "tiene campo de origen"@es .
 # 
@@ -1009,8 +1009,8 @@ _:genid42 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2
 <https://w3id.org/ontologies-ULL/CO-META#hasSourceLocation> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#FunctionalProperty> .
 <https://w3id.org/ontologies-ULL/CO-META#hasSourceLocation> <http://www.w3.org/2000/01/rdf-schema#domain> <https://w3id.org/ontologies-ULL/CO-META#DataBinding> .
 <https://w3id.org/ontologies-ULL/CO-META#hasSourceLocation> <http://www.w3.org/2000/01/rdf-schema#range> <http://www.w3.org/2001/XMLSchema#anyURI> .
-<https://w3id.org/ontologies-ULL/CO-META#hasSourceLocation> <http://www.w3.org/2000/01/rdf-schema#comment> "Location of the source file, absolute or relative to the document that states it."@en .
-<https://w3id.org/ontologies-ULL/CO-META#hasSourceLocation> <http://www.w3.org/2000/01/rdf-schema#comment> "Ubicación del fichero de origen, absoluta o relativa al documento que la indica."@es .
+<https://w3id.org/ontologies-ULL/CO-META#hasSourceLocation> <http://www.w3.org/2000/01/rdf-schema#comment> "Location of the source file, absolute or relative to the document that states it. In a JSON file, the fragment is a JSON Pointer (RFC 6901) to the value, in which a * segment walks every element of a list (/patients/*/age is the age of each patient), like the [*] of JSONPath; without a fragment, the value is the whole file."@en .
+<https://w3id.org/ontologies-ULL/CO-META#hasSourceLocation> <http://www.w3.org/2000/01/rdf-schema#comment> "Ubicación del fichero de origen, absoluta o relativa al documento que la indica. En un fichero JSON, el fragmento es un JSON Pointer (RFC 6901) al valor, en el que un segmento * recorre cada elemento de una lista (/patients/*/age es la edad de cada paciente), como el [*] de JSONPath; sin fragmento, el valor es el fichero entero."@es .
 <https://w3id.org/ontologies-ULL/CO-META#hasSourceLocation> <http://www.w3.org/2000/01/rdf-schema#label> "has source location"@en .
 <https://w3id.org/ontologies-ULL/CO-META#hasSourceLocation> <http://www.w3.org/2000/01/rdf-schema#label> "tiene ubicación de origen"@es .
 # 
