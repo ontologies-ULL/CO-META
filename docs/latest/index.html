@@ -17,7 +17,7 @@
 
 
 <!-- SCHEMA.ORG METADATA -->
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","url":"https://w3id.org/ontologies-ULL/CO-META","image":"http://vowl.visualdataweb.org/webvowl/#iri=https://w3id.org/ontologies-ULL/CO-META","name":"https://w3id.org/ontologies-ULL/CO-META", "headline":"This ontology provides a structured framework for the interoperability of data sources and applications in the context of combinatorial optimization metaheuristics.", "dateReleased":"Sun Dec 13 21:15:54 UTC 2026", "license":"http://creativecommons.org/licenses/by-nc-sa/4.0/", "author":[{"@type":"Person","name":"Eduardo Segredo (https://orcid.org/0000-0002-4085-4356)"},{"@type":"Person","name":"Gara Miranda Valladares (http://orcid.org/0000-0002-2181-0067)"},{"@type":"Person","name":"Iván Castilla Rodríguez (http://orcid.org/0000-0003-3933-2582)"},{"@type":"Person","name":"Miguel Luna García (http://orcid.org/0009-0006-6611-4360)"}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","url":"https://w3id.org/ontologies-ULL/CO-META","image":"http://vowl.visualdataweb.org/webvowl/#iri=https://w3id.org/ontologies-ULL/CO-META","name":"https://w3id.org/ontologies-ULL/CO-META", "headline":"This ontology provides a structured framework for the interoperability of data sources and applications in the context of combinatorial optimization metaheuristics.", "dateReleased":"Sun Dec 13 21:40:10 UTC 2026", "license":"http://creativecommons.org/licenses/by-nc-sa/4.0/", "author":[{"@type":"Person","name":"Eduardo Segredo (https://orcid.org/0000-0002-4085-4356)"},{"@type":"Person","name":"Gara Miranda Valladares (http://orcid.org/0000-0002-2181-0067)"},{"@type":"Person","name":"Iván Castilla Rodríguez (http://orcid.org/0000-0003-3933-2582)"},{"@type":"Person","name":"Miguel Luna García (http://orcid.org/0009-0006-6611-4360)"}]}</script>
 
 <script src="resources/jquery.js"></script> 
 <script src="resources/marked.min.js"></script> 
@@ -930,6 +930,10 @@ This ontology has the following classes and properties.</span>
    <li>
       <a href="#hasValueDomain"
          title="https://w3id.org/ontologies-ULL/CO-META#hasValueDomain">has value domain</a>
+   </li>
+   <li>
+      <a href="#hasValueShape"
+         title="https://w3id.org/ontologies-ULL/CO-META#hasValueShape">has value shape</a>
    </li>
    <li>
       <a href="#hasWeight"
@@ -1890,7 +1894,7 @@ This section provides details for each class and property defined by CO-META.
     is in domain of
    </dt>
    <dd>
-    <a href="#hasPosition" title="https://w3id.org/ontologies-ULL/CO-META#hasPosition">has position</a> <sup class="type-dp" title="data property">dp</sup>, <a href="#hasValueDomain" title="https://w3id.org/ontologies-ULL/CO-META#hasValueDomain">has value domain</a> <sup class="type-op" title="object property">op</sup>
+    <a href="#hasPosition" title="https://w3id.org/ontologies-ULL/CO-META#hasPosition">has position</a> <sup class="type-dp" title="data property">dp</sup>, <a href="#hasValueDomain" title="https://w3id.org/ontologies-ULL/CO-META#hasValueDomain">has value domain</a> <sup class="type-op" title="object property">op</sup>, <a href="#hasValueShape" title="https://w3id.org/ontologies-ULL/CO-META#hasValueShape">has value shape</a> <sup class="type-op" title="object property">op</sup>
    </dd>
    <dt>
     is in range of
@@ -4350,6 +4354,12 @@ This section provides details for each class and property defined by CO-META.
    <dd>
     <a href="http://qudt.org/schema/qudt/Set" target="_blank" title="http://qudt.org/schema/qudt/Set">Set</a> <sup class="type-c" title="class">c</sup>
    </dd>
+   <dt>
+    is in range of
+   </dt>
+   <dd>
+    <a href="#hasValueShape" title="https://w3id.org/ontologies-ULL/CO-META#hasValueShape">has value shape</a> <sup class="type-op" title="object property">op</sup>
+   </dd>
   </dl>
  </div>
  <div class="entity" id="SetVariable">
@@ -5010,6 +5020,7 @@ This section provides details for each class and property defined by CO-META.
   <li><a href="#hasType" title="https://w3id.org/ontologies-ULL/CO-META#hasType">has type</a></li>
   <li><a href="#hasUpperBound" title="https://w3id.org/ontologies-ULL/CO-META#hasUpperBound">has upper bound</a></li>
   <li><a href="#hasValueDomain" title="https://w3id.org/ontologies-ULL/CO-META#hasValueDomain">has value domain</a></li>
+  <li><a href="#hasValueShape" title="https://w3id.org/ontologies-ULL/CO-META#hasValueShape">has value shape</a></li>
   <li><a href="#hasWeight" title="https://w3id.org/ontologies-ULL/CO-META#hasWeight">has weight</a></li>
   <li><a href="#isConnectedTo" title="https://w3id.org/ontologies-ULL/CO-META#isConnectedTo"> <span>is Connected To</span> </a></li>
   <li><a href="#isIndexOf" title="https://w3id.org/ontologies-ULL/CO-META#isIndexOf">is index of</a></li>
@@ -6274,6 +6285,30 @@ This section provides details for each class and property defined by CO-META.
     </dt>
     <dd>
      <a href="#ValueDomain" title="https://w3id.org/ontologies-ULL/CO-META#ValueDomain">Value Domain</a> <sup class="type-c" title="class">c</sup>
+    </dd>
+   </dl>
+  </div>
+ </div>
+ <div class="entity" id="hasValueShape">
+  <h3>has value shape<sup class="type-op" title="object property">op</sup> <span class="backlink"> back to <a href="#toc">ToC</a> or <a href="#objectproperties">Object Property ToC</a> </span></h3>
+  <p><strong>IRI:</strong> https://w3id.org/ontologies-ULL/CO-META#hasValueShape</p>
+  <div class="comment">
+   <span class="markdown">Shape of the value of each record of a column when it is not a single value but a set, whose members belong to the value domain of the column (e.g. the rooms incompatible with each patient, a set of indices of the table of rooms). The column is then an array of sets, like array[P] of set of R in MiniZinc (Nethercote et al., 2007); a formula uses it as r \in I_p, \sum_{r \in I_p} or |I_p|. The sets have no fixed size, so the shape states none.</span>
+  </div>
+  <div class="description">
+   <p><strong>has characteristics: </strong> functional</p>
+   <dl>
+    <dt>
+     has domain
+    </dt>
+    <dd>
+     <a href="#Column" title="https://w3id.org/ontologies-ULL/CO-META#Column">Column</a> <sup class="type-c" title="class">c</sup>
+    </dd>
+    <dt>
+     has range
+    </dt>
+    <dd>
+     <a href="#SetShape" title="https://w3id.org/ontologies-ULL/CO-META#SetShape">Set Shape</a> <sup class="type-c" title="class">c</sup>
     </dd>
    </dl>
   </div>

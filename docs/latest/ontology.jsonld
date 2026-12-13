@@ -9115,6 +9115,29 @@
     "@id" : "http://www.w3.org/2001/XMLSchema#string"
   } ]
 }, {
+  "@id" : "https://w3id.org/ontologies-ULL/CO-META#hasValueShape",
+  "@type" : [ "http://www.w3.org/2002/07/owl#ObjectProperty", "http://www.w3.org/2002/07/owl#FunctionalProperty" ],
+  "http://www.w3.org/2000/01/rdf-schema#comment" : [ {
+    "@language" : "es",
+    "@value" : "Forma del valor de cada registro de una columna cuando no es un valor sino un conjunto, cuyos miembros pertenecen al dominio de valores de la columna (p. ej., las habitaciones incompatibles con cada paciente, un conjunto de índices de la tabla de habitaciones). La columna es entonces un array de conjuntos, como array[P] of set of R en MiniZinc (Nethercote et al., 2007); una fórmula la usa como r \\in I_p, \\sum_{r \\in I_p} o |I_p|. Los conjuntos no tienen un tamaño fijo, así que la forma no lo indica."
+  }, {
+    "@language" : "en",
+    "@value" : "Shape of the value of each record of a column when it is not a single value but a set, whose members belong to the value domain of the column (e.g. the rooms incompatible with each patient, a set of indices of the table of rooms). The column is then an array of sets, like array[P] of set of R in MiniZinc (Nethercote et al., 2007); a formula uses it as r \\in I_p, \\sum_{r \\in I_p} or |I_p|. The sets have no fixed size, so the shape states none."
+  } ],
+  "http://www.w3.org/2000/01/rdf-schema#domain" : [ {
+    "@id" : "https://w3id.org/ontologies-ULL/CO-META#Column"
+  } ],
+  "http://www.w3.org/2000/01/rdf-schema#label" : [ {
+    "@language" : "en",
+    "@value" : "has value shape"
+  }, {
+    "@language" : "es",
+    "@value" : "tiene forma del valor"
+  } ],
+  "http://www.w3.org/2000/01/rdf-schema#range" : [ {
+    "@id" : "https://w3id.org/ontologies-ULL/CO-META#SetShape"
+  } ]
+}, {
   "@id" : "https://w3id.org/ontologies-ULL/CO-META#hasVariableValues",
   "@type" : [ "http://www.w3.org/2002/07/owl#DatatypeProperty", "http://www.w3.org/2002/07/owl#FunctionalProperty" ],
   "http://www.w3.org/2000/01/rdf-schema#comment" : [ {
