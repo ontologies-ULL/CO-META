@@ -45,15 +45,55 @@ cm:KnownSolutionShape
 cm:DataBindingShape
     a sh:NodeShape ;
     sh:targetClass cm:DataBinding ;
-    sh:property [
-        sh:path cm:bindsQuantity ;
-        sh:minCount 1 ;
-        sh:message "A data binding must state the problem datum it binds." ;
+    # A whole binds the datum and its parts give the source
+    sh:sparql [
+        a sh:SPARQLConstraint ;
+        sh:message "A data binding must state the problem datum it binds, unless it is a part of another." ;
+        sh:select """
+            PREFIX cm: <https://w3id.org/ontologies-ULL/CO-META#>
+            SELECT $this
+            WHERE {
+                $this a cm:DataBinding .
+                FILTER NOT EXISTS { $this cm:bindsQuantity ?datum }
+                FILTER NOT EXISTS { ?whole cm:hasPart $this }
+            }
+        """ ;
     ] ;
-    sh:property [
-        sh:path cm:hasSourceFormat ;
-        sh:minCount 1 ;
-        sh:message "A data binding must state the format of its source." ;
+    sh:sparql [
+        a sh:SPARQLConstraint ;
+        sh:message "A data binding must state the format of its source, unless it has parts." ;
+        sh:select """
+            PREFIX cm: <https://w3id.org/ontologies-ULL/CO-META#>
+            SELECT $this
+            WHERE {
+                $this a cm:DataBinding .
+                FILTER NOT EXISTS { $this cm:hasSourceFormat ?format }
+                FILTER NOT EXISTS { $this cm:hasPart ?part }
+            }
+        """ ;
+    ] ;
+    sh:sparql [
+        a sh:SPARQLConstraint ;
+        sh:message "Each part of {$this} must state its position, distinct from that of the others, and must neither bind a datum nor have parts of its own." ;
+        sh:select """
+            PREFIX cm: <https://w3id.org/ontologies-ULL/CO-META#>
+            SELECT $this
+            WHERE {
+                $this cm:hasPart ?part .
+                {
+                    FILTER NOT EXISTS { ?part cm:hasPosition ?position }
+                } UNION {
+                    ?part cm:bindsQuantity ?datum .
+                } UNION {
+                    ?part cm:hasPart ?inner .
+                } UNION {
+                    $this cm:hasPart ?other .
+                    FILTER (?other != ?part)
+                    ?part cm:hasPosition ?position .
+                    ?other cm:hasPosition ?position .
+                }
+            }
+        """ ;
     ] ;
 
     # An inline binding needs its value, and a file binding its location
@@ -84,8 +124,8 @@ cm:ColumnMappingShape
         sh:minCount 1 ;
         sh:message "A column mapping must state the column it maps." ;
     ] ;
-    sh:property [
-        sh:path cm:hasSourceField ;
-        sh:minCount 1 ;
-        sh:message "A column mapping must state the field of the source." ;
-    ] .
+    sh:or (
+        [ sh:path cm:hasSourceField ; sh:minCount 1 ]
+        [ sh:path cm:hasFieldDefault ; sh:minCount 1 ]
+    ) ;
+    sh:message "A column mapping must state the field of the source or a default value." .

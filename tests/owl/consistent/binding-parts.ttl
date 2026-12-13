@@ -1,0 +1,54 @@
+# Expected: consistent.
+# Data transformations: the patients come from two parts of one binding, the
+# patients and the occupants of an instance file, one after the other; the due
+# day takes the horizon when the field is missing, and the mandatory flag is a
+# constant column; the matrix of costs pads its shorter rows with zeros.
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+@prefix CO-META: <https://w3id.org/ontologies-ULL/CO-META#> .
+@prefix t: <http://example.org/co-meta-test#> .
+
+<http://example.org/co-meta-test/binding-parts> a owl:Ontology ;
+    owl:imports <https://w3id.org/ontologies-ULL/CO-META> .
+
+t:D a owl:NamedIndividual , CO-META:InputParameter ;
+    CO-META:hasIdentifier "D" ; CO-META:hasLatexSymbol "D" ; CO-META:hasShape CO-META:Scalar .
+
+t:patients a owl:NamedIndividual , CO-META:ProblemData ;
+    CO-META:hasIdentifier "Patients" ;
+    CO-META:hasShape [ a CO-META:TableShape ;
+                       CO-META:hasRowCount [ a CO-META:LiteralValue ; CO-META:hasLiteralValue 3 ] ;
+                       CO-META:hasColumn t:due , t:mandatory ] .
+t:due a owl:NamedIndividual , CO-META:Column ;
+    CO-META:hasIdentifier "Due" ; CO-META:hasPosition 1 .
+t:mandatory a owl:NamedIndividual , CO-META:Column ;
+    CO-META:hasIdentifier "Mandatory" ; CO-META:hasPosition 2 .
+
+t:costs a owl:NamedIndividual , CO-META:ProblemData ;
+    CO-META:hasIdentifier "C" ; CO-META:hasLatexSymbol "C" ;
+    CO-META:hasShape [ a CO-META:MatrixShape ;
+                       CO-META:hasRowCount [ a CO-META:LiteralValue ; CO-META:hasLiteralValue 2 ] ;
+                       CO-META:hasColumnCount [ a CO-META:LiteralValue ; CO-META:hasLiteralValue 3 ] ] .
+
+t:patients_binding a owl:NamedIndividual , CO-META:DataBinding ;
+    CO-META:bindsQuantity t:patients ;
+    CO-META:hasColumnMapping [ a CO-META:ColumnMapping ; CO-META:mapsColumn t:due ;
+                               CO-META:hasSourceField "/*/due" ;
+                               CO-META:hasFieldDefault [ a CO-META:ParameterReference ; CO-META:refersTo t:D ] ] ,
+                             [ a CO-META:ColumnMapping ; CO-META:mapsColumn t:mandatory ;
+                               CO-META:hasFieldDefault [ a CO-META:LiteralValue ; CO-META:hasLiteralValue 1 ] ] ;
+    CO-META:hasPart t:patients_part , t:occupants_part .
+t:patients_part a owl:NamedIndividual , CO-META:DataBinding ;
+    CO-META:hasPosition 1 ;
+    CO-META:hasSourceFormat CO-META:JsonFormat ;
+    CO-META:hasSourceLocation "instance.json#/patients"^^xsd:anyURI .
+t:occupants_part a owl:NamedIndividual , CO-META:DataBinding ;
+    CO-META:hasPosition 2 ;
+    CO-META:hasSourceFormat CO-META:JsonFormat ;
+    CO-META:hasSourceLocation "instance.json#/occupants"^^xsd:anyURI .
+
+t:costs_binding a owl:NamedIndividual , CO-META:DataBinding ;
+    CO-META:bindsQuantity t:costs ;
+    CO-META:hasSourceFormat CO-META:InlineFormat ;
+    CO-META:hasInlineValue "[[1, 2, 3], [4]]" ;
+    CO-META:hasPaddingValue 0e0 .
