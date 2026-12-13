@@ -1,0 +1,13 @@
+# Expected: SHACL violation (SetValuedColumnShape).
+# The members of the sets of a column are integers.
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix CO-META: <https://w3id.org/ontologies-ULL/CO-META#> .
+@prefix t: <http://example.org/co-meta-test#> .
+
+<http://example.org/co-meta-test/set-valued-column-of-reals> a owl:Ontology ;
+    owl:imports <https://w3id.org/ontologies-ULL/CO-META> .
+
+t:times a owl:NamedIndividual , CO-META:Column ;
+    CO-META:hasIdentifier "Times" ; CO-META:hasPosition 1 ;
+    CO-META:hasValueShape [ a CO-META:SetShape ; CO-META:isOrdered false ; CO-META:isDistinct true ] ;
+    CO-META:hasValueDomain CO-META:NonNegativeReals .

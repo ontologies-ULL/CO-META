@@ -112,3 +112,21 @@ cm:CompositeShapeShape
         sh:minCount 2 ;
         sh:message "A composite shape must combine at least two shapes." ;
     ] .
+
+# The members of the set of each record of a column are integers: the
+# positions of the members of an enumerated domain, or plain integers
+cm:SetValuedColumnShape
+    a sh:NodeShape ;
+    sh:targetSubjectsOf cm:hasValueShape ;
+    sh:sparql [
+        a sh:SPARQLConstraint ;
+        sh:message "The sets of {$this} must have a value domain of integers." ;
+        sh:select """
+            PREFIX cm: <https://w3id.org/ontologies-ULL/CO-META#>
+            SELECT $this
+            WHERE {
+                $this cm:hasValueShape ?shape .
+                FILTER NOT EXISTS { $this cm:hasValueDomain/cm:hasBaseType cm:Integers }
+            }
+        """ ;
+    ] .

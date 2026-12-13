@@ -3,7 +3,7 @@
 # whose binding gives the key of each room; the age group is an ordinal index of
 # a number of groups given by a list of labels; the admission day an index of the
 # number of days, counted from 0 by the source; the gender, a nominal domain with
-# its own members.
+# its own members; the incompatible rooms, a set of rooms per patient.
 @prefix owl: <http://www.w3.org/2002/07/owl#> .
 @prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
 @prefix CO-META: <https://w3id.org/ontologies-ULL/CO-META#> .
@@ -31,7 +31,7 @@ t:patients a owl:NamedIndividual , CO-META:ProblemData ;
     CO-META:hasIdentifier "Patients" ;
     CO-META:hasShape [ a CO-META:TableShape ;
                        CO-META:hasRowCount [ a CO-META:LiteralValue ; CO-META:hasLiteralValue 3 ] ;
-                       CO-META:hasColumn t:room , t:age , t:release , t:gender ] .
+                       CO-META:hasColumn t:room , t:age , t:release , t:gender , t:incompatible ] .
 t:room a owl:NamedIndividual , CO-META:Column ;
     CO-META:hasIdentifier "FixedRoom" ; CO-META:hasPosition 1 ;
     CO-META:hasValueDomain [ a CO-META:ValueDomain ; CO-META:hasBaseType CO-META:Integers ;
@@ -49,6 +49,12 @@ t:gender a owl:NamedIndividual , CO-META:Column ;
     CO-META:hasValueDomain [ a CO-META:ValueDomain ; CO-META:hasBaseType CO-META:Integers ;
                              CO-META:hasMember [ a CO-META:DomainMember ; CO-META:hasIdentifier "A" ; CO-META:hasPosition 1 ] ,
                                                [ a CO-META:DomainMember ; CO-META:hasIdentifier "B" ; CO-META:hasPosition 2 ] ] .
+
+t:incompatible a owl:NamedIndividual , CO-META:Column ;
+    CO-META:hasIdentifier "IncompatibleRooms" ; CO-META:hasPosition 5 ;
+    CO-META:hasValueShape [ a CO-META:SetShape ; CO-META:isOrdered false ; CO-META:isDistinct true ] ;
+    CO-META:hasValueDomain [ a CO-META:ValueDomain ; CO-META:hasBaseType CO-META:Integers ;
+                             CO-META:isIndexOf t:rooms ] .
 
 t:rooms_binding a owl:NamedIndividual , CO-META:DataBinding ;
     CO-META:bindsQuantity t:rooms ;
