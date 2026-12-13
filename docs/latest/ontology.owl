@@ -479,6 +479,21 @@
     
 
 
+    <!-- https://w3id.org/ontologies-ULL/CO-META#hasMember -->
+
+
+    <owl:ObjectProperty rdf:about="https://w3id.org/ontologies-ULL/CO-META#hasMember">
+        <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#InverseFunctionalProperty"/>
+        <rdfs:domain rdf:resource="https://w3id.org/ontologies-ULL/CO-META#ValueDomain"/>
+        <rdfs:range rdf:resource="https://w3id.org/ontologies-ULL/CO-META#DomainMember"/>
+        <rdfs:comment xml:lang="en">Member of an enumerated integer value domain, whose values are the positions of its members (1, 2, ...). It is an enum of MiniZinc (Nethercote et al., 2007) declared in the problem. With isOrdered, the order of the members is meaningful (ordinal); without it, only their equality is (nominal).</rdfs:comment>
+        <rdfs:comment xml:lang="es">Miembro de un dominio de enteros enumerado, cuyos valores son las posiciones de sus miembros (1, 2, ...). Es un enum de MiniZinc (Nethercote et al., 2007) declarado en el problema. Con isOrdered, el orden de los miembros tiene sentido (ordinal); sin él, solo su igualdad (nominal).</rdfs:comment>
+        <rdfs:label xml:lang="en">has member</rdfs:label>
+        <rdfs:label xml:lang="es">tiene miembro</rdfs:label>
+    </owl:ObjectProperty>
+    
+
+
     <!-- https://w3id.org/ontologies-ULL/CO-META#hasObjective -->
 
 
@@ -858,6 +873,21 @@
 
 
     <owl:ObjectProperty rdf:about="https://w3id.org/ontologies-ULL/CO-META#isConstraintOf"/>
+    
+
+
+    <!-- https://w3id.org/ontologies-ULL/CO-META#isIndexOf -->
+
+
+    <owl:ObjectProperty rdf:about="https://w3id.org/ontologies-ULL/CO-META#isIndexOf">
+        <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
+        <rdfs:domain rdf:resource="https://w3id.org/ontologies-ULL/CO-META#ValueDomain"/>
+        <rdfs:range rdf:resource="https://w3id.org/ontologies-ULL/CO-META#ProblemData"/>
+        <rdfs:comment xml:lang="es">Dato cuyos miembros numeran los valores de un dominio de enteros: los registros de una tabla (de 1 a su número de registros) o los valores de 1 a un parámetro de entrada (p. ej., la habitación de cada paciente es un índice de la tabla de habitaciones, y el día de ingreso un índice del número de días). El enlace de ese dato dice cómo escribe una fuente sus miembros (hasKeyField, hasIndexBase). Es el conjunto de índices de AMPL (Fourer et al., 2003) y un enum de MiniZinc cuyos miembros salen de los datos (Nethercote et al., 2007). Con isOrdered, el orden de los miembros tiene sentido (ordinal); sin él, solo su igualdad (nominal).</rdfs:comment>
+        <rdfs:comment xml:lang="en">Datum whose members the values of an integer value domain number: the records of a table (from 1 to its number of records) or the values from 1 to an input parameter (e.g. the room of each patient is an index of the table of rooms, and the admission day an index of the number of days). The binding of that datum states how a source writes its members (hasKeyField, hasIndexBase). It is the index set of AMPL (Fourer et al., 2003), and an enum of MiniZinc whose members come from the data (Nethercote et al., 2007). With isOrdered, the order of the members is meaningful (ordinal); without it, only their equality is (nominal).</rdfs:comment>
+        <rdfs:label xml:lang="es">es índice de</rdfs:label>
+        <rdfs:label xml:lang="en">is index of</rdfs:label>
+    </owl:ObjectProperty>
     
 
 
@@ -1267,12 +1297,34 @@
 
     <owl:DatatypeProperty rdf:about="https://w3id.org/ontologies-ULL/CO-META#hasIdentifier">
         <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
-        <rdfs:domain rdf:resource="https://w3id.org/ontologies-ULL/CO-META#ProblemQuantity"/>
+        <rdfs:domain>
+            <owl:Class>
+                <owl:unionOf rdf:parseType="Collection">
+                    <rdf:Description rdf:about="https://w3id.org/ontologies-ULL/CO-META#DomainMember"/>
+                    <rdf:Description rdf:about="https://w3id.org/ontologies-ULL/CO-META#ProblemQuantity"/>
+                </owl:unionOf>
+            </owl:Class>
+        </rdfs:domain>
         <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
-        <rdfs:comment xml:lang="en">Name that identifies a quantity unambiguously within the problem formulation.</rdfs:comment>
-        <rdfs:comment xml:lang="es">Nombre que identifica de forma unívoca una magnitud dentro de la formulación del problema.</rdfs:comment>
+        <rdfs:comment xml:lang="en">Name that identifies a quantity unambiguously within the problem formulation, or the label of a member of an enumerated domain.</rdfs:comment>
+        <rdfs:comment xml:lang="es">Nombre que identifica de forma unívoca una magnitud dentro de la formulación del problema, o la etiqueta de un miembro de un dominio enumerado.</rdfs:comment>
         <rdfs:label xml:lang="en">has identifier</rdfs:label>
         <rdfs:label xml:lang="es">tiene identificador</rdfs:label>
+    </owl:DatatypeProperty>
+    
+
+
+    <!-- https://w3id.org/ontologies-ULL/CO-META#hasIndexBase -->
+
+
+    <owl:DatatypeProperty rdf:about="https://w3id.org/ontologies-ULL/CO-META#hasIndexBase">
+        <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
+        <rdfs:domain rdf:resource="https://w3id.org/ontologies-ULL/CO-META#DataBinding"/>
+        <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#integer"/>
+        <rdfs:comment xml:lang="en">Number with which the source writes the first member of the bound datum, when it refers to its members by number: 1 by default, 0 when it counts from zero. The values of a domain that is an index of the datum (isIndexOf) are shifted accordingly.</rdfs:comment>
+        <rdfs:comment xml:lang="es">Número con el que la fuente escribe el primer miembro del dato enlazado, cuando se refiere a sus miembros por número: 1 por defecto, 0 cuando cuenta desde cero. Los valores de un dominio que es índice del dato (isIndexOf) se desplazan en consecuencia.</rdfs:comment>
+        <rdfs:label xml:lang="en">has index base</rdfs:label>
+        <rdfs:label xml:lang="es">tiene base de índices</rdfs:label>
     </owl:DatatypeProperty>
     
 
@@ -1314,6 +1366,21 @@
         <rdfs:comment xml:lang="es">Número de iteraciones del bucle más externo de la metaheurística en la repetición.</rdfs:comment>
         <rdfs:label xml:lang="en">has iteration count</rdfs:label>
         <rdfs:label xml:lang="es">tiene número de iteraciones</rdfs:label>
+    </owl:DatatypeProperty>
+    
+
+
+    <!-- https://w3id.org/ontologies-ULL/CO-META#hasKeyField -->
+
+
+    <owl:DatatypeProperty rdf:about="https://w3id.org/ontologies-ULL/CO-META#hasKeyField">
+        <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
+        <rdfs:domain rdf:resource="https://w3id.org/ontologies-ULL/CO-META#DataBinding"/>
+        <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+        <rdfs:comment xml:lang="es">Campo de la fuente con la etiqueta de cada miembro del dato enlazado, para que los valores de un dominio que es índice del dato (isIndexOf) puedan referirse a sus miembros por etiqueta, como una clave ajena (la condición de join de RML; Dimou et al., 2014). En una tabla, el campo de cada registro: la cabecera de una columna CSV o, en JSON, un JSON Pointer dentro del valor del enlace (p. ej., /rooms/*/id). En un parámetro de entrada, un JSON Pointer dentro del valor del enlace que lleva a una lista de etiquetas (vacío para el propio valor), y el parámetro es el número de etiquetas. Las etiquetas deben ser distintas.</rdfs:comment>
+        <rdfs:comment xml:lang="en">Field of the source with the label of each member of the bound datum, so that the values of a domain that is an index of the datum (isIndexOf) can refer to its members by label, like a foreign key (the join condition of RML; Dimou et al., 2014). For a table, the field of each record: the header of a CSV column or, in JSON, a JSON Pointer into the value of the binding (e.g. /rooms/*/id). For an input parameter, a JSON Pointer into the value of the binding that leads to a list of labels (empty for the value itself), and the parameter is the number of labels. The labels must be distinct.</rdfs:comment>
+        <rdfs:label xml:lang="en">has key field</rdfs:label>
+        <rdfs:label xml:lang="es">tiene campo clave</rdfs:label>
     </owl:DatatypeProperty>
     
 
@@ -1412,10 +1479,17 @@
 
     <owl:DatatypeProperty rdf:about="https://w3id.org/ontologies-ULL/CO-META#hasPosition">
         <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
-        <rdfs:domain rdf:resource="https://w3id.org/ontologies-ULL/CO-META#Column"/>
+        <rdfs:domain>
+            <owl:Class>
+                <owl:unionOf rdf:parseType="Collection">
+                    <rdf:Description rdf:about="https://w3id.org/ontologies-ULL/CO-META#Column"/>
+                    <rdf:Description rdf:about="https://w3id.org/ontologies-ULL/CO-META#DomainMember"/>
+                </owl:unionOf>
+            </owl:Class>
+        </rdfs:domain>
         <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#integer"/>
-        <rdfs:comment xml:lang="es">Posición de un atributo en el orden en que se describen los registros de su tabla.</rdfs:comment>
-        <rdfs:comment xml:lang="en">Position of an attribute in the order in which the records of its table are described.</rdfs:comment>
+        <rdfs:comment xml:lang="es">Posición de un atributo en el orden en que se describen los registros de su tabla, o de un miembro de un dominio enumerado, que es su valor (desde 1).</rdfs:comment>
+        <rdfs:comment xml:lang="en">Position of an attribute in the order in which the records of its table are described, or of a member of an enumerated domain, which is its value (from 1).</rdfs:comment>
         <rdfs:label xml:lang="en">has position</rdfs:label>
         <rdfs:label xml:lang="es">tiene posición</rdfs:label>
     </owl:DatatypeProperty>
@@ -1695,10 +1769,17 @@
 
     <owl:DatatypeProperty rdf:about="https://w3id.org/ontologies-ULL/CO-META#isOrdered">
         <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
-        <rdfs:domain rdf:resource="https://w3id.org/ontologies-ULL/CO-META#CollectionShape"/>
+        <rdfs:domain>
+            <owl:Class>
+                <owl:unionOf rdf:parseType="Collection">
+                    <rdf:Description rdf:about="https://w3id.org/ontologies-ULL/CO-META#CollectionShape"/>
+                    <rdf:Description rdf:about="https://w3id.org/ontologies-ULL/CO-META#ValueDomain"/>
+                </owl:unionOf>
+            </owl:Class>
+        </rdfs:domain>
         <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#boolean"/>
-        <rdfs:comment xml:lang="es">Indica si importa la posición de cada valor en una colección.</rdfs:comment>
-        <rdfs:comment xml:lang="en">Indicates whether the position of each value in a collection matters.</rdfs:comment>
+        <rdfs:comment xml:lang="es">Indica si importa la posición de cada valor en una colección o, en un dominio de valores enumerado (isIndexOf, hasMember), si el orden de sus miembros tiene sentido (ordinal, como los grupos de edad) o no (nominal, como los géneros).</rdfs:comment>
+        <rdfs:comment xml:lang="en">Indicates whether the position of each value in a collection matters or, in an enumerated value domain (isIndexOf, hasMember), whether the order of its members is meaningful (ordinal, such as age groups) or not (nominal, such as genders).</rdfs:comment>
         <rdfs:label xml:lang="es">es ordenada</rdfs:label>
         <rdfs:label xml:lang="en">is ordered</rdfs:label>
     </owl:DatatypeProperty>
@@ -2482,6 +2563,18 @@
         <rdfs:comment xml:lang="en">Multiobjective component that adjusts fitness values to encourage diversity in the population.</rdfs:comment>
         <rdfs:label xml:lang="es">Componente de preservación de la diversidad</rdfs:label>
         <rdfs:label xml:lang="en">Diversity Preservation Component</rdfs:label>
+    </owl:Class>
+    
+
+
+    <!-- https://w3id.org/ontologies-ULL/CO-META#DomainMember -->
+
+
+    <owl:Class rdf:about="https://w3id.org/ontologies-ULL/CO-META#DomainMember">
+        <rdfs:comment xml:lang="en">Member of an enumerated value domain (hasMember): the label that the sources write for it (hasIdentifier) and its position (hasPosition), which is its value (e.g. the gender A of a patient).</rdfs:comment>
+        <rdfs:comment xml:lang="es">Miembro de un dominio de valores enumerado (hasMember): la etiqueta con que lo escriben las fuentes (hasIdentifier) y su posición (hasPosition), que es su valor (p. ej., el género A de un paciente).</rdfs:comment>
+        <rdfs:label xml:lang="en">Domain Member</rdfs:label>
+        <rdfs:label xml:lang="es">Miembro de dominio</rdfs:label>
     </owl:Class>
     
 
@@ -4908,8 +5001,8 @@
                 <owl:cardinality rdf:datatype="http://www.w3.org/2001/XMLSchema#nonNegativeInteger">1</owl:cardinality>
             </owl:Restriction>
         </rdfs:subClassOf>
-        <rdfs:comment xml:lang="es">Conjunto de valores que puede tomar una magnitud o un parámetro, definido por un conjunto numérico base y cotas inferior y superior opcionales, inclusivas o exclusivas (p. ej., los enteros entre 0 y 1).</rdfs:comment>
-        <rdfs:comment xml:lang="en">Set of values that a quantity or parameter can take, defined by a base number set and optional lower and upper bounds, inclusive or exclusive (e.g. the integers between 0 and 1).</rdfs:comment>
+        <rdfs:comment xml:lang="es">Conjunto de valores que puede tomar una magnitud o un parámetro, definido por un conjunto numérico base y cotas inferior y superior opcionales, inclusivas o exclusivas (p. ej., los enteros entre 0 y 1). Un dominio de enteros enumerado no tiene cotas: sus valores son las posiciones de los miembros de un dato (isIndexOf) o de sus propios miembros (hasMember).</rdfs:comment>
+        <rdfs:comment xml:lang="en">Set of values that a quantity or parameter can take, defined by a base number set and optional lower and upper bounds, inclusive or exclusive (e.g. the integers between 0 and 1). An enumerated domain of integers has no bounds: its values are the positions of the members of a datum (isIndexOf) or of its own members (hasMember).</rdfs:comment>
         <rdfs:label xml:lang="es">Dominio de valores</rdfs:label>
         <rdfs:label xml:lang="en">Value Domain</rdfs:label>
     </owl:Class>

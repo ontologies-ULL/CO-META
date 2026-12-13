@@ -17,7 +17,7 @@
 
 
 <!-- SCHEMA.ORG METADATA -->
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","url":"https://w3id.org/ontologies-ULL/CO-META","image":"http://vowl.visualdataweb.org/webvowl/#iri=https://w3id.org/ontologies-ULL/CO-META","name":"https://w3id.org/ontologies-ULL/CO-META", "headline":"This ontology provides a structured framework for the interoperability of data sources and applications in the context of combinatorial optimization metaheuristics.", "dateReleased":"Sun Dec 13 20:11:39 UTC 2026", "license":"http://creativecommons.org/licenses/by-nc-sa/4.0/", "author":[{"@type":"Person","name":"Eduardo Segredo (https://orcid.org/0000-0002-4085-4356)"},{"@type":"Person","name":"Gara Miranda Valladares (http://orcid.org/0000-0002-2181-0067)"},{"@type":"Person","name":"Iván Castilla Rodríguez (http://orcid.org/0000-0003-3933-2582)"},{"@type":"Person","name":"Miguel Luna García (http://orcid.org/0009-0006-6611-4360)"}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","url":"https://w3id.org/ontologies-ULL/CO-META","image":"http://vowl.visualdataweb.org/webvowl/#iri=https://w3id.org/ontologies-ULL/CO-META","name":"https://w3id.org/ontologies-ULL/CO-META", "headline":"This ontology provides a structured framework for the interoperability of data sources and applications in the context of combinatorial optimization metaheuristics.", "dateReleased":"Sun Dec 13 21:15:54 UTC 2026", "license":"http://creativecommons.org/licenses/by-nc-sa/4.0/", "author":[{"@type":"Person","name":"Eduardo Segredo (https://orcid.org/0000-0002-4085-4356)"},{"@type":"Person","name":"Gara Miranda Valladares (http://orcid.org/0000-0002-2181-0067)"},{"@type":"Person","name":"Iván Castilla Rodríguez (http://orcid.org/0000-0003-3933-2582)"},{"@type":"Person","name":"Miguel Luna García (http://orcid.org/0009-0006-6611-4360)"}]}</script>
 
 <script src="resources/jquery.js"></script> 
 <script src="resources/marked.min.js"></script> 
@@ -257,6 +257,10 @@ This ontology has the following classes and properties.</span>
    <li>
       <a href="#DiversityPreservationComponent"
          title="https://w3id.org/ontologies-ULL/CO-META#DiversityPreservationComponent">Diversity Preservation Component</a>
+   </li>
+   <li>
+      <a href="#DomainMember"
+         title="https://w3id.org/ontologies-ULL/CO-META#DomainMember">Domain Member</a>
    </li>
    <li>
       <a href="#ElementChangeNeighbourhoodComponent"
@@ -829,6 +833,10 @@ This ontology has the following classes and properties.</span>
          title="https://w3id.org/ontologies-ULL/CO-META#hasLowerBound">has lower bound</a>
    </li>
    <li>
+      <a href="#hasMember"
+         title="https://w3id.org/ontologies-ULL/CO-META#hasMember">has member</a>
+   </li>
+   <li>
       <a href="#hasObjective"
          title="https://w3id.org/ontologies-ULL/CO-META#hasObjective">
          <span>has Objective</span>
@@ -932,6 +940,10 @@ This ontology has the following classes and properties.</span>
          title="https://w3id.org/ontologies-ULL/CO-META#isConnectedTo">
          <span>is Connected To</span>
       </a>
+   </li>
+   <li>
+      <a href="#isIndexOf"
+         title="https://w3id.org/ontologies-ULL/CO-META#isIndexOf">is index of</a>
    </li>
    <li>
       <a href="#isInstanceOf"
@@ -1047,6 +1059,10 @@ This ontology has the following classes and properties.</span>
          title="https://w3id.org/ontologies-ULL/CO-META#hasIdentifier">has identifier</a>
    </li>
    <li>
+      <a href="#hasIndexBase"
+         title="https://w3id.org/ontologies-ULL/CO-META#hasIndexBase">has index base</a>
+   </li>
+   <li>
       <a href="#hasInlineValue"
          title="https://w3id.org/ontologies-ULL/CO-META#hasInlineValue">has inline value</a>
    </li>
@@ -1059,6 +1075,10 @@ This ontology has the following classes and properties.</span>
    <li>
       <a href="#hasIterationCount"
          title="https://w3id.org/ontologies-ULL/CO-META#hasIterationCount">has iteration count</a>
+   </li>
+   <li>
+      <a href="#hasKeyField"
+         title="https://w3id.org/ontologies-ULL/CO-META#hasKeyField">has key field</a>
    </li>
    <li>
       <a href="#hasLatexExpression"
@@ -1487,6 +1507,7 @@ This section provides details for each class and property defined by CO-META.
   <li><a href="#DeterministicParameterControlComponent" title="https://w3id.org/ontologies-ULL/CO-META#DeterministicParameterControlComponent">Deterministic Parameter Control Component</a></li>
   <li><a href="#DistinctSequenceShape" title="https://w3id.org/ontologies-ULL/CO-META#DistinctSequenceShape">Distinct Sequence Shape</a></li>
   <li><a href="#DiversityPreservationComponent" title="https://w3id.org/ontologies-ULL/CO-META#DiversityPreservationComponent">Diversity Preservation Component</a></li>
+  <li><a href="#DomainMember" title="https://w3id.org/ontologies-ULL/CO-META#DomainMember">Domain Member</a></li>
   <li><a href="#ElementChangeNeighbourhoodComponent" title="https://w3id.org/ontologies-ULL/CO-META#ElementChangeNeighbourhoodComponent">Element Change Neighbourhood Component</a></li>
   <li><a href="#EvolutionaryAlgorithm" title="https://w3id.org/ontologies-ULL/CO-META#EvolutionaryAlgorithm">Evolutionary Algorithm</a></li>
   <li><a href="#Execution" title="https://w3id.org/ontologies-ULL/CO-META#Execution">Execution</a></li>
@@ -2225,7 +2246,7 @@ This section provides details for each class and property defined by CO-META.
     is in domain of
    </dt>
    <dd>
-    <a href="#bindsQuantity" title="https://w3id.org/ontologies-ULL/CO-META#bindsQuantity">binds quantity</a> <sup class="type-op" title="object property">op</sup>, <a href="#hasColumnMapping" title="https://w3id.org/ontologies-ULL/CO-META#hasColumnMapping">has column mapping</a> <sup class="type-op" title="object property">op</sup>, <a href="#hasDelimiter" title="https://w3id.org/ontologies-ULL/CO-META#hasDelimiter">has delimiter</a> <sup class="type-dp" title="data property">dp</sup>, <a href="#hasHeaderRow" title="https://w3id.org/ontologies-ULL/CO-META#hasHeaderRow">has header row</a> <sup class="type-dp" title="data property">dp</sup>, <a href="#hasInlineValue" title="https://w3id.org/ontologies-ULL/CO-META#hasInlineValue">has inline value</a> <sup class="type-dp" title="data property">dp</sup>, <a href="#hasSourceFormat" title="https://w3id.org/ontologies-ULL/CO-META#hasSourceFormat">has source format</a> <sup class="type-op" title="object property">op</sup>, <a href="#hasSourceLocation" title="https://w3id.org/ontologies-ULL/CO-META#hasSourceLocation">has source location</a> <sup class="type-dp" title="data property">dp</sup>
+    <a href="#bindsQuantity" title="https://w3id.org/ontologies-ULL/CO-META#bindsQuantity">binds quantity</a> <sup class="type-op" title="object property">op</sup>, <a href="#hasColumnMapping" title="https://w3id.org/ontologies-ULL/CO-META#hasColumnMapping">has column mapping</a> <sup class="type-op" title="object property">op</sup>, <a href="#hasDelimiter" title="https://w3id.org/ontologies-ULL/CO-META#hasDelimiter">has delimiter</a> <sup class="type-dp" title="data property">dp</sup>, <a href="#hasHeaderRow" title="https://w3id.org/ontologies-ULL/CO-META#hasHeaderRow">has header row</a> <sup class="type-dp" title="data property">dp</sup>, <a href="#hasIndexBase" title="https://w3id.org/ontologies-ULL/CO-META#hasIndexBase">has index base</a> <sup class="type-dp" title="data property">dp</sup>, <a href="#hasInlineValue" title="https://w3id.org/ontologies-ULL/CO-META#hasInlineValue">has inline value</a> <sup class="type-dp" title="data property">dp</sup>, <a href="#hasKeyField" title="https://w3id.org/ontologies-ULL/CO-META#hasKeyField">has key field</a> <sup class="type-dp" title="data property">dp</sup>, <a href="#hasSourceFormat" title="https://w3id.org/ontologies-ULL/CO-META#hasSourceFormat">has source format</a> <sup class="type-op" title="object property">op</sup>, <a href="#hasSourceLocation" title="https://w3id.org/ontologies-ULL/CO-META#hasSourceLocation">has source location</a> <sup class="type-dp" title="data property">dp</sup>
    </dd>
    <dt>
     is in range of
@@ -2469,6 +2490,27 @@ This section provides details for each class and property defined by CO-META.
    </dt>
    <dd>
     <a href="#CrowdingDistanceComponent" title="https://w3id.org/ontologies-ULL/CO-META#CrowdingDistanceComponent">Crowding Distance Component</a> <sup class="type-c" title="class">c</sup>, <a href="#NearestNeighbourDensityComponent" title="https://w3id.org/ontologies-ULL/CO-META#NearestNeighbourDensityComponent">Nearest Neighbour Density Component</a> <sup class="type-c" title="class">c</sup>
+   </dd>
+  </dl>
+ </div>
+ <div class="entity" id="DomainMember">
+  <h3>Domain Member<sup class="type-c" title="class">c</sup> <span class="backlink"> back to <a href="#toc">ToC</a> or <a href="#classes">Class ToC</a> </span></h3>
+  <p><strong>IRI:</strong> https://w3id.org/ontologies-ULL/CO-META#DomainMember</p>
+  <div class="comment">
+   <span class="markdown">Member of an enumerated value domain (hasMember): the label that the sources write for it (hasIdentifier) and its position (hasPosition), which is its value (e.g. the gender A of a patient).</span>
+  </div>
+  <dl class="description">
+   <dt>
+    is in domain of
+   </dt>
+   <dd>
+    <a href="#hasIdentifier" title="https://w3id.org/ontologies-ULL/CO-META#hasIdentifier">has identifier</a> <sup class="type-dp" title="data property">dp</sup>, <a href="#hasPosition" title="https://w3id.org/ontologies-ULL/CO-META#hasPosition">has position</a> <sup class="type-dp" title="data property">dp</sup>
+   </dd>
+   <dt>
+    is in range of
+   </dt>
+   <dd>
+    <a href="#hasMember" title="https://w3id.org/ontologies-ULL/CO-META#hasMember">has member</a> <sup class="type-op" title="object property">op</sup>
    </dd>
   </dl>
  </div>
@@ -3916,7 +3958,7 @@ This section provides details for each class and property defined by CO-META.
     is in range of
    </dt>
    <dd>
-    <a href="#bindsQuantity" title="https://w3id.org/ontologies-ULL/CO-META#bindsQuantity">binds quantity</a> <sup class="type-op" title="object property">op</sup>
+    <a href="#bindsQuantity" title="https://w3id.org/ontologies-ULL/CO-META#bindsQuantity">binds quantity</a> <sup class="type-op" title="object property">op</sup>, <a href="#isIndexOf" title="https://w3id.org/ontologies-ULL/CO-META#isIndexOf">is index of</a> <sup class="type-op" title="object property">op</sup>
    </dd>
    <dt>
     is disjoint with
@@ -4776,7 +4818,7 @@ This section provides details for each class and property defined by CO-META.
   <h3>Value Domain<sup class="type-c" title="class">c</sup> <span class="backlink"> back to <a href="#toc">ToC</a> or <a href="#classes">Class ToC</a> </span></h3>
   <p><strong>IRI:</strong> https://w3id.org/ontologies-ULL/CO-META#ValueDomain</p>
   <div class="comment">
-   <span class="markdown">Set of values that a quantity or parameter can take, defined by a base number set and optional lower and upper bounds, inclusive or exclusive (e.g. the integers between 0 and 1).</span>
+   <span class="markdown">Set of values that a quantity or parameter can take, defined by a base number set and optional lower and upper bounds, inclusive or exclusive (e.g. the integers between 0 and 1). An enumerated domain of integers has no bounds: its values are the positions of the members of a datum (isIndexOf) or of its own members (hasMember).</span>
   </div>
   <dl class="description">
    <dt>
@@ -4787,7 +4829,7 @@ This section provides details for each class and property defined by CO-META.
     is in domain of
    </dt>
    <dd>
-    <a href="#hasBaseType" title="https://w3id.org/ontologies-ULL/CO-META#hasBaseType">has base type</a> <sup class="type-op" title="object property">op</sup>, <a href="#hasExclusiveLowerBound" title="https://w3id.org/ontologies-ULL/CO-META#hasExclusiveLowerBound">has exclusive lower bound</a> <sup class="type-op" title="object property">op</sup>, <a href="#hasExclusiveUpperBound" title="https://w3id.org/ontologies-ULL/CO-META#hasExclusiveUpperBound">has exclusive upper bound</a> <sup class="type-op" title="object property">op</sup>, <a href="#hasLowerBound" title="https://w3id.org/ontologies-ULL/CO-META#hasLowerBound">has lower bound</a> <sup class="type-op" title="object property">op</sup>, <a href="#hasUpperBound" title="https://w3id.org/ontologies-ULL/CO-META#hasUpperBound">has upper bound</a> <sup class="type-op" title="object property">op</sup>, <a href="#isOptional" title="https://w3id.org/ontologies-ULL/CO-META#isOptional">is optional</a> <sup class="type-dp" title="data property">dp</sup>
+    <a href="#hasBaseType" title="https://w3id.org/ontologies-ULL/CO-META#hasBaseType">has base type</a> <sup class="type-op" title="object property">op</sup>, <a href="#hasExclusiveLowerBound" title="https://w3id.org/ontologies-ULL/CO-META#hasExclusiveLowerBound">has exclusive lower bound</a> <sup class="type-op" title="object property">op</sup>, <a href="#hasExclusiveUpperBound" title="https://w3id.org/ontologies-ULL/CO-META#hasExclusiveUpperBound">has exclusive upper bound</a> <sup class="type-op" title="object property">op</sup>, <a href="#hasLowerBound" title="https://w3id.org/ontologies-ULL/CO-META#hasLowerBound">has lower bound</a> <sup class="type-op" title="object property">op</sup>, <a href="#hasMember" title="https://w3id.org/ontologies-ULL/CO-META#hasMember">has member</a> <sup class="type-op" title="object property">op</sup>, <a href="#hasUpperBound" title="https://w3id.org/ontologies-ULL/CO-META#hasUpperBound">has upper bound</a> <sup class="type-op" title="object property">op</sup>, <a href="#isIndexOf" title="https://w3id.org/ontologies-ULL/CO-META#isIndexOf">is index of</a> <sup class="type-op" title="object property">op</sup>, <a href="#isOptional" title="https://w3id.org/ontologies-ULL/CO-META#isOptional">is optional</a> <sup class="type-dp" title="data property">dp</sup>, <a href="#isOrdered" title="https://w3id.org/ontologies-ULL/CO-META#isOrdered">is ordered</a> <sup class="type-dp" title="data property">dp</sup>
    </dd>
    <dt>
     is in range of
@@ -4945,6 +4987,7 @@ This section provides details for each class and property defined by CO-META.
   <li><a href="#hasKnownSolution" title="https://w3id.org/ontologies-ULL/CO-META#hasKnownSolution">has known solution</a></li>
   <li><a href="#hasLength" title="https://w3id.org/ontologies-ULL/CO-META#hasLength">has length</a></li>
   <li><a href="#hasLowerBound" title="https://w3id.org/ontologies-ULL/CO-META#hasLowerBound">has lower bound</a></li>
+  <li><a href="#hasMember" title="https://w3id.org/ontologies-ULL/CO-META#hasMember">has member</a></li>
   <li><a href="#hasObjective" title="https://w3id.org/ontologies-ULL/CO-META#hasObjective"> <span>has Objective</span> </a></li>
   <li><a href="#hasObjectiveAggregation" title="https://w3id.org/ontologies-ULL/CO-META#hasObjectiveAggregation">has objective aggregation</a></li>
   <li><a href="#hasObjectiveValue" title="https://w3id.org/ontologies-ULL/CO-META#hasObjectiveValue">has objective value</a></li>
@@ -4969,6 +5012,7 @@ This section provides details for each class and property defined by CO-META.
   <li><a href="#hasValueDomain" title="https://w3id.org/ontologies-ULL/CO-META#hasValueDomain">has value domain</a></li>
   <li><a href="#hasWeight" title="https://w3id.org/ontologies-ULL/CO-META#hasWeight">has weight</a></li>
   <li><a href="#isConnectedTo" title="https://w3id.org/ontologies-ULL/CO-META#isConnectedTo"> <span>is Connected To</span> </a></li>
+  <li><a href="#isIndexOf" title="https://w3id.org/ontologies-ULL/CO-META#isIndexOf">is index of</a></li>
   <li><a href="#isInstanceOf" title="https://w3id.org/ontologies-ULL/CO-META#isInstanceOf">is instance of</a></li>
   <li><a href="#isStartOf" title="https://w3id.org/ontologies-ULL/CO-META#isStartOf"> <span>is Start Of</span> </a></li>
   <li><a href="#mapsColumn" title="https://w3id.org/ontologies-ULL/CO-META#mapsColumn">maps column</a></li>
@@ -5640,6 +5684,30 @@ This section provides details for each class and property defined by CO-META.
    </dl>
   </div>
  </div>
+ <div class="entity" id="hasMember">
+  <h3>has member<sup class="type-op" title="object property">op</sup> <span class="backlink"> back to <a href="#toc">ToC</a> or <a href="#objectproperties">Object Property ToC</a> </span></h3>
+  <p><strong>IRI:</strong> https://w3id.org/ontologies-ULL/CO-META#hasMember</p>
+  <div class="comment">
+   <span class="markdown">Member of an enumerated integer value domain, whose values are the positions of its members (1, 2, ...). It is an enum of MiniZinc (Nethercote et al., 2007) declared in the problem. With isOrdered, the order of the members is meaningful (ordinal); without it, only their equality is (nominal).</span>
+  </div>
+  <div class="description">
+   <p><strong>has characteristics: </strong> inverse functional</p>
+   <dl>
+    <dt>
+     has domain
+    </dt>
+    <dd>
+     <a href="#ValueDomain" title="https://w3id.org/ontologies-ULL/CO-META#ValueDomain">Value Domain</a> <sup class="type-c" title="class">c</sup>
+    </dd>
+    <dt>
+     has range
+    </dt>
+    <dd>
+     <a href="#DomainMember" title="https://w3id.org/ontologies-ULL/CO-META#DomainMember">Domain Member</a> <sup class="type-c" title="class">c</sup>
+    </dd>
+   </dl>
+  </div>
+ </div>
  <div class="entity" id="hasObjective">
   <h3>has Objective<sup class="type-op" title="object property">op</sup> <span class="backlink"> back to <a href="#toc">ToC</a> or <a href="#objectproperties">Object Property ToC</a> </span></h3>
   <p><strong>IRI:</strong> https://w3id.org/ontologies-ULL/CO-META#hasObjective</p>
@@ -6255,6 +6323,30 @@ This section provides details for each class and property defined by CO-META.
    </dl>
   </div>
  </div>
+ <div class="entity" id="isIndexOf">
+  <h3>is index of<sup class="type-op" title="object property">op</sup> <span class="backlink"> back to <a href="#toc">ToC</a> or <a href="#objectproperties">Object Property ToC</a> </span></h3>
+  <p><strong>IRI:</strong> https://w3id.org/ontologies-ULL/CO-META#isIndexOf</p>
+  <div class="comment">
+   <span class="markdown">Datum whose members the values of an integer value domain number: the records of a table (from 1 to its number of records) or the values from 1 to an input parameter (e.g. the room of each patient is an index of the table of rooms, and the admission day an index of the number of days). The binding of that datum states how a source writes its members (hasKeyField, hasIndexBase). It is the index set of AMPL (Fourer et al., 2003), and an enum of MiniZinc whose members come from the data (Nethercote et al., 2007). With isOrdered, the order of the members is meaningful (ordinal); without it, only their equality is (nominal).</span>
+  </div>
+  <div class="description">
+   <p><strong>has characteristics: </strong> functional</p>
+   <dl>
+    <dt>
+     has domain
+    </dt>
+    <dd>
+     <a href="#ValueDomain" title="https://w3id.org/ontologies-ULL/CO-META#ValueDomain">Value Domain</a> <sup class="type-c" title="class">c</sup>
+    </dd>
+    <dt>
+     has range
+    </dt>
+    <dd>
+     <a href="#ProblemData" title="https://w3id.org/ontologies-ULL/CO-META#ProblemData">Problem Data</a> <sup class="type-c" title="class">c</sup>
+    </dd>
+   </dl>
+  </div>
+ </div>
  <div class="entity" id="isInstanceOf">
   <h3>is instance of<sup class="type-op" title="object property">op</sup> <span class="backlink"> back to <a href="#toc">ToC</a> or <a href="#objectproperties">Object Property ToC</a> </span></h3>
   <p><strong>IRI:</strong> https://w3id.org/ontologies-ULL/CO-META#isInstanceOf</p>
@@ -6592,9 +6684,11 @@ This section provides details for each class and property defined by CO-META.
   <li><a href="#hasHeaderRow" title="https://w3id.org/ontologies-ULL/CO-META#hasHeaderRow">has header row</a></li>
   <li><a href="#hasIdealValue" title="https://w3id.org/ontologies-ULL/CO-META#hasIdealValue">has ideal value</a></li>
   <li><a href="#hasIdentifier" title="https://w3id.org/ontologies-ULL/CO-META#hasIdentifier">has identifier</a></li>
+  <li><a href="#hasIndexBase" title="https://w3id.org/ontologies-ULL/CO-META#hasIndexBase">has index base</a></li>
   <li><a href="#hasInlineValue" title="https://w3id.org/ontologies-ULL/CO-META#hasInlineValue">has inline value</a></li>
   <li><a href="#hasInputSize" title="https://w3id.org/ontologies-ULL/CO-META#hasInputSize"> <span>has Input Size</span> </a></li>
   <li><a href="#hasIterationCount" title="https://w3id.org/ontologies-ULL/CO-META#hasIterationCount">has iteration count</a></li>
+  <li><a href="#hasKeyField" title="https://w3id.org/ontologies-ULL/CO-META#hasKeyField">has key field</a></li>
   <li><a href="#hasLatexExpression" title="https://w3id.org/ontologies-ULL/CO-META#hasLatexExpression">has LaTeX expression</a></li>
   <li><a href="#hasLatexSymbol" title="https://w3id.org/ontologies-ULL/CO-META#hasLatexSymbol">has LaTeX symbol</a></li>
   <li><a href="#hasLiteralValue" title="https://w3id.org/ontologies-ULL/CO-META#hasLiteralValue">has literal value</a></li>
@@ -6876,7 +6970,7 @@ This section provides details for each class and property defined by CO-META.
   <h3>has identifier<sup class="type-dp" title="data property">dp</sup> <span class="backlink"> back to <a href="#toc">ToC</a> or <a href="#dataproperties">Data Property ToC</a> </span></h3>
   <p><strong>IRI:</strong> https://w3id.org/ontologies-ULL/CO-META#hasIdentifier</p>
   <div class="comment">
-   <span class="markdown">Name that identifies a quantity unambiguously within the problem formulation.</span>
+   <span class="markdown">Name that identifies a quantity unambiguously within the problem formulation, or the label of a member of an enumerated domain.</span>
   </div>
   <div class="description">
    <p><strong>has characteristics: </strong> functional</p>
@@ -6885,13 +6979,37 @@ This section provides details for each class and property defined by CO-META.
      has domain
     </dt>
     <dd>
-     <a href="#ProblemQuantity" title="https://w3id.org/ontologies-ULL/CO-META#ProblemQuantity">Problem Quantity</a> <sup class="type-c" title="class">c</sup>
+     <a href="#DomainMember" title="https://w3id.org/ontologies-ULL/CO-META#DomainMember">Domain Member</a> <sup class="type-c" title="class">c</sup> <span class="logic">or</span> <a href="#ProblemQuantity" title="https://w3id.org/ontologies-ULL/CO-META#ProblemQuantity">Problem Quantity</a> <sup class="type-c" title="class">c</sup>
     </dd>
     <dt>
      has range
     </dt>
     <dd>
      <a href="http://www.w3.org/2001/XMLSchema#string" target="_blank" title="http://www.w3.org/2001/XMLSchema#string">string</a>
+    </dd>
+   </dl>
+  </div>
+ </div>
+ <div class="entity" id="hasIndexBase">
+  <h3>has index base<sup class="type-dp" title="data property">dp</sup> <span class="backlink"> back to <a href="#toc">ToC</a> or <a href="#dataproperties">Data Property ToC</a> </span></h3>
+  <p><strong>IRI:</strong> https://w3id.org/ontologies-ULL/CO-META#hasIndexBase</p>
+  <div class="comment">
+   <span class="markdown">Number with which the source writes the first member of the bound datum, when it refers to its members by number: 1 by default, 0 when it counts from zero. The values of a domain that is an index of the datum (isIndexOf) are shifted accordingly.</span>
+  </div>
+  <div class="description">
+   <p><strong>has characteristics: </strong> functional</p>
+   <dl>
+    <dt>
+     has domain
+    </dt>
+    <dd>
+     <a href="#DataBinding" title="https://w3id.org/ontologies-ULL/CO-META#DataBinding">Data Binding</a> <sup class="type-c" title="class">c</sup>
+    </dd>
+    <dt>
+     has range
+    </dt>
+    <dd>
+     <a href="http://www.w3.org/2001/XMLSchema#integer" target="_blank" title="http://www.w3.org/2001/XMLSchema#integer">integer</a>
     </dd>
    </dl>
   </div>
@@ -6961,6 +7079,30 @@ This section provides details for each class and property defined by CO-META.
     </dt>
     <dd>
      <a href="http://www.w3.org/2001/XMLSchema#nonNegativeInteger" target="_blank" title="http://www.w3.org/2001/XMLSchema#nonNegativeInteger">non Negative Integer</a>
+    </dd>
+   </dl>
+  </div>
+ </div>
+ <div class="entity" id="hasKeyField">
+  <h3>has key field<sup class="type-dp" title="data property">dp</sup> <span class="backlink"> back to <a href="#toc">ToC</a> or <a href="#dataproperties">Data Property ToC</a> </span></h3>
+  <p><strong>IRI:</strong> https://w3id.org/ontologies-ULL/CO-META#hasKeyField</p>
+  <div class="comment">
+   <span class="markdown">Field of the source with the label of each member of the bound datum, so that the values of a domain that is an index of the datum (isIndexOf) can refer to its members by label, like a foreign key (the join condition of RML; Dimou et al., 2014). For a table, the field of each record: the header of a CSV column or, in JSON, a JSON Pointer into the value of the binding (e.g. /rooms/*/id). For an input parameter, a JSON Pointer into the value of the binding that leads to a list of labels (empty for the value itself), and the parameter is the number of labels. The labels must be distinct.</span>
+  </div>
+  <div class="description">
+   <p><strong>has characteristics: </strong> functional</p>
+   <dl>
+    <dt>
+     has domain
+    </dt>
+    <dd>
+     <a href="#DataBinding" title="https://w3id.org/ontologies-ULL/CO-META#DataBinding">Data Binding</a> <sup class="type-c" title="class">c</sup>
+    </dd>
+    <dt>
+     has range
+    </dt>
+    <dd>
+     <a href="http://www.w3.org/2001/XMLSchema#string" target="_blank" title="http://www.w3.org/2001/XMLSchema#string">string</a>
     </dd>
    </dl>
   </div>
@@ -7086,7 +7228,7 @@ This section provides details for each class and property defined by CO-META.
   <h3>has position<sup class="type-dp" title="data property">dp</sup> <span class="backlink"> back to <a href="#toc">ToC</a> or <a href="#dataproperties">Data Property ToC</a> </span></h3>
   <p><strong>IRI:</strong> https://w3id.org/ontologies-ULL/CO-META#hasPosition</p>
   <div class="comment">
-   <span class="markdown">Position of an attribute in the order in which the records of its table are described.</span>
+   <span class="markdown">Position of an attribute in the order in which the records of its table are described, or of a member of an enumerated domain, which is its value (from 1).</span>
   </div>
   <div class="description">
    <p><strong>has characteristics: </strong> functional</p>
@@ -7095,7 +7237,7 @@ This section provides details for each class and property defined by CO-META.
      has domain
     </dt>
     <dd>
-     <a href="#Column" title="https://w3id.org/ontologies-ULL/CO-META#Column">Column</a> <sup class="type-c" title="class">c</sup>
+     <a href="#Column" title="https://w3id.org/ontologies-ULL/CO-META#Column">Column</a> <sup class="type-c" title="class">c</sup> <span class="logic">or</span> <a href="#DomainMember" title="https://w3id.org/ontologies-ULL/CO-META#DomainMember">Domain Member</a> <sup class="type-c" title="class">c</sup>
     </dd>
     <dt>
      has range
@@ -7512,7 +7654,7 @@ This section provides details for each class and property defined by CO-META.
   <h3>is ordered<sup class="type-dp" title="data property">dp</sup> <span class="backlink"> back to <a href="#toc">ToC</a> or <a href="#dataproperties">Data Property ToC</a> </span></h3>
   <p><strong>IRI:</strong> https://w3id.org/ontologies-ULL/CO-META#isOrdered</p>
   <div class="comment">
-   <span class="markdown">Indicates whether the position of each value in a collection matters.</span>
+   <span class="markdown">Indicates whether the position of each value in a collection matters or, in an enumerated value domain (isIndexOf, hasMember), whether the order of its members is meaningful (ordinal, such as age groups) or not (nominal, such as genders).</span>
   </div>
   <div class="description">
    <p><strong>has characteristics: </strong> functional</p>
@@ -7521,7 +7663,7 @@ This section provides details for each class and property defined by CO-META.
      has domain
     </dt>
     <dd>
-     <a href="#CollectionShape" title="https://w3id.org/ontologies-ULL/CO-META#CollectionShape">Collection Shape</a> <sup class="type-c" title="class">c</sup>
+     <a href="#CollectionShape" title="https://w3id.org/ontologies-ULL/CO-META#CollectionShape">Collection Shape</a> <sup class="type-c" title="class">c</sup> <span class="logic">or</span> <a href="#ValueDomain" title="https://w3id.org/ontologies-ULL/CO-META#ValueDomain">Value Domain</a> <sup class="type-c" title="class">c</sup>
     </dd>
     <dt>
      has range
