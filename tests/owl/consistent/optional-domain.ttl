@@ -1,0 +1,18 @@
+# Expected: consistent.
+# A decision variable whose domain also contains the absent value.
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+@prefix CO-META: <https://w3id.org/ontologies-ULL/CO-META#> .
+@prefix t: <http://example.org/co-meta-test#> .
+
+<http://example.org/co-meta-test/optional-domain> a owl:Ontology ;
+    owl:imports <https://w3id.org/ontologies-ULL/CO-META> .
+
+t:day a owl:NamedIndividual , CO-META:DecisionVariable ;
+    CO-META:hasShape CO-META:Scalar ;
+    CO-META:hasValueDomain [ a CO-META:ValueDomain ;
+                             CO-META:hasBaseType CO-META:Integers ;
+                             CO-META:isOptional true ;
+                             CO-META:hasLowerBound CO-META:One ;
+                             CO-META:hasUpperBound [ a CO-META:LiteralValue ;
+                                                     CO-META:hasLiteralValue 7 ] ] .
