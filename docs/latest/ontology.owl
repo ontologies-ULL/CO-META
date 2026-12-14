@@ -184,21 +184,6 @@
     
 
 
-    <!-- https://w3id.org/ontologies-ULL/CO-META#hasColumnCount -->
-
-
-    <owl:ObjectProperty rdf:about="https://w3id.org/ontologies-ULL/CO-META#hasColumnCount">
-        <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
-        <rdfs:domain rdf:resource="https://w3id.org/ontologies-ULL/CO-META#MatrixShape"/>
-        <rdfs:range rdf:resource="https://w3id.org/ontologies-ULL/CO-META#ValueSpecification"/>
-        <rdfs:comment xml:lang="en">Number of columns of a matrix.</rdfs:comment>
-        <rdfs:comment xml:lang="es">Número de columnas de una matriz.</rdfs:comment>
-        <rdfs:label xml:lang="en">has column count</rdfs:label>
-        <rdfs:label xml:lang="es">tiene número de columnas</rdfs:label>
-    </owl:ObjectProperty>
-    
-
-
     <!-- https://w3id.org/ontologies-ULL/CO-META#hasColumnMapping -->
 
 
@@ -329,6 +314,21 @@
     <owl:ObjectProperty rdf:about="https://w3id.org/ontologies-ULL/CO-META#hasDataStructure">
         <rdfs:domain rdf:resource="https://w3id.org/ontologies-ULL/CO-META#Metaheuristic"/>
         <rdfs:range rdf:resource="https://w3id.org/ontologies-ULL/CO-META#DataStructure"/>
+    </owl:ObjectProperty>
+    
+
+
+    <!-- https://w3id.org/ontologies-ULL/CO-META#hasDimension -->
+
+
+    <owl:ObjectProperty rdf:about="https://w3id.org/ontologies-ULL/CO-META#hasDimension">
+        <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#InverseFunctionalProperty"/>
+        <rdfs:domain rdf:resource="https://w3id.org/ontologies-ULL/CO-META#ArrayShape"/>
+        <rdfs:range rdf:resource="https://w3id.org/ontologies-ULL/CO-META#Dimension"/>
+        <rdfs:comment xml:lang="en">Dimension of an array.</rdfs:comment>
+        <rdfs:comment xml:lang="es">Dimensión de un array.</rdfs:comment>
+        <rdfs:label xml:lang="en">has dimension</rdfs:label>
+        <rdfs:label xml:lang="es">tiene dimensión</rdfs:label>
     </owl:ObjectProperty>
     
 
@@ -680,17 +680,10 @@
 
     <owl:ObjectProperty rdf:about="https://w3id.org/ontologies-ULL/CO-META#hasRowCount">
         <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
-        <rdfs:domain>
-            <owl:Class>
-                <owl:unionOf rdf:parseType="Collection">
-                    <rdf:Description rdf:about="https://w3id.org/ontologies-ULL/CO-META#MatrixShape"/>
-                    <rdf:Description rdf:about="https://w3id.org/ontologies-ULL/CO-META#TableShape"/>
-                </owl:unionOf>
-            </owl:Class>
-        </rdfs:domain>
+        <rdfs:domain rdf:resource="https://w3id.org/ontologies-ULL/CO-META#TableShape"/>
         <rdfs:range rdf:resource="https://w3id.org/ontologies-ULL/CO-META#ValueSpecification"/>
-        <rdfs:comment xml:lang="en">Number of rows of a matrix, or of records of a table.</rdfs:comment>
-        <rdfs:comment xml:lang="es">Número de filas de una matriz, o de registros de una tabla.</rdfs:comment>
+        <rdfs:comment xml:lang="en">Number of records of a table.</rdfs:comment>
+        <rdfs:comment xml:lang="es">Número de registros de una tabla.</rdfs:comment>
         <rdfs:label xml:lang="en">has row count</rdfs:label>
         <rdfs:label xml:lang="es">tiene número de filas</rdfs:label>
     </owl:ObjectProperty>
@@ -739,6 +732,21 @@
         <rdfs:comment xml:lang="en">Shape in which the values of a quantity are organized.</rdfs:comment>
         <rdfs:label xml:lang="en">has shape</rdfs:label>
         <rdfs:label xml:lang="es">tiene forma</rdfs:label>
+    </owl:ObjectProperty>
+    
+
+
+    <!-- https://w3id.org/ontologies-ULL/CO-META#hasSize -->
+
+
+    <owl:ObjectProperty rdf:about="https://w3id.org/ontologies-ULL/CO-META#hasSize">
+        <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
+        <rdfs:domain rdf:resource="https://w3id.org/ontologies-ULL/CO-META#Dimension"/>
+        <rdfs:range rdf:resource="https://w3id.org/ontologies-ULL/CO-META#ValueSpecification"/>
+        <rdfs:comment xml:lang="en">Number of positions of a dimension of an array.</rdfs:comment>
+        <rdfs:comment xml:lang="es">Número de posiciones de una dimensión de un array.</rdfs:comment>
+        <rdfs:label xml:lang="en">has size</rdfs:label>
+        <rdfs:label xml:lang="es">tiene tamaño</rdfs:label>
     </owl:ObjectProperty>
     
 
@@ -1233,6 +1241,21 @@
     
 
 
+    <!-- https://w3id.org/ontologies-ULL/CO-META#hasDimensionCount -->
+
+
+    <owl:DatatypeProperty rdf:about="https://w3id.org/ontologies-ULL/CO-META#hasDimensionCount">
+        <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
+        <rdfs:domain rdf:resource="https://w3id.org/ontologies-ULL/CO-META#ArrayShape"/>
+        <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#positiveInteger"/>
+        <rdfs:comment xml:lang="en">Number of dimensions of an array (its rank, the ndim of NumPy): 1 for a vector, 2 for a matrix. It equals the number of its dimensions (hasDimension) and lets the kind of array be inferred.</rdfs:comment>
+        <rdfs:comment xml:lang="es">Número de dimensiones de un array (su rango, el ndim de NumPy): 1 para un vector, 2 para una matriz. Es igual al número de sus dimensiones (hasDimension) y permite deducir el tipo de array.</rdfs:comment>
+        <rdfs:label xml:lang="en">has dimension count</rdfs:label>
+        <rdfs:label xml:lang="es">tiene número de dimensiones</rdfs:label>
+    </owl:DatatypeProperty>
+    
+
+
     <!-- https://w3id.org/ontologies-ULL/CO-META#hasDimensionIndex -->
 
 
@@ -1240,8 +1263,8 @@
         <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
         <rdfs:domain rdf:resource="https://w3id.org/ontologies-ULL/CO-META#SolutionSizeReference"/>
         <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#positiveInteger"/>
-        <rdfs:comment xml:lang="en">Dimension of the solution whose size is referred to: 1 for the length of a sequence or the rows of a matrix, 2 for the columns of a matrix.</rdfs:comment>
-        <rdfs:comment xml:lang="es">Dimensión de la solución cuyo tamaño se referencia: 1 para la longitud de una secuencia o las filas de una matriz, 2 para las columnas de una matriz.</rdfs:comment>
+        <rdfs:comment xml:lang="en">Dimension of the solution whose size is referred to: 1 for the length of a sequence or the first dimension of an array, 2 for the second dimension of an array.</rdfs:comment>
+        <rdfs:comment xml:lang="es">Dimensión de la solución cuyo tamaño se referencia: 1 para la longitud de una secuencia o la primera dimensión de un array, 2 para la segunda dimensión de un array.</rdfs:comment>
         <rdfs:label xml:lang="en">has dimension index</rdfs:label>
         <rdfs:label xml:lang="es">tiene índice de dimensión</rdfs:label>
     </owl:DatatypeProperty>
@@ -1544,13 +1567,14 @@
                 <owl:unionOf rdf:parseType="Collection">
                     <rdf:Description rdf:about="https://w3id.org/ontologies-ULL/CO-META#Column"/>
                     <rdf:Description rdf:about="https://w3id.org/ontologies-ULL/CO-META#DataBinding"/>
+                    <rdf:Description rdf:about="https://w3id.org/ontologies-ULL/CO-META#Dimension"/>
                     <rdf:Description rdf:about="https://w3id.org/ontologies-ULL/CO-META#DomainMember"/>
                 </owl:unionOf>
             </owl:Class>
         </rdfs:domain>
         <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#integer"/>
-        <rdfs:comment xml:lang="es">Posición de un atributo en el orden en que se describen los registros de su tabla, de un miembro de un dominio enumerado, que es su valor (desde 1), o de una parte de un enlace de datos (hasPart).</rdfs:comment>
-        <rdfs:comment xml:lang="en">Position of an attribute in the order in which the records of its table are described, of a member of an enumerated domain, which is its value (from 1), or of a part of a data binding (hasPart).</rdfs:comment>
+        <rdfs:comment xml:lang="es">Posición de un atributo en el orden en que se describen los registros de su tabla, de un miembro de un dominio enumerado, que es su valor (desde 1), de una parte de un enlace de datos (hasPart) o de una dimensión de un array (desde 1).</rdfs:comment>
+        <rdfs:comment xml:lang="en">Position of an attribute in the order in which the records of its table are described, of a member of an enumerated domain, which is its value (from 1), of a part of a data binding (hasPart), or of a dimension of an array (from 1).</rdfs:comment>
         <rdfs:label xml:lang="en">has position</rdfs:label>
         <rdfs:label xml:lang="es">tiene posición</rdfs:label>
     </owl:DatatypeProperty>
@@ -1874,6 +1898,13 @@
     
 
 
+    <!-- http://qudt.org/schema/qudt/Array -->
+
+
+    <owl:Class rdf:about="http://qudt.org/schema/qudt/Array"/>
+    
+
+
     <!-- http://qudt.org/schema/qudt/Collection -->
 
 
@@ -2054,6 +2085,50 @@
         <rdfs:comment xml:lang="en">Memory update that replaces the content of the memory it writes with the solutions it receives, up to the storage size (e.g. the external archive of SPEA2), and passes them on.</rdfs:comment>
         <rdfs:label xml:lang="en">Archive Update Component</rdfs:label>
         <rdfs:label xml:lang="es">Componente de actualización del archivo</rdfs:label>
+    </owl:Class>
+    
+
+
+    <!-- https://w3id.org/ontologies-ULL/CO-META#ArrayData -->
+
+
+    <owl:Class rdf:about="https://w3id.org/ontologies-ULL/CO-META#ArrayData">
+        <owl:equivalentClass>
+            <owl:Class>
+                <owl:intersectionOf rdf:parseType="Collection">
+                    <rdf:Description rdf:about="https://w3id.org/ontologies-ULL/CO-META#ProblemData"/>
+                    <owl:Restriction>
+                        <owl:onProperty rdf:resource="https://w3id.org/ontologies-ULL/CO-META#hasShape"/>
+                        <owl:someValuesFrom rdf:resource="https://w3id.org/ontologies-ULL/CO-META#ArrayShape"/>
+                    </owl:Restriction>
+                </owl:intersectionOf>
+            </owl:Class>
+        </owl:equivalentClass>
+        <rdfs:subClassOf rdf:resource="https://w3id.org/ontologies-ULL/CO-META#ProblemData"/>
+        <rdfs:comment xml:lang="es">Datos del problema organizados como un array de valores de la misma naturaleza, de cualquier número de dimensiones (p. ej., la carga máxima de cada enfermera en cada día y turno). Se deduce de la forma, por lo que no es necesario declararla.</rdfs:comment>
+        <rdfs:comment xml:lang="en">Problem data organized as an array of values of the same kind, of any number of dimensions (e.g. the maximum load of each nurse in each day and shift). It is inferred from the shape, so it does not need to be asserted.</rdfs:comment>
+        <rdfs:label xml:lang="en">Array Data</rdfs:label>
+        <rdfs:label xml:lang="es">Datos de array</rdfs:label>
+    </owl:Class>
+    
+
+
+    <!-- https://w3id.org/ontologies-ULL/CO-META#ArrayShape -->
+
+
+    <owl:Class rdf:about="https://w3id.org/ontologies-ULL/CO-META#ArrayShape">
+        <rdfs:subClassOf rdf:resource="http://qudt.org/schema/qudt/Array"/>
+        <rdfs:subClassOf rdf:resource="https://w3id.org/ontologies-ULL/CO-META#DataShape"/>
+        <rdfs:subClassOf>
+            <owl:Restriction>
+                <owl:onProperty rdf:resource="https://w3id.org/ontologies-ULL/CO-META#hasDimensionCount"/>
+                <owl:cardinality rdf:datatype="http://www.w3.org/2001/XMLSchema#nonNegativeInteger">1</owl:cardinality>
+            </owl:Restriction>
+        </rdfs:subClassOf>
+        <rdfs:comment xml:lang="es">Forma de una magnitud cuyos valores, todos de la misma naturaleza, se disponen a lo largo de una o más dimensiones, cada una con su tamaño (p. ej., una matriz de distancias entre ciudades, o la carga de cada enfermera en cada día y turno), como los arrays n-dimensionales de MiniZinc (Nethercote et al., 2007). Los valores se dan por filas. Las variables de decisión tienen como mucho dos dimensiones.</rdfs:comment>
+        <rdfs:comment xml:lang="en">Shape of a quantity whose values, all of the same kind, are arranged along one or more dimensions, each with its size (e.g. a distance matrix between cities, or the load of each nurse in each day and shift), like the n-dimensional arrays of MiniZinc (Nethercote et al., 2007). The values are given in row-major order. Decision variables have at most two dimensions.</rdfs:comment>
+        <rdfs:label xml:lang="en">Array Shape</rdfs:label>
+        <rdfs:label xml:lang="es">Forma de array</rdfs:label>
     </owl:Class>
     
 
@@ -2584,6 +2659,18 @@
         <rdfs:comment xml:lang="en">Parameter control that changes the value by a fixed rule, without feedback from the search, usually as a function of the time or the iterations spent (e.g. a cooling schedule).</rdfs:comment>
         <rdfs:label xml:lang="es">Componente de control determinista de parámetros</rdfs:label>
         <rdfs:label xml:lang="en">Deterministic Parameter Control Component</rdfs:label>
+    </owl:Class>
+    
+
+
+    <!-- https://w3id.org/ontologies-ULL/CO-META#Dimension -->
+
+
+    <owl:Class rdf:about="https://w3id.org/ontologies-ULL/CO-META#Dimension">
+        <rdfs:comment xml:lang="en">Dimension of an array: its position among the dimensions and its size.</rdfs:comment>
+        <rdfs:comment xml:lang="es">Dimensión de un array: su posición entre las dimensiones y su tamaño.</rdfs:comment>
+        <rdfs:label xml:lang="en">Dimension</rdfs:label>
+        <rdfs:label xml:lang="es">Dimensión</rdfs:label>
     </owl:Class>
     
 
@@ -3222,42 +3309,26 @@
                     <rdf:Description rdf:about="https://w3id.org/ontologies-ULL/CO-META#ProblemData"/>
                     <owl:Restriction>
                         <owl:onProperty rdf:resource="https://w3id.org/ontologies-ULL/CO-META#hasShape"/>
-                        <owl:someValuesFrom rdf:resource="https://w3id.org/ontologies-ULL/CO-META#MatrixShape"/>
+                        <owl:someValuesFrom>
+                            <owl:Class>
+                                <owl:intersectionOf rdf:parseType="Collection">
+                                    <rdf:Description rdf:about="https://w3id.org/ontologies-ULL/CO-META#ArrayShape"/>
+                                    <owl:Restriction>
+                                        <owl:onProperty rdf:resource="https://w3id.org/ontologies-ULL/CO-META#hasDimensionCount"/>
+                                        <owl:hasValue rdf:datatype="http://www.w3.org/2001/XMLSchema#positiveInteger">2</owl:hasValue>
+                                    </owl:Restriction>
+                                </owl:intersectionOf>
+                            </owl:Class>
+                        </owl:someValuesFrom>
                     </owl:Restriction>
                 </owl:intersectionOf>
             </owl:Class>
         </owl:equivalentClass>
         <rdfs:subClassOf rdf:resource="https://w3id.org/ontologies-ULL/CO-META#ProblemData"/>
-        <rdfs:comment xml:lang="es">Datos del problema organizados como una matriz de valores de la misma naturaleza (p. ej., las distancias entre cada par de ciudades). Se deduce de la forma, por lo que no es necesario declararla.</rdfs:comment>
-        <rdfs:comment xml:lang="en">Problem data organized as a matrix of values of the same kind (e.g. the distances between each pair of cities). It is inferred from the shape, so it does not need to be asserted.</rdfs:comment>
+        <rdfs:comment xml:lang="es">Datos del problema organizados como una matriz (un array de dos dimensiones) de valores de la misma naturaleza (p. ej., las distancias entre cada par de ciudades). Se deduce de la forma, por lo que no es necesario declararla.</rdfs:comment>
+        <rdfs:comment xml:lang="en">Problem data organized as a matrix (an array of two dimensions) of values of the same kind (e.g. the distances between each pair of cities). It is inferred from the shape, so it does not need to be asserted.</rdfs:comment>
         <rdfs:label xml:lang="es">Datos matriciales</rdfs:label>
         <rdfs:label xml:lang="en">Matrix Data</rdfs:label>
-    </owl:Class>
-    
-
-
-    <!-- https://w3id.org/ontologies-ULL/CO-META#MatrixShape -->
-
-
-    <owl:Class rdf:about="https://w3id.org/ontologies-ULL/CO-META#MatrixShape">
-        <rdfs:subClassOf rdf:resource="http://qudt.org/schema/qudt/Matrix"/>
-        <rdfs:subClassOf rdf:resource="https://w3id.org/ontologies-ULL/CO-META#DataShape"/>
-        <rdfs:subClassOf>
-            <owl:Restriction>
-                <owl:onProperty rdf:resource="https://w3id.org/ontologies-ULL/CO-META#hasColumnCount"/>
-                <owl:cardinality rdf:datatype="http://www.w3.org/2001/XMLSchema#nonNegativeInteger">1</owl:cardinality>
-            </owl:Restriction>
-        </rdfs:subClassOf>
-        <rdfs:subClassOf>
-            <owl:Restriction>
-                <owl:onProperty rdf:resource="https://w3id.org/ontologies-ULL/CO-META#hasRowCount"/>
-                <owl:cardinality rdf:datatype="http://www.w3.org/2001/XMLSchema#nonNegativeInteger">1</owl:cardinality>
-            </owl:Restriction>
-        </rdfs:subClassOf>
-        <rdfs:comment xml:lang="es">Forma de una magnitud cuyos valores, todos de la misma naturaleza, se disponen en filas y columnas (p. ej., una matriz de distancias entre ciudades).</rdfs:comment>
-        <rdfs:comment xml:lang="en">Shape of a quantity whose values, all of the same kind, are arranged in rows and columns (e.g. a distance matrix between cities).</rdfs:comment>
-        <rdfs:label xml:lang="es">Forma matricial</rdfs:label>
-        <rdfs:label xml:lang="en">Matrix Shape</rdfs:label>
     </owl:Class>
     
 
@@ -3272,14 +3343,24 @@
                     <rdf:Description rdf:about="https://w3id.org/ontologies-ULL/CO-META#DecisionVariable"/>
                     <owl:Restriction>
                         <owl:onProperty rdf:resource="https://w3id.org/ontologies-ULL/CO-META#hasShape"/>
-                        <owl:someValuesFrom rdf:resource="https://w3id.org/ontologies-ULL/CO-META#MatrixShape"/>
+                        <owl:someValuesFrom>
+                            <owl:Class>
+                                <owl:intersectionOf rdf:parseType="Collection">
+                                    <rdf:Description rdf:about="https://w3id.org/ontologies-ULL/CO-META#ArrayShape"/>
+                                    <owl:Restriction>
+                                        <owl:onProperty rdf:resource="https://w3id.org/ontologies-ULL/CO-META#hasDimensionCount"/>
+                                        <owl:hasValue rdf:datatype="http://www.w3.org/2001/XMLSchema#positiveInteger">2</owl:hasValue>
+                                    </owl:Restriction>
+                                </owl:intersectionOf>
+                            </owl:Class>
+                        </owl:someValuesFrom>
                     </owl:Restriction>
                 </owl:intersectionOf>
             </owl:Class>
         </owl:equivalentClass>
         <rdfs:subClassOf rdf:resource="https://w3id.org/ontologies-ULL/CO-META#DecisionVariable"/>
-        <rdfs:comment xml:lang="en">Decision variable made up of a value for each pair of elements of two collections (e.g. whether each vehicle visits each customer). It is inferred from the shape, so it does not need to be asserted.</rdfs:comment>
-        <rdfs:comment xml:lang="es">Variable de decisión formada por un valor para cada par de elementos de dos colecciones (p. ej., si cada vehículo visita a cada cliente). Se deduce de la forma, por lo que no es necesario declararla.</rdfs:comment>
+        <rdfs:comment xml:lang="en">Decision variable made up of a value for each pair of elements of two collections, an array of two dimensions (e.g. whether each vehicle visits each customer). It is inferred from the shape, so it does not need to be asserted.</rdfs:comment>
+        <rdfs:comment xml:lang="es">Variable de decisión formada por un valor para cada par de elementos de dos colecciones, un array de dos dimensiones (p. ej., si cada vehículo visita a cada cliente). Se deduce de la forma, por lo que no es necesario declararla.</rdfs:comment>
         <rdfs:label xml:lang="en">Matrix Variable</rdfs:label>
         <rdfs:label xml:lang="es">Variable matricial</rdfs:label>
     </owl:Class>
@@ -6082,6 +6163,26 @@
      -->
 
 
+    <owl:Class>
+        <owl:intersectionOf rdf:parseType="Collection">
+            <rdf:Description rdf:about="https://w3id.org/ontologies-ULL/CO-META#ArrayShape"/>
+            <owl:Restriction>
+                <owl:onProperty rdf:resource="https://w3id.org/ontologies-ULL/CO-META#hasDimensionCount"/>
+                <owl:hasValue rdf:datatype="http://www.w3.org/2001/XMLSchema#positiveInteger">2</owl:hasValue>
+            </owl:Restriction>
+        </owl:intersectionOf>
+        <rdfs:subClassOf rdf:resource="http://qudt.org/schema/qudt/Matrix"/>
+    </owl:Class>
+    <rdf:Description>
+        <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#AllDisjointClasses"/>
+        <owl:members rdf:parseType="Collection">
+            <rdf:Description rdf:about="https://w3id.org/ontologies-ULL/CO-META#ArrayShape"/>
+            <rdf:Description rdf:about="https://w3id.org/ontologies-ULL/CO-META#CollectionShape"/>
+            <rdf:Description rdf:about="https://w3id.org/ontologies-ULL/CO-META#CompositeShape"/>
+            <rdf:Description rdf:about="https://w3id.org/ontologies-ULL/CO-META#ScalarShape"/>
+            <rdf:Description rdf:about="https://w3id.org/ontologies-ULL/CO-META#TableShape"/>
+        </owl:members>
+    </rdf:Description>
     <rdf:Description>
         <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#AllDisjointClasses"/>
         <owl:members rdf:parseType="Collection">
@@ -6113,16 +6214,6 @@
             <rdf:Description rdf:about="https://w3id.org/ontologies-ULL/CO-META#TraceLevel"/>
             <rdf:Description rdf:about="https://w3id.org/ontologies-ULL/CO-META#ValueDomain"/>
             <rdf:Description rdf:about="https://w3id.org/ontologies-ULL/CO-META#ValueSpecification"/>
-        </owl:members>
-    </rdf:Description>
-    <rdf:Description>
-        <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#AllDisjointClasses"/>
-        <owl:members rdf:parseType="Collection">
-            <rdf:Description rdf:about="https://w3id.org/ontologies-ULL/CO-META#CollectionShape"/>
-            <rdf:Description rdf:about="https://w3id.org/ontologies-ULL/CO-META#CompositeShape"/>
-            <rdf:Description rdf:about="https://w3id.org/ontologies-ULL/CO-META#MatrixShape"/>
-            <rdf:Description rdf:about="https://w3id.org/ontologies-ULL/CO-META#ScalarShape"/>
-            <rdf:Description rdf:about="https://w3id.org/ontologies-ULL/CO-META#TableShape"/>
         </owl:members>
     </rdf:Description>
     <rdf:Description>

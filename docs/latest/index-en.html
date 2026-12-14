@@ -17,7 +17,7 @@
 
 
 <!-- SCHEMA.ORG METADATA -->
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","url":"https://w3id.org/ontologies-ULL/CO-META","image":"http://vowl.visualdataweb.org/webvowl/#iri=https://w3id.org/ontologies-ULL/CO-META","name":"https://w3id.org/ontologies-ULL/CO-META", "headline":"This ontology provides a structured framework for the interoperability of data sources and applications in the context of combinatorial optimization metaheuristics.", "dateReleased":"Sun Dec 13 22:38:02 UTC 2026", "license":"http://creativecommons.org/licenses/by-nc-sa/4.0/", "author":[{"@type":"Person","name":"Eduardo Segredo (https://orcid.org/0000-0002-4085-4356)"},{"@type":"Person","name":"Gara Miranda Valladares (http://orcid.org/0000-0002-2181-0067)"},{"@type":"Person","name":"Iván Castilla Rodríguez (http://orcid.org/0000-0003-3933-2582)"},{"@type":"Person","name":"Miguel Luna García (http://orcid.org/0009-0006-6611-4360)"}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","url":"https://w3id.org/ontologies-ULL/CO-META","image":"http://vowl.visualdataweb.org/webvowl/#iri=https://w3id.org/ontologies-ULL/CO-META","name":"https://w3id.org/ontologies-ULL/CO-META", "headline":"This ontology provides a structured framework for the interoperability of data sources and applications in the context of combinatorial optimization metaheuristics.", "dateReleased":"Mon Dec 14 00:35:29 UTC 2026", "license":"http://creativecommons.org/licenses/by-nc-sa/4.0/", "author":[{"@type":"Person","name":"Eduardo Segredo (https://orcid.org/0000-0002-4085-4356)"},{"@type":"Person","name":"Gara Miranda Valladares (http://orcid.org/0000-0002-2181-0067)"},{"@type":"Person","name":"Iván Castilla Rodríguez (http://orcid.org/0000-0003-3933-2582)"},{"@type":"Person","name":"Miguel Luna García (http://orcid.org/0009-0006-6611-4360)"}]}</script>
 
 <script src="resources/jquery.js"></script> 
 <script src="resources/marked.min.js"></script> 
@@ -136,6 +136,14 @@ This ontology has the following classes and properties.</span>
          title="https://w3id.org/ontologies-ULL/CO-META#ArchiveUpdateComponent">Archive Update Component</a>
    </li>
    <li>
+      <a href="#ArrayData"
+         title="https://w3id.org/ontologies-ULL/CO-META#ArrayData">Array Data</a>
+   </li>
+   <li>
+      <a href="#ArrayShape"
+         title="https://w3id.org/ontologies-ULL/CO-META#ArrayShape">Array Shape</a>
+   </li>
+   <li>
       <a href="#BaseType"
          title="https://w3id.org/ontologies-ULL/CO-META#BaseType">Base Type</a>
    </li>
@@ -251,6 +259,10 @@ This ontology has the following classes and properties.</span>
          title="https://w3id.org/ontologies-ULL/CO-META#DeterministicParameterControlComponent">Deterministic Parameter Control Component</a>
    </li>
    <li>
+      <a href="#Dimension"
+         title="https://w3id.org/ontologies-ULL/CO-META#Dimension">Dimension</a>
+   </li>
+   <li>
       <a href="#DistinctSequenceShape"
          title="https://w3id.org/ontologies-ULL/CO-META#DistinctSequenceShape">Distinct Sequence Shape</a>
    </li>
@@ -361,10 +373,6 @@ This ontology has the following classes and properties.</span>
    <li>
       <a href="#MatrixData"
          title="https://w3id.org/ontologies-ULL/CO-META#MatrixData">Matrix Data</a>
-   </li>
-   <li>
-      <a href="#MatrixShape"
-         title="https://w3id.org/ontologies-ULL/CO-META#MatrixShape">Matrix Shape</a>
    </li>
    <li>
       <a href="#MatrixVariable"
@@ -736,10 +744,6 @@ This ontology has the following classes and properties.</span>
          title="https://w3id.org/ontologies-ULL/CO-META#hasColumn">has column</a>
    </li>
    <li>
-      <a href="#hasColumnCount"
-         title="https://w3id.org/ontologies-ULL/CO-META#hasColumnCount">has column count</a>
-   </li>
-   <li>
       <a href="#hasColumnMapping"
          title="https://w3id.org/ontologies-ULL/CO-META#hasColumnMapping">has column mapping</a>
    </li>
@@ -782,6 +786,10 @@ This ontology has the following classes and properties.</span>
          title="https://w3id.org/ontologies-ULL/CO-META#hasDataStructure">
          <span>has Data Structure</span>
       </a>
+   </li>
+   <li>
+      <a href="#hasDimension"
+         title="https://w3id.org/ontologies-ULL/CO-META#hasDimension">has dimension</a>
    </li>
    <li>
       <a href="#hasExclusiveLowerBound"
@@ -911,6 +919,9 @@ This ontology has the following classes and properties.</span>
          title="https://w3id.org/ontologies-ULL/CO-META#hasShape">has shape</a>
    </li>
    <li>
+      <a href="#hasSize" title="https://w3id.org/ontologies-ULL/CO-META#hasSize">has size</a>
+   </li>
+   <li>
       <a href="#hasSolution"
          title="https://w3id.org/ontologies-ULL/CO-META#hasSolution">has solution</a>
    </li>
@@ -1037,6 +1048,10 @@ This ontology has the following classes and properties.</span>
    <li>
       <a href="#hasDelimiter"
          title="https://w3id.org/ontologies-ULL/CO-META#hasDelimiter">has delimiter</a>
+   </li>
+   <li>
+      <a href="#hasDimensionCount"
+         title="https://w3id.org/ontologies-ULL/CO-META#hasDimensionCount">has dimension count</a>
    </li>
    <li>
       <a href="#hasDimensionIndex"
@@ -1492,6 +1507,8 @@ This section provides details for each class and property defined by CO-META.
   <li><a href="#AdaptiveParameterControlComponent" title="https://w3id.org/ontologies-ULL/CO-META#AdaptiveParameterControlComponent">Adaptive Parameter Control Component</a></li>
   <li><a href="#AntConstructionComponent" title="https://w3id.org/ontologies-ULL/CO-META#AntConstructionComponent">Ant Construction Component</a></li>
   <li><a href="#ArchiveUpdateComponent" title="https://w3id.org/ontologies-ULL/CO-META#ArchiveUpdateComponent">Archive Update Component</a></li>
+  <li><a href="#ArrayData" title="https://w3id.org/ontologies-ULL/CO-META#ArrayData">Array Data</a></li>
+  <li><a href="#ArrayShape" title="https://w3id.org/ontologies-ULL/CO-META#ArrayShape">Array Shape</a></li>
   <li><a href="#BaseType" title="https://w3id.org/ontologies-ULL/CO-META#BaseType">Base Type</a></li>
   <li><a href="#BestCandidateAcceptanceComponent" title="https://w3id.org/ontologies-ULL/CO-META#BestCandidateAcceptanceComponent">Best Candidate Acceptance Component</a></li>
   <li><a href="#BestImprovementLocalSearchComponent" title="https://w3id.org/ontologies-ULL/CO-META#BestImprovementLocalSearchComponent">Best Improvement Local Search Component</a></li>
@@ -1521,6 +1538,7 @@ This section provides details for each class and property defined by CO-META.
   <li><a href="#DecisionVariable" title="https://w3id.org/ontologies-ULL/CO-META#DecisionVariable">Decision Variable</a></li>
   <li><a href="#DerivedQuantity" title="https://w3id.org/ontologies-ULL/CO-META#DerivedQuantity">Derived Quantity</a></li>
   <li><a href="#DeterministicParameterControlComponent" title="https://w3id.org/ontologies-ULL/CO-META#DeterministicParameterControlComponent">Deterministic Parameter Control Component</a></li>
+  <li><a href="#Dimension" title="https://w3id.org/ontologies-ULL/CO-META#Dimension">Dimension</a></li>
   <li><a href="#DistinctSequenceShape" title="https://w3id.org/ontologies-ULL/CO-META#DistinctSequenceShape">Distinct Sequence Shape</a></li>
   <li><a href="#DiversityPreservationComponent" title="https://w3id.org/ontologies-ULL/CO-META#DiversityPreservationComponent">Diversity Preservation Component</a></li>
   <li><a href="#DomainMember" title="https://w3id.org/ontologies-ULL/CO-META#DomainMember">Domain Member</a></li>
@@ -1549,7 +1567,6 @@ This section provides details for each class and property defined by CO-META.
   <li><a href="#LocalSearchMetaheuristic" title="https://w3id.org/ontologies-ULL/CO-META#LocalSearchMetaheuristic">Local Search Metaheuristic</a></li>
   <li><a href="#LoopComponent" title="https://w3id.org/ontologies-ULL/CO-META#LoopComponent">Loop Component</a></li>
   <li><a href="#MatrixData" title="https://w3id.org/ontologies-ULL/CO-META#MatrixData">Matrix Data</a></li>
-  <li><a href="#MatrixShape" title="https://w3id.org/ontologies-ULL/CO-META#MatrixShape">Matrix Shape</a></li>
   <li><a href="#MatrixVariable" title="https://w3id.org/ontologies-ULL/CO-META#MatrixVariable">Matrix Variable</a></li>
   <li><a href="#MaximizationObjective" title="https://w3id.org/ontologies-ULL/CO-META#MaximizationObjective">Maximization Objective</a></li>
   <li><a href="#MemeticAlgorithm" title="https://w3id.org/ontologies-ULL/CO-META#MemeticAlgorithm">Memetic Algorithm</a></li>
@@ -1754,6 +1771,54 @@ This section provides details for each class and property defined by CO-META.
    </dd>
   </dl>
  </div>
+ <div class="entity" id="ArrayData">
+  <h3>Array Data<sup class="type-c" title="class">c</sup> <span class="backlink"> back to <a href="#toc">ToC</a> or <a href="#classes">Class ToC</a> </span></h3>
+  <p><strong>IRI:</strong> https://w3id.org/ontologies-ULL/CO-META#ArrayData</p>
+  <div class="comment">
+   <span class="markdown">Problem data organized as an array of values of the same kind, of any number of dimensions (e.g. the maximum load of each nurse in each day and shift). It is inferred from the shape, so it does not need to be asserted.</span>
+  </div>
+  <dl class="description">
+   <dt>
+    is equivalent to
+   </dt>
+   <dd>
+    <a href="#ProblemData" title="https://w3id.org/ontologies-ULL/CO-META#ProblemData">Problem Data</a> <sup class="type-c" title="class">c</sup> <span class="logic">and</span> (<a href="#hasShape" title="https://w3id.org/ontologies-ULL/CO-META#hasShape">has shape</a> <sup class="type-op" title="object property">op</sup> <span class="logic">some</span> <a href="#ArrayShape" title="https://w3id.org/ontologies-ULL/CO-META#ArrayShape">Array Shape</a> <sup class="type-c" title="class">c</sup>)
+   </dd>
+   <dt>
+    has super-classes
+   </dt>
+   <dd>
+    <a href="#ProblemData" title="https://w3id.org/ontologies-ULL/CO-META#ProblemData">Problem Data</a> <sup class="type-c" title="class">c</sup>
+   </dd>
+  </dl>
+ </div>
+ <div class="entity" id="ArrayShape">
+  <h3>Array Shape<sup class="type-c" title="class">c</sup> <span class="backlink"> back to <a href="#toc">ToC</a> or <a href="#classes">Class ToC</a> </span></h3>
+  <p><strong>IRI:</strong> https://w3id.org/ontologies-ULL/CO-META#ArrayShape</p>
+  <div class="comment">
+   <span class="markdown">Shape of a quantity whose values, all of the same kind, are arranged along one or more dimensions, each with its size (e.g. a distance matrix between cities, or the load of each nurse in each day and shift), like the n-dimensional arrays of MiniZinc (Nethercote et al., 2007). The values are given in row-major order. Decision variables have at most two dimensions.</span>
+  </div>
+  <dl class="description">
+   <dt>
+    has super-classes
+   </dt>
+   <dd>
+    <a href="http://qudt.org/schema/qudt/Array" target="_blank" title="http://qudt.org/schema/qudt/Array">Array</a> <sup class="type-c" title="class">c</sup>, <a href="#DataShape" title="https://w3id.org/ontologies-ULL/CO-META#DataShape">Data Shape</a> <sup class="type-c" title="class">c</sup>
+   </dd>
+   <dt>
+    is in domain of
+   </dt>
+   <dd>
+    <a href="#hasDimension" title="https://w3id.org/ontologies-ULL/CO-META#hasDimension">has dimension</a> <sup class="type-op" title="object property">op</sup>, <a href="#hasDimensionCount" title="https://w3id.org/ontologies-ULL/CO-META#hasDimensionCount">has dimension count</a> <sup class="type-dp" title="data property">dp</sup>
+   </dd>
+   <dt>
+    is disjoint with
+   </dt>
+   <dd>
+    <a href="#CollectionShape" title="https://w3id.org/ontologies-ULL/CO-META#CollectionShape">Collection Shape</a> <sup class="type-c" title="class">c</sup>, <a href="#CompositeShape" title="https://w3id.org/ontologies-ULL/CO-META#CompositeShape">Composite Shape</a> <sup class="type-c" title="class">c</sup>, <a href="#ScalarShape" title="https://w3id.org/ontologies-ULL/CO-META#ScalarShape">Scalar Shape</a> <sup class="type-c" title="class">c</sup>, <a href="#TableShape" title="https://w3id.org/ontologies-ULL/CO-META#TableShape">Table Shape</a> <sup class="type-c" title="class">c</sup>
+   </dd>
+  </dl>
+ </div>
  <div class="entity" id="BaseType">
   <h3>Base Type<sup class="type-c" title="class">c</sup> <span class="backlink"> back to <a href="#toc">ToC</a> or <a href="#classes">Class ToC</a> </span></h3>
   <p><strong>IRI:</strong> https://w3id.org/ontologies-ULL/CO-META#BaseType</p>
@@ -1885,7 +1950,7 @@ This section provides details for each class and property defined by CO-META.
     is disjoint with
    </dt>
    <dd>
-    <a href="#CompositeShape" title="https://w3id.org/ontologies-ULL/CO-META#CompositeShape">Composite Shape</a> <sup class="type-c" title="class">c</sup>, <a href="#MatrixShape" title="https://w3id.org/ontologies-ULL/CO-META#MatrixShape">Matrix Shape</a> <sup class="type-c" title="class">c</sup>, <a href="#ScalarShape" title="https://w3id.org/ontologies-ULL/CO-META#ScalarShape">Scalar Shape</a> <sup class="type-c" title="class">c</sup>, <a href="#TableShape" title="https://w3id.org/ontologies-ULL/CO-META#TableShape">Table Shape</a> <sup class="type-c" title="class">c</sup>
+    <a href="#ArrayShape" title="https://w3id.org/ontologies-ULL/CO-META#ArrayShape">Array Shape</a> <sup class="type-c" title="class">c</sup>, <a href="#CompositeShape" title="https://w3id.org/ontologies-ULL/CO-META#CompositeShape">Composite Shape</a> <sup class="type-c" title="class">c</sup>, <a href="#ScalarShape" title="https://w3id.org/ontologies-ULL/CO-META#ScalarShape">Scalar Shape</a> <sup class="type-c" title="class">c</sup>, <a href="#TableShape" title="https://w3id.org/ontologies-ULL/CO-META#TableShape">Table Shape</a> <sup class="type-c" title="class">c</sup>
    </dd>
   </dl>
  </div>
@@ -2036,7 +2101,7 @@ This section provides details for each class and property defined by CO-META.
     is disjoint with
    </dt>
    <dd>
-    <a href="#CollectionShape" title="https://w3id.org/ontologies-ULL/CO-META#CollectionShape">Collection Shape</a> <sup class="type-c" title="class">c</sup>, <a href="#MatrixShape" title="https://w3id.org/ontologies-ULL/CO-META#MatrixShape">Matrix Shape</a> <sup class="type-c" title="class">c</sup>, <a href="#ScalarShape" title="https://w3id.org/ontologies-ULL/CO-META#ScalarShape">Scalar Shape</a> <sup class="type-c" title="class">c</sup>, <a href="#TableShape" title="https://w3id.org/ontologies-ULL/CO-META#TableShape">Table Shape</a> <sup class="type-c" title="class">c</sup>
+    <a href="#ArrayShape" title="https://w3id.org/ontologies-ULL/CO-META#ArrayShape">Array Shape</a> <sup class="type-c" title="class">c</sup>, <a href="#CollectionShape" title="https://w3id.org/ontologies-ULL/CO-META#CollectionShape">Collection Shape</a> <sup class="type-c" title="class">c</sup>, <a href="#ScalarShape" title="https://w3id.org/ontologies-ULL/CO-META#ScalarShape">Scalar Shape</a> <sup class="type-c" title="class">c</sup>, <a href="#TableShape" title="https://w3id.org/ontologies-ULL/CO-META#TableShape">Table Shape</a> <sup class="type-c" title="class">c</sup>
    </dd>
   </dl>
  </div>
@@ -2349,7 +2414,7 @@ This section provides details for each class and property defined by CO-META.
     has sub-classes
    </dt>
    <dd>
-    <a href="#CollectionShape" title="https://w3id.org/ontologies-ULL/CO-META#CollectionShape">Collection Shape</a> <sup class="type-c" title="class">c</sup>, <a href="#CompositeShape" title="https://w3id.org/ontologies-ULL/CO-META#CompositeShape">Composite Shape</a> <sup class="type-c" title="class">c</sup>, <a href="#MatrixShape" title="https://w3id.org/ontologies-ULL/CO-META#MatrixShape">Matrix Shape</a> <sup class="type-c" title="class">c</sup>, <a href="#ScalarShape" title="https://w3id.org/ontologies-ULL/CO-META#ScalarShape">Scalar Shape</a> <sup class="type-c" title="class">c</sup>, <a href="#TableShape" title="https://w3id.org/ontologies-ULL/CO-META#TableShape">Table Shape</a> <sup class="type-c" title="class">c</sup>
+    <a href="#ArrayShape" title="https://w3id.org/ontologies-ULL/CO-META#ArrayShape">Array Shape</a> <sup class="type-c" title="class">c</sup>, <a href="#CollectionShape" title="https://w3id.org/ontologies-ULL/CO-META#CollectionShape">Collection Shape</a> <sup class="type-c" title="class">c</sup>, <a href="#CompositeShape" title="https://w3id.org/ontologies-ULL/CO-META#CompositeShape">Composite Shape</a> <sup class="type-c" title="class">c</sup>, <a href="#ScalarShape" title="https://w3id.org/ontologies-ULL/CO-META#ScalarShape">Scalar Shape</a> <sup class="type-c" title="class">c</sup>, <a href="#TableShape" title="https://w3id.org/ontologies-ULL/CO-META#TableShape">Table Shape</a> <sup class="type-c" title="class">c</sup>
    </dd>
    <dt>
     is in range of
@@ -2470,6 +2535,27 @@ This section provides details for each class and property defined by CO-META.
    </dt>
    <dd>
     <a href="#GeometricCoolingComponent" title="https://w3id.org/ontologies-ULL/CO-META#GeometricCoolingComponent">Geometric Cooling Component</a> <sup class="type-c" title="class">c</sup>, <a href="#GeometricScheduleComponent" title="https://w3id.org/ontologies-ULL/CO-META#GeometricScheduleComponent">Geometric Schedule Component</a> <sup class="type-c" title="class">c</sup>, <a href="#LinearScheduleComponent" title="https://w3id.org/ontologies-ULL/CO-META#LinearScheduleComponent">Linear Schedule Component</a> <sup class="type-c" title="class">c</sup>
+   </dd>
+  </dl>
+ </div>
+ <div class="entity" id="Dimension">
+  <h3>Dimension<sup class="type-c" title="class">c</sup> <span class="backlink"> back to <a href="#toc">ToC</a> or <a href="#classes">Class ToC</a> </span></h3>
+  <p><strong>IRI:</strong> https://w3id.org/ontologies-ULL/CO-META#Dimension</p>
+  <div class="comment">
+   <span class="markdown">Dimension of an array: its position among the dimensions and its size.</span>
+  </div>
+  <dl class="description">
+   <dt>
+    is in domain of
+   </dt>
+   <dd>
+    <a href="#hasPosition" title="https://w3id.org/ontologies-ULL/CO-META#hasPosition">has position</a> <sup class="type-dp" title="data property">dp</sup>, <a href="#hasSize" title="https://w3id.org/ontologies-ULL/CO-META#hasSize">has size</a> <sup class="type-op" title="object property">op</sup>
+   </dd>
+   <dt>
+    is in range of
+   </dt>
+   <dd>
+    <a href="#hasDimension" title="https://w3id.org/ontologies-ULL/CO-META#hasDimension">has dimension</a> <sup class="type-op" title="object property">op</sup>
    </dd>
   </dl>
  </div>
@@ -3032,14 +3118,14 @@ This section provides details for each class and property defined by CO-META.
   <h3>Matrix Data<sup class="type-c" title="class">c</sup> <span class="backlink"> back to <a href="#toc">ToC</a> or <a href="#classes">Class ToC</a> </span></h3>
   <p><strong>IRI:</strong> https://w3id.org/ontologies-ULL/CO-META#MatrixData</p>
   <div class="comment">
-   <span class="markdown">Problem data organized as a matrix of values of the same kind (e.g. the distances between each pair of cities). It is inferred from the shape, so it does not need to be asserted.</span>
+   <span class="markdown">Problem data organized as a matrix (an array of two dimensions) of values of the same kind (e.g. the distances between each pair of cities). It is inferred from the shape, so it does not need to be asserted.</span>
   </div>
   <dl class="description">
    <dt>
     is equivalent to
    </dt>
    <dd>
-    <a href="#ProblemData" title="https://w3id.org/ontologies-ULL/CO-META#ProblemData">Problem Data</a> <sup class="type-c" title="class">c</sup> <span class="logic">and</span> (<a href="#hasShape" title="https://w3id.org/ontologies-ULL/CO-META#hasShape">has shape</a> <sup class="type-op" title="object property">op</sup> <span class="logic">some</span> <a href="#MatrixShape" title="https://w3id.org/ontologies-ULL/CO-META#MatrixShape">Matrix Shape</a> <sup class="type-c" title="class">c</sup>)
+    <a href="#ProblemData" title="https://w3id.org/ontologies-ULL/CO-META#ProblemData">Problem Data</a> <sup class="type-c" title="class">c</sup> <span class="logic">and</span> (<a href="#hasShape" title="https://w3id.org/ontologies-ULL/CO-META#hasShape">has shape</a> <sup class="type-op" title="object property">op</sup> <span class="logic">some</span> <a href="#ArrayShape" title="https://w3id.org/ontologies-ULL/CO-META#ArrayShape">Array Shape</a> <sup class="type-c" title="class">c</sup> <span class="logic">and</span> (<a href="#hasDimensionCount" title="https://w3id.org/ontologies-ULL/CO-META#hasDimensionCount">has dimension count</a> <sup class="type-dp" title="data property">dp</sup> <span class="logic">value</span> 2))
    </dd>
    <dt>
     has super-classes
@@ -3049,45 +3135,18 @@ This section provides details for each class and property defined by CO-META.
    </dd>
   </dl>
  </div>
- <div class="entity" id="MatrixShape">
-  <h3>Matrix Shape<sup class="type-c" title="class">c</sup> <span class="backlink"> back to <a href="#toc">ToC</a> or <a href="#classes">Class ToC</a> </span></h3>
-  <p><strong>IRI:</strong> https://w3id.org/ontologies-ULL/CO-META#MatrixShape</p>
-  <div class="comment">
-   <span class="markdown">Shape of a quantity whose values, all of the same kind, are arranged in rows and columns (e.g. a distance matrix between cities).</span>
-  </div>
-  <dl class="description">
-   <dt>
-    has super-classes
-   </dt>
-   <dd>
-    <a href="#DataShape" title="https://w3id.org/ontologies-ULL/CO-META#DataShape">Data Shape</a> <sup class="type-c" title="class">c</sup>, <a href="http://qudt.org/schema/qudt/Matrix" target="_blank" title="http://qudt.org/schema/qudt/Matrix">Matrix</a> <sup class="type-c" title="class">c</sup>
-   </dd>
-   <dt>
-    is in domain of
-   </dt>
-   <dd>
-    <a href="#hasColumnCount" title="https://w3id.org/ontologies-ULL/CO-META#hasColumnCount">has column count</a> <sup class="type-op" title="object property">op</sup>, <a href="#hasRowCount" title="https://w3id.org/ontologies-ULL/CO-META#hasRowCount">has row count</a> <sup class="type-op" title="object property">op</sup>
-   </dd>
-   <dt>
-    is disjoint with
-   </dt>
-   <dd>
-    <a href="#CollectionShape" title="https://w3id.org/ontologies-ULL/CO-META#CollectionShape">Collection Shape</a> <sup class="type-c" title="class">c</sup>, <a href="#CompositeShape" title="https://w3id.org/ontologies-ULL/CO-META#CompositeShape">Composite Shape</a> <sup class="type-c" title="class">c</sup>, <a href="#ScalarShape" title="https://w3id.org/ontologies-ULL/CO-META#ScalarShape">Scalar Shape</a> <sup class="type-c" title="class">c</sup>, <a href="#TableShape" title="https://w3id.org/ontologies-ULL/CO-META#TableShape">Table Shape</a> <sup class="type-c" title="class">c</sup>
-   </dd>
-  </dl>
- </div>
  <div class="entity" id="MatrixVariable">
   <h3>Matrix Variable<sup class="type-c" title="class">c</sup> <span class="backlink"> back to <a href="#toc">ToC</a> or <a href="#classes">Class ToC</a> </span></h3>
   <p><strong>IRI:</strong> https://w3id.org/ontologies-ULL/CO-META#MatrixVariable</p>
   <div class="comment">
-   <span class="markdown">Decision variable made up of a value for each pair of elements of two collections (e.g. whether each vehicle visits each customer). It is inferred from the shape, so it does not need to be asserted.</span>
+   <span class="markdown">Decision variable made up of a value for each pair of elements of two collections, an array of two dimensions (e.g. whether each vehicle visits each customer). It is inferred from the shape, so it does not need to be asserted.</span>
   </div>
   <dl class="description">
    <dt>
     is equivalent to
    </dt>
    <dd>
-    <a href="#DecisionVariable" title="https://w3id.org/ontologies-ULL/CO-META#DecisionVariable">Decision Variable</a> <sup class="type-c" title="class">c</sup> <span class="logic">and</span> (<a href="#hasShape" title="https://w3id.org/ontologies-ULL/CO-META#hasShape">has shape</a> <sup class="type-op" title="object property">op</sup> <span class="logic">some</span> <a href="#MatrixShape" title="https://w3id.org/ontologies-ULL/CO-META#MatrixShape">Matrix Shape</a> <sup class="type-c" title="class">c</sup>)
+    <a href="#DecisionVariable" title="https://w3id.org/ontologies-ULL/CO-META#DecisionVariable">Decision Variable</a> <sup class="type-c" title="class">c</sup> <span class="logic">and</span> (<a href="#hasShape" title="https://w3id.org/ontologies-ULL/CO-META#hasShape">has shape</a> <sup class="type-op" title="object property">op</sup> <span class="logic">some</span> <a href="#ArrayShape" title="https://w3id.org/ontologies-ULL/CO-META#ArrayShape">Array Shape</a> <sup class="type-c" title="class">c</sup> <span class="logic">and</span> (<a href="#hasDimensionCount" title="https://w3id.org/ontologies-ULL/CO-META#hasDimensionCount">has dimension count</a> <sup class="type-dp" title="data property">dp</sup> <span class="logic">value</span> 2))
    </dd>
    <dt>
     has super-classes
@@ -3962,7 +4021,7 @@ This section provides details for each class and property defined by CO-META.
     has sub-classes
    </dt>
    <dd>
-    <a href="#Column" title="https://w3id.org/ontologies-ULL/CO-META#Column">Column</a> <sup class="type-c" title="class">c</sup>, <a href="#InputParameter" title="https://w3id.org/ontologies-ULL/CO-META#InputParameter">Input Parameter</a> <sup class="type-c" title="class">c</sup>, <a href="#MatrixData" title="https://w3id.org/ontologies-ULL/CO-META#MatrixData">Matrix Data</a> <sup class="type-c" title="class">c</sup>, <a href="#TableData" title="https://w3id.org/ontologies-ULL/CO-META#TableData">Table Data</a> <sup class="type-c" title="class">c</sup>
+    <a href="#ArrayData" title="https://w3id.org/ontologies-ULL/CO-META#ArrayData">Array Data</a> <sup class="type-c" title="class">c</sup>, <a href="#Column" title="https://w3id.org/ontologies-ULL/CO-META#Column">Column</a> <sup class="type-c" title="class">c</sup>, <a href="#InputParameter" title="https://w3id.org/ontologies-ULL/CO-META#InputParameter">Input Parameter</a> <sup class="type-c" title="class">c</sup>, <a href="#MatrixData" title="https://w3id.org/ontologies-ULL/CO-META#MatrixData">Matrix Data</a> <sup class="type-c" title="class">c</sup>, <a href="#TableData" title="https://w3id.org/ontologies-ULL/CO-META#TableData">Table Data</a> <sup class="type-c" title="class">c</sup>
    </dd>
    <dt>
     is in domain of
@@ -4244,7 +4303,7 @@ This section provides details for each class and property defined by CO-META.
     is disjoint with
    </dt>
    <dd>
-    <a href="#CollectionShape" title="https://w3id.org/ontologies-ULL/CO-META#CollectionShape">Collection Shape</a> <sup class="type-c" title="class">c</sup>, <a href="#CompositeShape" title="https://w3id.org/ontologies-ULL/CO-META#CompositeShape">Composite Shape</a> <sup class="type-c" title="class">c</sup>, <a href="#MatrixShape" title="https://w3id.org/ontologies-ULL/CO-META#MatrixShape">Matrix Shape</a> <sup class="type-c" title="class">c</sup>, <a href="#TableShape" title="https://w3id.org/ontologies-ULL/CO-META#TableShape">Table Shape</a> <sup class="type-c" title="class">c</sup>
+    <a href="#ArrayShape" title="https://w3id.org/ontologies-ULL/CO-META#ArrayShape">Array Shape</a> <sup class="type-c" title="class">c</sup>, <a href="#CollectionShape" title="https://w3id.org/ontologies-ULL/CO-META#CollectionShape">Collection Shape</a> <sup class="type-c" title="class">c</sup>, <a href="#CompositeShape" title="https://w3id.org/ontologies-ULL/CO-META#CompositeShape">Composite Shape</a> <sup class="type-c" title="class">c</sup>, <a href="#TableShape" title="https://w3id.org/ontologies-ULL/CO-META#TableShape">Table Shape</a> <sup class="type-c" title="class">c</sup>
    </dd>
   </dl>
  </div>
@@ -4697,7 +4756,7 @@ This section provides details for each class and property defined by CO-META.
     is disjoint with
    </dt>
    <dd>
-    <a href="#CollectionShape" title="https://w3id.org/ontologies-ULL/CO-META#CollectionShape">Collection Shape</a> <sup class="type-c" title="class">c</sup>, <a href="#CompositeShape" title="https://w3id.org/ontologies-ULL/CO-META#CompositeShape">Composite Shape</a> <sup class="type-c" title="class">c</sup>, <a href="#MatrixShape" title="https://w3id.org/ontologies-ULL/CO-META#MatrixShape">Matrix Shape</a> <sup class="type-c" title="class">c</sup>, <a href="#ScalarShape" title="https://w3id.org/ontologies-ULL/CO-META#ScalarShape">Scalar Shape</a> <sup class="type-c" title="class">c</sup>
+    <a href="#ArrayShape" title="https://w3id.org/ontologies-ULL/CO-META#ArrayShape">Array Shape</a> <sup class="type-c" title="class">c</sup>, <a href="#CollectionShape" title="https://w3id.org/ontologies-ULL/CO-META#CollectionShape">Collection Shape</a> <sup class="type-c" title="class">c</sup>, <a href="#CompositeShape" title="https://w3id.org/ontologies-ULL/CO-META#CompositeShape">Composite Shape</a> <sup class="type-c" title="class">c</sup>, <a href="#ScalarShape" title="https://w3id.org/ontologies-ULL/CO-META#ScalarShape">Scalar Shape</a> <sup class="type-c" title="class">c</sup>
    </dd>
   </dl>
  </div>
@@ -4917,7 +4976,7 @@ This section provides details for each class and property defined by CO-META.
     is in range of
    </dt>
    <dd>
-    <a href="#hasColumnCount" title="https://w3id.org/ontologies-ULL/CO-META#hasColumnCount">has column count</a> <sup class="type-op" title="object property">op</sup>, <a href="#hasExclusiveLowerBound" title="https://w3id.org/ontologies-ULL/CO-META#hasExclusiveLowerBound">has exclusive lower bound</a> <sup class="type-op" title="object property">op</sup>, <a href="#hasExclusiveUpperBound" title="https://w3id.org/ontologies-ULL/CO-META#hasExclusiveUpperBound">has exclusive upper bound</a> <sup class="type-op" title="object property">op</sup>, <a href="#hasFieldDefault" title="https://w3id.org/ontologies-ULL/CO-META#hasFieldDefault">has field default</a> <sup class="type-op" title="object property">op</sup>, <a href="#hasLength" title="https://w3id.org/ontologies-ULL/CO-META#hasLength">has length</a> <sup class="type-op" title="object property">op</sup>, <a href="#hasLowerBound" title="https://w3id.org/ontologies-ULL/CO-META#hasLowerBound">has lower bound</a> <sup class="type-op" title="object property">op</sup>, <a href="#hasPenaltyWeight" title="https://w3id.org/ontologies-ULL/CO-META#hasPenaltyWeight">has penalty weight</a> <sup class="type-op" title="object property">op</sup>, <a href="#hasRowCount" title="https://w3id.org/ontologies-ULL/CO-META#hasRowCount">has row count</a> <sup class="type-op" title="object property">op</sup>, <a href="#hasUpperBound" title="https://w3id.org/ontologies-ULL/CO-META#hasUpperBound">has upper bound</a> <sup class="type-op" title="object property">op</sup>, <a href="#hasWeight" title="https://w3id.org/ontologies-ULL/CO-META#hasWeight">has weight</a> <sup class="type-op" title="object property">op</sup>
+    <a href="#hasExclusiveLowerBound" title="https://w3id.org/ontologies-ULL/CO-META#hasExclusiveLowerBound">has exclusive lower bound</a> <sup class="type-op" title="object property">op</sup>, <a href="#hasExclusiveUpperBound" title="https://w3id.org/ontologies-ULL/CO-META#hasExclusiveUpperBound">has exclusive upper bound</a> <sup class="type-op" title="object property">op</sup>, <a href="#hasFieldDefault" title="https://w3id.org/ontologies-ULL/CO-META#hasFieldDefault">has field default</a> <sup class="type-op" title="object property">op</sup>, <a href="#hasLength" title="https://w3id.org/ontologies-ULL/CO-META#hasLength">has length</a> <sup class="type-op" title="object property">op</sup>, <a href="#hasLowerBound" title="https://w3id.org/ontologies-ULL/CO-META#hasLowerBound">has lower bound</a> <sup class="type-op" title="object property">op</sup>, <a href="#hasPenaltyWeight" title="https://w3id.org/ontologies-ULL/CO-META#hasPenaltyWeight">has penalty weight</a> <sup class="type-op" title="object property">op</sup>, <a href="#hasRowCount" title="https://w3id.org/ontologies-ULL/CO-META#hasRowCount">has row count</a> <sup class="type-op" title="object property">op</sup>, <a href="#hasSize" title="https://w3id.org/ontologies-ULL/CO-META#hasSize">has size</a> <sup class="type-op" title="object property">op</sup>, <a href="#hasUpperBound" title="https://w3id.org/ontologies-ULL/CO-META#hasUpperBound">has upper bound</a> <sup class="type-op" title="object property">op</sup>, <a href="#hasWeight" title="https://w3id.org/ontologies-ULL/CO-META#hasWeight">has weight</a> <sup class="type-op" title="object property">op</sup>
    </dd>
    <dt>
     is disjoint with
@@ -4987,7 +5046,6 @@ This section provides details for each class and property defined by CO-META.
   <li><a href="#hasCandidateInput" title="https://w3id.org/ontologies-ULL/CO-META#hasCandidateInput">has candidate input</a></li>
   <li><a href="#hasCandidateOutput" title="https://w3id.org/ontologies-ULL/CO-META#hasCandidateOutput">has candidate output</a></li>
   <li><a href="#hasColumn" title="https://w3id.org/ontologies-ULL/CO-META#hasColumn">has column</a></li>
-  <li><a href="#hasColumnCount" title="https://w3id.org/ontologies-ULL/CO-META#hasColumnCount">has column count</a></li>
   <li><a href="#hasColumnMapping" title="https://w3id.org/ontologies-ULL/CO-META#hasColumnMapping">has column mapping</a></li>
   <li><a href="#hasComponent" title="https://w3id.org/ontologies-ULL/CO-META#hasComponent">has component</a></li>
   <li><a href="#hasConfiguration" title="https://w3id.org/ontologies-ULL/CO-META#hasConfiguration">has configuration</a></li>
@@ -4998,6 +5056,7 @@ This section provides details for each class and property defined by CO-META.
   <li><a href="#hasCurrentOutput" title="https://w3id.org/ontologies-ULL/CO-META#hasCurrentOutput">has current output</a></li>
   <li><a href="#hasDataBinding" title="https://w3id.org/ontologies-ULL/CO-META#hasDataBinding">has data binding</a></li>
   <li><a href="#hasDataStructure" title="https://w3id.org/ontologies-ULL/CO-META#hasDataStructure"> <span>has Data Structure</span> </a></li>
+  <li><a href="#hasDimension" title="https://w3id.org/ontologies-ULL/CO-META#hasDimension">has dimension</a></li>
   <li><a href="#hasExclusiveLowerBound" title="https://w3id.org/ontologies-ULL/CO-META#hasExclusiveLowerBound">has exclusive lower bound</a></li>
   <li><a href="#hasExclusiveUpperBound" title="https://w3id.org/ontologies-ULL/CO-META#hasExclusiveUpperBound">has exclusive upper bound</a></li>
   <li><a href="#hasExecution" title="https://w3id.org/ontologies-ULL/CO-META#hasExecution">has execution</a></li>
@@ -5027,6 +5086,7 @@ This section provides details for each class and property defined by CO-META.
   <li><a href="#hasRun" title="https://w3id.org/ontologies-ULL/CO-META#hasRun">has run</a></li>
   <li><a href="#hasSafety" title="https://w3id.org/ontologies-ULL/CO-META#hasSafety"> <span>has Safety</span> </a></li>
   <li><a href="#hasShape" title="https://w3id.org/ontologies-ULL/CO-META#hasShape">has shape</a></li>
+  <li><a href="#hasSize" title="https://w3id.org/ontologies-ULL/CO-META#hasSize">has size</a></li>
   <li><a href="#hasSolution" title="https://w3id.org/ontologies-ULL/CO-META#hasSolution">has solution</a></li>
   <li><a href="#hasSourceFormat" title="https://w3id.org/ontologies-ULL/CO-META#hasSourceFormat">has source format</a></li>
   <li><a href="#hasStart" title="https://w3id.org/ontologies-ULL/CO-META#hasStart"> <span>has Start</span> </a></li>
@@ -5190,30 +5250,6 @@ This section provides details for each class and property defined by CO-META.
     </dt>
     <dd>
      <a href="#Column" title="https://w3id.org/ontologies-ULL/CO-META#Column">Column</a> <sup class="type-c" title="class">c</sup>
-    </dd>
-   </dl>
-  </div>
- </div>
- <div class="entity" id="hasColumnCount">
-  <h3>has column count<sup class="type-op" title="object property">op</sup> <span class="backlink"> back to <a href="#toc">ToC</a> or <a href="#objectproperties">Object Property ToC</a> </span></h3>
-  <p><strong>IRI:</strong> https://w3id.org/ontologies-ULL/CO-META#hasColumnCount</p>
-  <div class="comment">
-   <span class="markdown">Number of columns of a matrix.</span>
-  </div>
-  <div class="description">
-   <p><strong>has characteristics: </strong> functional</p>
-   <dl>
-    <dt>
-     has domain
-    </dt>
-    <dd>
-     <a href="#MatrixShape" title="https://w3id.org/ontologies-ULL/CO-META#MatrixShape">Matrix Shape</a> <sup class="type-c" title="class">c</sup>
-    </dd>
-    <dt>
-     has range
-    </dt>
-    <dd>
-     <a href="#ValueSpecification" title="https://w3id.org/ontologies-ULL/CO-META#ValueSpecification">Value Specification</a> <sup class="type-c" title="class">c</sup>
     </dd>
    </dl>
   </div>
@@ -5451,6 +5487,30 @@ This section provides details for each class and property defined by CO-META.
     </dt>
     <dd>
      <a href="#DataStructure" title="https://w3id.org/ontologies-ULL/CO-META#DataStructure">Data Structure</a> <sup class="type-c" title="class">c</sup>
+    </dd>
+   </dl>
+  </div>
+ </div>
+ <div class="entity" id="hasDimension">
+  <h3>has dimension<sup class="type-op" title="object property">op</sup> <span class="backlink"> back to <a href="#toc">ToC</a> or <a href="#objectproperties">Object Property ToC</a> </span></h3>
+  <p><strong>IRI:</strong> https://w3id.org/ontologies-ULL/CO-META#hasDimension</p>
+  <div class="comment">
+   <span class="markdown">Dimension of an array.</span>
+  </div>
+  <div class="description">
+   <p><strong>has characteristics: </strong> inverse functional</p>
+   <dl>
+    <dt>
+     has domain
+    </dt>
+    <dd>
+     <a href="#ArrayShape" title="https://w3id.org/ontologies-ULL/CO-META#ArrayShape">Array Shape</a> <sup class="type-c" title="class">c</sup>
+    </dd>
+    <dt>
+     has range
+    </dt>
+    <dd>
+     <a href="#Dimension" title="https://w3id.org/ontologies-ULL/CO-META#Dimension">Dimension</a> <sup class="type-c" title="class">c</sup>
     </dd>
    </dl>
   </div>
@@ -6089,7 +6149,7 @@ This section provides details for each class and property defined by CO-META.
   <h3>has row count<sup class="type-op" title="object property">op</sup> <span class="backlink"> back to <a href="#toc">ToC</a> or <a href="#objectproperties">Object Property ToC</a> </span></h3>
   <p><strong>IRI:</strong> https://w3id.org/ontologies-ULL/CO-META#hasRowCount</p>
   <div class="comment">
-   <span class="markdown">Number of rows of a matrix, or of records of a table.</span>
+   <span class="markdown">Number of records of a table.</span>
   </div>
   <div class="description">
    <p><strong>has characteristics: </strong> functional</p>
@@ -6098,7 +6158,7 @@ This section provides details for each class and property defined by CO-META.
      has domain
     </dt>
     <dd>
-     <a href="#MatrixShape" title="https://w3id.org/ontologies-ULL/CO-META#MatrixShape">Matrix Shape</a> <sup class="type-c" title="class">c</sup> <span class="logic">or</span> <a href="#TableShape" title="https://w3id.org/ontologies-ULL/CO-META#TableShape">Table Shape</a> <sup class="type-c" title="class">c</sup>
+     <a href="#TableShape" title="https://w3id.org/ontologies-ULL/CO-META#TableShape">Table Shape</a> <sup class="type-c" title="class">c</sup>
     </dd>
     <dt>
      has range
@@ -6172,6 +6232,30 @@ This section provides details for each class and property defined by CO-META.
     </dt>
     <dd>
      <a href="#DataShape" title="https://w3id.org/ontologies-ULL/CO-META#DataShape">Data Shape</a> <sup class="type-c" title="class">c</sup>
+    </dd>
+   </dl>
+  </div>
+ </div>
+ <div class="entity" id="hasSize">
+  <h3>has size<sup class="type-op" title="object property">op</sup> <span class="backlink"> back to <a href="#toc">ToC</a> or <a href="#objectproperties">Object Property ToC</a> </span></h3>
+  <p><strong>IRI:</strong> https://w3id.org/ontologies-ULL/CO-META#hasSize</p>
+  <div class="comment">
+   <span class="markdown">Number of positions of a dimension of an array.</span>
+  </div>
+  <div class="description">
+   <p><strong>has characteristics: </strong> functional</p>
+   <dl>
+    <dt>
+     has domain
+    </dt>
+    <dd>
+     <a href="#Dimension" title="https://w3id.org/ontologies-ULL/CO-META#Dimension">Dimension</a> <sup class="type-c" title="class">c</sup>
+    </dd>
+    <dt>
+     has range
+    </dt>
+    <dd>
+     <a href="#ValueSpecification" title="https://w3id.org/ontologies-ULL/CO-META#ValueSpecification">Value Specification</a> <sup class="type-c" title="class">c</sup>
     </dd>
    </dl>
   </div>
@@ -6773,6 +6857,7 @@ This section provides details for each class and property defined by CO-META.
   <li><a href="#hasConvergenceLocation" title="https://w3id.org/ontologies-ULL/CO-META#hasConvergenceLocation">has convergence location</a></li>
   <li><a href="#hasDefaultValue" title="https://w3id.org/ontologies-ULL/CO-META#hasDefaultValue">has default value</a></li>
   <li><a href="#hasDelimiter" title="https://w3id.org/ontologies-ULL/CO-META#hasDelimiter">has delimiter</a></li>
+  <li><a href="#hasDimensionCount" title="https://w3id.org/ontologies-ULL/CO-META#hasDimensionCount">has dimension count</a></li>
   <li><a href="#hasDimensionIndex" title="https://w3id.org/ontologies-ULL/CO-META#hasDimensionIndex">has dimension index</a></li>
   <li><a href="#hasElapsedTime" title="https://w3id.org/ontologies-ULL/CO-META#hasElapsedTime">has elapsed time</a></li>
   <li><a href="#hasEvaluationCount" title="https://w3id.org/ontologies-ULL/CO-META#hasEvaluationCount">has evaluation count</a></li>
@@ -6902,11 +6987,35 @@ This section provides details for each class and property defined by CO-META.
    </dl>
   </div>
  </div>
+ <div class="entity" id="hasDimensionCount">
+  <h3>has dimension count<sup class="type-dp" title="data property">dp</sup> <span class="backlink"> back to <a href="#toc">ToC</a> or <a href="#dataproperties">Data Property ToC</a> </span></h3>
+  <p><strong>IRI:</strong> https://w3id.org/ontologies-ULL/CO-META#hasDimensionCount</p>
+  <div class="comment">
+   <span class="markdown">Number of dimensions of an array (its rank, the ndim of NumPy): 1 for a vector, 2 for a matrix. It equals the number of its dimensions (hasDimension) and lets the kind of array be inferred.</span>
+  </div>
+  <div class="description">
+   <p><strong>has characteristics: </strong> functional</p>
+   <dl>
+    <dt>
+     has domain
+    </dt>
+    <dd>
+     <a href="#ArrayShape" title="https://w3id.org/ontologies-ULL/CO-META#ArrayShape">Array Shape</a> <sup class="type-c" title="class">c</sup>
+    </dd>
+    <dt>
+     has range
+    </dt>
+    <dd>
+     <a href="http://www.w3.org/2001/XMLSchema#positiveInteger" target="_blank" title="http://www.w3.org/2001/XMLSchema#positiveInteger">positive Integer</a>
+    </dd>
+   </dl>
+  </div>
+ </div>
  <div class="entity" id="hasDimensionIndex">
   <h3>has dimension index<sup class="type-dp" title="data property">dp</sup> <span class="backlink"> back to <a href="#toc">ToC</a> or <a href="#dataproperties">Data Property ToC</a> </span></h3>
   <p><strong>IRI:</strong> https://w3id.org/ontologies-ULL/CO-META#hasDimensionIndex</p>
   <div class="comment">
-   <span class="markdown">Dimension of the solution whose size is referred to: 1 for the length of a sequence or the rows of a matrix, 2 for the columns of a matrix.</span>
+   <span class="markdown">Dimension of the solution whose size is referred to: 1 for the length of a sequence or the first dimension of an array, 2 for the second dimension of an array.</span>
   </div>
   <div class="description">
    <p><strong>has characteristics: </strong> functional</p>
@@ -7350,7 +7459,7 @@ This section provides details for each class and property defined by CO-META.
   <h3>has position<sup class="type-dp" title="data property">dp</sup> <span class="backlink"> back to <a href="#toc">ToC</a> or <a href="#dataproperties">Data Property ToC</a> </span></h3>
   <p><strong>IRI:</strong> https://w3id.org/ontologies-ULL/CO-META#hasPosition</p>
   <div class="comment">
-   <span class="markdown">Position of an attribute in the order in which the records of its table are described, of a member of an enumerated domain, which is its value (from 1), or of a part of a data binding (hasPart).</span>
+   <span class="markdown">Position of an attribute in the order in which the records of its table are described, of a member of an enumerated domain, which is its value (from 1), of a part of a data binding (hasPart), or of a dimension of an array (from 1).</span>
   </div>
   <div class="description">
    <p><strong>has characteristics: </strong> functional</p>
@@ -7359,7 +7468,7 @@ This section provides details for each class and property defined by CO-META.
      has domain
     </dt>
     <dd>
-     <a href="#Column" title="https://w3id.org/ontologies-ULL/CO-META#Column">Column</a> <sup class="type-c" title="class">c</sup> <span class="logic">or</span> <a href="#DataBinding" title="https://w3id.org/ontologies-ULL/CO-META#DataBinding">Data Binding</a> <sup class="type-c" title="class">c</sup> <span class="logic">or</span> <a href="#DomainMember" title="https://w3id.org/ontologies-ULL/CO-META#DomainMember">Domain Member</a> <sup class="type-c" title="class">c</sup>
+     <a href="#Column" title="https://w3id.org/ontologies-ULL/CO-META#Column">Column</a> <sup class="type-c" title="class">c</sup> <span class="logic">or</span> <a href="#DataBinding" title="https://w3id.org/ontologies-ULL/CO-META#DataBinding">Data Binding</a> <sup class="type-c" title="class">c</sup> <span class="logic">or</span> <a href="#Dimension" title="https://w3id.org/ontologies-ULL/CO-META#Dimension">Dimension</a> <sup class="type-c" title="class">c</sup> <span class="logic">or</span> <a href="#DomainMember" title="https://w3id.org/ontologies-ULL/CO-META#DomainMember">Domain Member</a> <sup class="type-c" title="class">c</sup>
     </dd>
     <dt>
      has range

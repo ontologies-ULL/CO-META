@@ -17,7 +17,7 @@
 
 
 <!-- SCHEMA.ORG METADATA -->
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","url":"https://w3id.org/ontologies-ULL/CO-META","image":"http://vowl.visualdataweb.org/webvowl/#iri=https://w3id.org/ontologies-ULL/CO-META","name":"https://w3id.org/ontologies-ULL/CO-META", "headline":"Esta ontología proporciona un marco estructurado para la interoperabilidad de fuentes de datos y aplicaciones en el contexto de las metaheurísticas de optimización combinatoria.", "dateReleased":"Sun Dec 13 22:38:04 UTC 2026", "license":"http://creativecommons.org/licenses/by-nc-sa/4.0/", "author":[{"@type":"Person","name":"Eduardo Segredo (https://orcid.org/0000-0002-4085-4356)"},{"@type":"Person","name":"Gara Miranda Valladares (http://orcid.org/0000-0002-2181-0067)"},{"@type":"Person","name":"Iván Castilla Rodríguez (http://orcid.org/0000-0003-3933-2582)"},{"@type":"Person","name":"Miguel Luna García (http://orcid.org/0009-0006-6611-4360)"}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","url":"https://w3id.org/ontologies-ULL/CO-META","image":"http://vowl.visualdataweb.org/webvowl/#iri=https://w3id.org/ontologies-ULL/CO-META","name":"https://w3id.org/ontologies-ULL/CO-META", "headline":"Esta ontología proporciona un marco estructurado para la interoperabilidad de fuentes de datos y aplicaciones en el contexto de las metaheurísticas de optimización combinatoria.", "dateReleased":"Mon Dec 14 00:35:32 UTC 2026", "license":"http://creativecommons.org/licenses/by-nc-sa/4.0/", "author":[{"@type":"Person","name":"Eduardo Segredo (https://orcid.org/0000-0002-4085-4356)"},{"@type":"Person","name":"Gara Miranda Valladares (http://orcid.org/0000-0002-2181-0067)"},{"@type":"Person","name":"Iván Castilla Rodríguez (http://orcid.org/0000-0003-3933-2582)"},{"@type":"Person","name":"Miguel Luna García (http://orcid.org/0009-0006-6611-4360)"}]}</script>
 
 <script src="resources/jquery.js"></script> 
 <script src="resources/marked.min.js"></script> 
@@ -453,6 +453,10 @@ Esta ontología proporciona un marco estructurado para la interoperabilidad de f
          title="https://w3id.org/ontologies-ULL/CO-META#ColumnMapping">Correspondencia de columna</a>
    </li>
    <li>
+      <a href="#ArrayData"
+         title="https://w3id.org/ontologies-ULL/CO-META#ArrayData">Datos de array</a>
+   </li>
+   <li>
       <a href="#ProblemData"
          title="https://w3id.org/ontologies-ULL/CO-META#ProblemData">Datos del problema</a>
    </li>
@@ -463,6 +467,10 @@ Esta ontología proporciona un marco estructurado para la interoperabilidad de f
    <li>
       <a href="#MatrixData"
          title="https://w3id.org/ontologies-ULL/CO-META#MatrixData">Datos matriciales</a>
+   </li>
+   <li>
+      <a href="#Dimension"
+         title="https://w3id.org/ontologies-ULL/CO-META#Dimension">Dimensión</a>
    </li>
    <li>
       <a href="#ValueDomain"
@@ -491,6 +499,10 @@ Esta ontología proporciona un marco estructurado para la interoperabilidad de f
    <li>
       <a href="#CompositeShape"
          title="https://w3id.org/ontologies-ULL/CO-META#CompositeShape">Forma compuesta</a>
+   </li>
+   <li>
+      <a href="#ArrayShape"
+         title="https://w3id.org/ontologies-ULL/CO-META#ArrayShape">Forma de array</a>
    </li>
    <li>
       <a href="#CollectionShape"
@@ -523,10 +535,6 @@ Esta ontología proporciona un marco estructurado para la interoperabilidad de f
    <li>
       <a href="#ScalarShape"
          title="https://w3id.org/ontologies-ULL/CO-META#ScalarShape">Forma escalar</a>
-   </li>
-   <li>
-      <a href="#MatrixShape"
-         title="https://w3id.org/ontologies-ULL/CO-META#MatrixShape">Forma matricial</a>
    </li>
    <li>
       <a href="#DataFormat"
@@ -863,6 +871,10 @@ Esta ontología proporciona un marco estructurado para la interoperabilidad de f
          title="https://w3id.org/ontologies-ULL/CO-META#hasExclusiveUpperBound">tiene cota superior exclusiva</a>
    </li>
    <li>
+      <a href="#hasDimension"
+         title="https://w3id.org/ontologies-ULL/CO-META#hasDimension">tiene dimensión</a>
+   </li>
+   <li>
       <a href="#hasValueDomain"
          title="https://w3id.org/ontologies-ULL/CO-META#hasValueDomain">tiene dominio de valores</a>
    </li>
@@ -919,10 +931,6 @@ Esta ontología proporciona un marco estructurado para la interoperabilidad de f
          title="https://w3id.org/ontologies-ULL/CO-META#hasTraceLevel">tiene nivel de traza</a>
    </li>
    <li>
-      <a href="#hasColumnCount"
-         title="https://w3id.org/ontologies-ULL/CO-META#hasColumnCount">tiene número de columnas</a>
-   </li>
-   <li>
       <a href="#hasRowCount"
          title="https://w3id.org/ontologies-ULL/CO-META#hasRowCount">tiene número de filas</a>
    </li>
@@ -967,6 +975,9 @@ Esta ontología proporciona un marco estructurado para la interoperabilidad de f
    <li>
       <a href="#hasKnownSolution"
          title="https://w3id.org/ontologies-ULL/CO-META#hasKnownSolution">tiene solución conocida</a>
+   </li>
+   <li>
+      <a href="#hasSize" title="https://w3id.org/ontologies-ULL/CO-META#hasSize">tiene tamaño</a>
    </li>
    <li>
       <a href="#hasType" title="https://w3id.org/ontologies-ULL/CO-META#hasType">tiene tipo</a>
@@ -1094,6 +1105,10 @@ Esta ontología proporciona un marco estructurado para la interoperabilidad de f
    <li>
       <a href="#hasIdentifier"
          title="https://w3id.org/ontologies-ULL/CO-META#hasIdentifier">tiene identificador</a>
+   </li>
+   <li>
+      <a href="#hasDimensionCount"
+         title="https://w3id.org/ontologies-ULL/CO-META#hasDimensionCount">tiene número de dimensiones</a>
    </li>
    <li>
       <a href="#hasEvaluationCount"
@@ -1570,9 +1585,11 @@ Esta secci&oacute;n introduce m&aacute;s detalles sobre cada clase y propiedad d
   <li><a href="#PopulationOperatorComponent" title="https://w3id.org/ontologies-ULL/CO-META#PopulationOperatorComponent">Componente operador de población</a></li>
   <li><a href="#Configuration" title="https://w3id.org/ontologies-ULL/CO-META#Configuration">Configuración</a></li>
   <li><a href="#ColumnMapping" title="https://w3id.org/ontologies-ULL/CO-META#ColumnMapping">Correspondencia de columna</a></li>
+  <li><a href="#ArrayData" title="https://w3id.org/ontologies-ULL/CO-META#ArrayData">Datos de array</a></li>
   <li><a href="#ProblemData" title="https://w3id.org/ontologies-ULL/CO-META#ProblemData">Datos del problema</a></li>
   <li><a href="#TableData" title="https://w3id.org/ontologies-ULL/CO-META#TableData">Datos en tabla</a></li>
   <li><a href="#MatrixData" title="https://w3id.org/ontologies-ULL/CO-META#MatrixData">Datos matriciales</a></li>
+  <li><a href="#Dimension" title="https://w3id.org/ontologies-ULL/CO-META#Dimension">Dimensión</a></li>
   <li><a href="#ValueDomain" title="https://w3id.org/ontologies-ULL/CO-META#ValueDomain">Dominio de valores</a></li>
   <li><a href="#Execution" title="https://w3id.org/ontologies-ULL/CO-META#Execution">Ejecución</a></li>
   <li><a href="#ProblemElement" title="https://w3id.org/ontologies-ULL/CO-META#ProblemElement">Elemento del problema</a></li>
@@ -1580,6 +1597,7 @@ Esta secci&oacute;n introduce m&aacute;s detalles sobre cada clase y propiedad d
   <li><a href="#DataStructure" title="https://w3id.org/ontologies-ULL/CO-META#DataStructure">Estructura de datos</a></li>
   <li><a href="#Experiment" title="https://w3id.org/ontologies-ULL/CO-META#Experiment">Experimento</a></li>
   <li><a href="#CompositeShape" title="https://w3id.org/ontologies-ULL/CO-META#CompositeShape">Forma compuesta</a></li>
+  <li><a href="#ArrayShape" title="https://w3id.org/ontologies-ULL/CO-META#ArrayShape">Forma de array</a></li>
   <li><a href="#CollectionShape" title="https://w3id.org/ontologies-ULL/CO-META#CollectionShape">Forma de colección</a></li>
   <li><a href="#SetShape" title="https://w3id.org/ontologies-ULL/CO-META#SetShape">Forma de conjunto</a></li>
   <li><a href="#DataShape" title="https://w3id.org/ontologies-ULL/CO-META#DataShape">Forma de datos</a></li>
@@ -1588,7 +1606,6 @@ Esta secci&oacute;n introduce m&aacute;s detalles sobre cada clase y propiedad d
   <li><a href="#DistinctSequenceShape" title="https://w3id.org/ontologies-ULL/CO-META#DistinctSequenceShape">Forma de secuencia sin repeticiones</a></li>
   <li><a href="#TableShape" title="https://w3id.org/ontologies-ULL/CO-META#TableShape">Forma de tabla</a></li>
   <li><a href="#ScalarShape" title="https://w3id.org/ontologies-ULL/CO-META#ScalarShape">Forma escalar</a></li>
-  <li><a href="#MatrixShape" title="https://w3id.org/ontologies-ULL/CO-META#MatrixShape">Forma matricial</a></li>
   <li><a href="#DataFormat" title="https://w3id.org/ontologies-ULL/CO-META#DataFormat">Formato de datos</a></li>
   <li><a href="#TransitionHeuristic" title="https://w3id.org/ontologies-ULL/CO-META#TransitionHeuristic">Heurística de transición</a></li>
   <li><a href="#ValueHeuristic" title="https://w3id.org/ontologies-ULL/CO-META#ValueHeuristic">Heurística de valor</a></li>
@@ -3246,6 +3263,27 @@ Esta secci&oacute;n introduce m&aacute;s detalles sobre cada clase y propiedad d
    </dd>
   </dl>
  </div>
+ <div class="entity" id="ArrayData">
+  <h3>Datos de array<sup class="type-c" title="clase">c</sup> <span class="backlink"> Volver a <a href="#toc">índice</a> o <a href="#classes">Índice de clases</a> </span></h3>
+  <p><strong>IRI:</strong> https://w3id.org/ontologies-ULL/CO-META#ArrayData</p>
+  <div class="comment">
+   <span class="markdown">Datos del problema organizados como un array de valores de la misma naturaleza, de cualquier número de dimensiones (p. ej., la carga máxima de cada enfermera en cada día y turno). Se deduce de la forma, por lo que no es necesario declararla.</span>
+  </div>
+  <dl class="description">
+   <dt>
+    equivalente a
+   </dt>
+   <dd>
+    <a href="#ProblemData" title="https://w3id.org/ontologies-ULL/CO-META#ProblemData">Datos del problema</a> <sup class="type-c" title="clase">c</sup> <span class="logic">and</span> (<a href="#hasShape" title="https://w3id.org/ontologies-ULL/CO-META#hasShape">tiene forma</a> <sup class="type-op" title="Propiedad entre objetos">op</sup> <span class="logic">some</span> <a href="#ArrayShape" title="https://w3id.org/ontologies-ULL/CO-META#ArrayShape">Forma de array</a> <sup class="type-c" title="clase">c</sup>)
+   </dd>
+   <dt>
+    tiene superclases
+   </dt>
+   <dd>
+    <a href="#ProblemData" title="https://w3id.org/ontologies-ULL/CO-META#ProblemData">Datos del problema</a> <sup class="type-c" title="clase">c</sup>
+   </dd>
+  </dl>
+ </div>
  <div class="entity" id="ProblemData">
   <h3>Datos del problema<sup class="type-c" title="clase">c</sup> <span class="backlink"> Volver a <a href="#toc">índice</a> o <a href="#classes">Índice de clases</a> </span></h3>
   <p><strong>IRI:</strong> https://w3id.org/ontologies-ULL/CO-META#ProblemData</p>
@@ -3263,7 +3301,7 @@ Esta secci&oacute;n introduce m&aacute;s detalles sobre cada clase y propiedad d
     tiene subclases
    </dt>
    <dd>
-    <a href="#Column" title="https://w3id.org/ontologies-ULL/CO-META#Column">Columna</a> <sup class="type-c" title="clase">c</sup>, <a href="#TableData" title="https://w3id.org/ontologies-ULL/CO-META#TableData">Datos en tabla</a> <sup class="type-c" title="clase">c</sup>, <a href="#MatrixData" title="https://w3id.org/ontologies-ULL/CO-META#MatrixData">Datos matriciales</a> <sup class="type-c" title="clase">c</sup>, <a href="#InputParameter" title="https://w3id.org/ontologies-ULL/CO-META#InputParameter">Parámetro de entrada</a> <sup class="type-c" title="clase">c</sup>
+    <a href="#Column" title="https://w3id.org/ontologies-ULL/CO-META#Column">Columna</a> <sup class="type-c" title="clase">c</sup>, <a href="#ArrayData" title="https://w3id.org/ontologies-ULL/CO-META#ArrayData">Datos de array</a> <sup class="type-c" title="clase">c</sup>, <a href="#TableData" title="https://w3id.org/ontologies-ULL/CO-META#TableData">Datos en tabla</a> <sup class="type-c" title="clase">c</sup>, <a href="#MatrixData" title="https://w3id.org/ontologies-ULL/CO-META#MatrixData">Datos matriciales</a> <sup class="type-c" title="clase">c</sup>, <a href="#InputParameter" title="https://w3id.org/ontologies-ULL/CO-META#InputParameter">Parámetro de entrada</a> <sup class="type-c" title="clase">c</sup>
    </dd>
    <dt>
     en dominio de
@@ -3310,20 +3348,41 @@ Esta secci&oacute;n introduce m&aacute;s detalles sobre cada clase y propiedad d
   <h3>Datos matriciales<sup class="type-c" title="clase">c</sup> <span class="backlink"> Volver a <a href="#toc">índice</a> o <a href="#classes">Índice de clases</a> </span></h3>
   <p><strong>IRI:</strong> https://w3id.org/ontologies-ULL/CO-META#MatrixData</p>
   <div class="comment">
-   <span class="markdown">Datos del problema organizados como una matriz de valores de la misma naturaleza (p. ej., las distancias entre cada par de ciudades). Se deduce de la forma, por lo que no es necesario declararla.</span>
+   <span class="markdown">Datos del problema organizados como una matriz (un array de dos dimensiones) de valores de la misma naturaleza (p. ej., las distancias entre cada par de ciudades). Se deduce de la forma, por lo que no es necesario declararla.</span>
   </div>
   <dl class="description">
    <dt>
     equivalente a
    </dt>
    <dd>
-    <a href="#ProblemData" title="https://w3id.org/ontologies-ULL/CO-META#ProblemData">Datos del problema</a> <sup class="type-c" title="clase">c</sup> <span class="logic">and</span> (<a href="#hasShape" title="https://w3id.org/ontologies-ULL/CO-META#hasShape">tiene forma</a> <sup class="type-op" title="Propiedad entre objetos">op</sup> <span class="logic">some</span> <a href="#MatrixShape" title="https://w3id.org/ontologies-ULL/CO-META#MatrixShape">Forma matricial</a> <sup class="type-c" title="clase">c</sup>)
+    <a href="#ProblemData" title="https://w3id.org/ontologies-ULL/CO-META#ProblemData">Datos del problema</a> <sup class="type-c" title="clase">c</sup> <span class="logic">and</span> (<a href="#hasShape" title="https://w3id.org/ontologies-ULL/CO-META#hasShape">tiene forma</a> <sup class="type-op" title="Propiedad entre objetos">op</sup> <span class="logic">some</span> <a href="#ArrayShape" title="https://w3id.org/ontologies-ULL/CO-META#ArrayShape">Forma de array</a> <sup class="type-c" title="clase">c</sup> <span class="logic">and</span> (<a href="#hasDimensionCount" title="https://w3id.org/ontologies-ULL/CO-META#hasDimensionCount">tiene número de dimensiones</a> <sup class="type-dp" title="Propiedad de datos">dp</sup> <span class="logic">value</span> 2))
    </dd>
    <dt>
     tiene superclases
    </dt>
    <dd>
     <a href="#ProblemData" title="https://w3id.org/ontologies-ULL/CO-META#ProblemData">Datos del problema</a> <sup class="type-c" title="clase">c</sup>
+   </dd>
+  </dl>
+ </div>
+ <div class="entity" id="Dimension">
+  <h3>Dimensión<sup class="type-c" title="clase">c</sup> <span class="backlink"> Volver a <a href="#toc">índice</a> o <a href="#classes">Índice de clases</a> </span></h3>
+  <p><strong>IRI:</strong> https://w3id.org/ontologies-ULL/CO-META#Dimension</p>
+  <div class="comment">
+   <span class="markdown">Dimensión de un array: su posición entre las dimensiones y su tamaño.</span>
+  </div>
+  <dl class="description">
+   <dt>
+    en dominio de
+   </dt>
+   <dd>
+    <a href="#hasPosition" title="https://w3id.org/ontologies-ULL/CO-META#hasPosition">tiene posición</a> <sup class="type-dp" title="Propiedad de datos">dp</sup>, <a href="#hasSize" title="https://w3id.org/ontologies-ULL/CO-META#hasSize">tiene tamaño</a> <sup class="type-op" title="Propiedad entre objetos">op</sup>
+   </dd>
+   <dt>
+    en rango de
+   </dt>
+   <dd>
+    <a href="#hasDimension" title="https://w3id.org/ontologies-ULL/CO-META#hasDimension">tiene dimensión</a> <sup class="type-op" title="Propiedad entre objetos">op</sup>
    </dd>
   </dl>
  </div>
@@ -3441,7 +3500,7 @@ Esta secci&oacute;n introduce m&aacute;s detalles sobre cada clase y propiedad d
     en rango de
    </dt>
    <dd>
-    <a href="#hasLowerBound" title="https://w3id.org/ontologies-ULL/CO-META#hasLowerBound">tiene cota inferior</a> <sup class="type-op" title="Propiedad entre objetos">op</sup>, <a href="#hasExclusiveLowerBound" title="https://w3id.org/ontologies-ULL/CO-META#hasExclusiveLowerBound">tiene cota inferior exclusiva</a> <sup class="type-op" title="Propiedad entre objetos">op</sup>, <a href="#hasUpperBound" title="https://w3id.org/ontologies-ULL/CO-META#hasUpperBound">tiene cota superior</a> <sup class="type-op" title="Propiedad entre objetos">op</sup>, <a href="#hasExclusiveUpperBound" title="https://w3id.org/ontologies-ULL/CO-META#hasExclusiveUpperBound">tiene cota superior exclusiva</a> <sup class="type-op" title="Propiedad entre objetos">op</sup>, <a href="#hasLength" title="https://w3id.org/ontologies-ULL/CO-META#hasLength">tiene longitud</a> <sup class="type-op" title="Propiedad entre objetos">op</sup>, <a href="#hasColumnCount" title="https://w3id.org/ontologies-ULL/CO-META#hasColumnCount">tiene número de columnas</a> <sup class="type-op" title="Propiedad entre objetos">op</sup>, <a href="#hasRowCount" title="https://w3id.org/ontologies-ULL/CO-META#hasRowCount">tiene número de filas</a> <sup class="type-op" title="Propiedad entre objetos">op</sup>, <a href="#hasWeight" title="https://w3id.org/ontologies-ULL/CO-META#hasWeight">tiene peso</a> <sup class="type-op" title="Propiedad entre objetos">op</sup>, <a href="#hasPenaltyWeight" title="https://w3id.org/ontologies-ULL/CO-META#hasPenaltyWeight">tiene peso de penalización</a> <sup class="type-op" title="Propiedad entre objetos">op</sup>, <a href="#hasFieldDefault" title="https://w3id.org/ontologies-ULL/CO-META#hasFieldDefault">tiene valor por defecto del campo</a> <sup class="type-op" title="Propiedad entre objetos">op</sup>
+    <a href="#hasLowerBound" title="https://w3id.org/ontologies-ULL/CO-META#hasLowerBound">tiene cota inferior</a> <sup class="type-op" title="Propiedad entre objetos">op</sup>, <a href="#hasExclusiveLowerBound" title="https://w3id.org/ontologies-ULL/CO-META#hasExclusiveLowerBound">tiene cota inferior exclusiva</a> <sup class="type-op" title="Propiedad entre objetos">op</sup>, <a href="#hasUpperBound" title="https://w3id.org/ontologies-ULL/CO-META#hasUpperBound">tiene cota superior</a> <sup class="type-op" title="Propiedad entre objetos">op</sup>, <a href="#hasExclusiveUpperBound" title="https://w3id.org/ontologies-ULL/CO-META#hasExclusiveUpperBound">tiene cota superior exclusiva</a> <sup class="type-op" title="Propiedad entre objetos">op</sup>, <a href="#hasLength" title="https://w3id.org/ontologies-ULL/CO-META#hasLength">tiene longitud</a> <sup class="type-op" title="Propiedad entre objetos">op</sup>, <a href="#hasRowCount" title="https://w3id.org/ontologies-ULL/CO-META#hasRowCount">tiene número de filas</a> <sup class="type-op" title="Propiedad entre objetos">op</sup>, <a href="#hasWeight" title="https://w3id.org/ontologies-ULL/CO-META#hasWeight">tiene peso</a> <sup class="type-op" title="Propiedad entre objetos">op</sup>, <a href="#hasPenaltyWeight" title="https://w3id.org/ontologies-ULL/CO-META#hasPenaltyWeight">tiene peso de penalización</a> <sup class="type-op" title="Propiedad entre objetos">op</sup>, <a href="#hasSize" title="https://w3id.org/ontologies-ULL/CO-META#hasSize">tiene tamaño</a> <sup class="type-op" title="Propiedad entre objetos">op</sup>, <a href="#hasFieldDefault" title="https://w3id.org/ontologies-ULL/CO-META#hasFieldDefault">tiene valor por defecto del campo</a> <sup class="type-op" title="Propiedad entre objetos">op</sup>
    </dd>
    <dt>
     disjunto a
@@ -3528,7 +3587,34 @@ Esta secci&oacute;n introduce m&aacute;s detalles sobre cada clase y propiedad d
     disjunto a
    </dt>
    <dd>
-    <a href="#CollectionShape" title="https://w3id.org/ontologies-ULL/CO-META#CollectionShape">Forma de colección</a> <sup class="type-c" title="clase">c</sup>, <a href="#MatrixShape" title="https://w3id.org/ontologies-ULL/CO-META#MatrixShape">Forma matricial</a> <sup class="type-c" title="clase">c</sup>, <a href="#ScalarShape" title="https://w3id.org/ontologies-ULL/CO-META#ScalarShape">Forma escalar</a> <sup class="type-c" title="clase">c</sup>, <a href="#TableShape" title="https://w3id.org/ontologies-ULL/CO-META#TableShape">Forma de tabla</a> <sup class="type-c" title="clase">c</sup>
+    <a href="#ArrayShape" title="https://w3id.org/ontologies-ULL/CO-META#ArrayShape">Forma de array</a> <sup class="type-c" title="clase">c</sup>, <a href="#CollectionShape" title="https://w3id.org/ontologies-ULL/CO-META#CollectionShape">Forma de colección</a> <sup class="type-c" title="clase">c</sup>, <a href="#ScalarShape" title="https://w3id.org/ontologies-ULL/CO-META#ScalarShape">Forma escalar</a> <sup class="type-c" title="clase">c</sup>, <a href="#TableShape" title="https://w3id.org/ontologies-ULL/CO-META#TableShape">Forma de tabla</a> <sup class="type-c" title="clase">c</sup>
+   </dd>
+  </dl>
+ </div>
+ <div class="entity" id="ArrayShape">
+  <h3>Forma de array<sup class="type-c" title="clase">c</sup> <span class="backlink"> Volver a <a href="#toc">índice</a> o <a href="#classes">Índice de clases</a> </span></h3>
+  <p><strong>IRI:</strong> https://w3id.org/ontologies-ULL/CO-META#ArrayShape</p>
+  <div class="comment">
+   <span class="markdown">Forma de una magnitud cuyos valores, todos de la misma naturaleza, se disponen a lo largo de una o más dimensiones, cada una con su tamaño (p. ej., una matriz de distancias entre ciudades, o la carga de cada enfermera en cada día y turno), como los arrays n-dimensionales de MiniZinc (Nethercote et al., 2007). Los valores se dan por filas. Las variables de decisión tienen como mucho dos dimensiones.</span>
+  </div>
+  <dl class="description">
+   <dt>
+    tiene superclases
+   </dt>
+   <dd>
+    <a href="http://qudt.org/schema/qudt/Array" target="_blank" title="http://qudt.org/schema/qudt/Array">Array</a> <sup class="type-c" title="clase">c</sup>, <a href="#DataShape" title="https://w3id.org/ontologies-ULL/CO-META#DataShape">Forma de datos</a> <sup class="type-c" title="clase">c</sup>
+   </dd>
+   <dt>
+    en dominio de
+   </dt>
+   <dd>
+    <a href="#hasDimension" title="https://w3id.org/ontologies-ULL/CO-META#hasDimension">tiene dimensión</a> <sup class="type-op" title="Propiedad entre objetos">op</sup>, <a href="#hasDimensionCount" title="https://w3id.org/ontologies-ULL/CO-META#hasDimensionCount">tiene número de dimensiones</a> <sup class="type-dp" title="Propiedad de datos">dp</sup>
+   </dd>
+   <dt>
+    disjunto a
+   </dt>
+   <dd>
+    <a href="#CollectionShape" title="https://w3id.org/ontologies-ULL/CO-META#CollectionShape">Forma de colección</a> <sup class="type-c" title="clase">c</sup>, <a href="#CompositeShape" title="https://w3id.org/ontologies-ULL/CO-META#CompositeShape">Forma compuesta</a> <sup class="type-c" title="clase">c</sup>, <a href="#ScalarShape" title="https://w3id.org/ontologies-ULL/CO-META#ScalarShape">Forma escalar</a> <sup class="type-c" title="clase">c</sup>, <a href="#TableShape" title="https://w3id.org/ontologies-ULL/CO-META#TableShape">Forma de tabla</a> <sup class="type-c" title="clase">c</sup>
    </dd>
   </dl>
  </div>
@@ -3555,7 +3641,7 @@ Esta secci&oacute;n introduce m&aacute;s detalles sobre cada clase y propiedad d
     disjunto a
    </dt>
    <dd>
-    <a href="#CompositeShape" title="https://w3id.org/ontologies-ULL/CO-META#CompositeShape">Forma compuesta</a> <sup class="type-c" title="clase">c</sup>, <a href="#MatrixShape" title="https://w3id.org/ontologies-ULL/CO-META#MatrixShape">Forma matricial</a> <sup class="type-c" title="clase">c</sup>, <a href="#ScalarShape" title="https://w3id.org/ontologies-ULL/CO-META#ScalarShape">Forma escalar</a> <sup class="type-c" title="clase">c</sup>, <a href="#TableShape" title="https://w3id.org/ontologies-ULL/CO-META#TableShape">Forma de tabla</a> <sup class="type-c" title="clase">c</sup>
+    <a href="#ArrayShape" title="https://w3id.org/ontologies-ULL/CO-META#ArrayShape">Forma de array</a> <sup class="type-c" title="clase">c</sup>, <a href="#CompositeShape" title="https://w3id.org/ontologies-ULL/CO-META#CompositeShape">Forma compuesta</a> <sup class="type-c" title="clase">c</sup>, <a href="#ScalarShape" title="https://w3id.org/ontologies-ULL/CO-META#ScalarShape">Forma escalar</a> <sup class="type-c" title="clase">c</sup>, <a href="#TableShape" title="https://w3id.org/ontologies-ULL/CO-META#TableShape">Forma de tabla</a> <sup class="type-c" title="clase">c</sup>
    </dd>
   </dl>
  </div>
@@ -3597,7 +3683,7 @@ Esta secci&oacute;n introduce m&aacute;s detalles sobre cada clase y propiedad d
     tiene subclases
    </dt>
    <dd>
-    <a href="#CompositeShape" title="https://w3id.org/ontologies-ULL/CO-META#CompositeShape">Forma compuesta</a> <sup class="type-c" title="clase">c</sup>, <a href="#CollectionShape" title="https://w3id.org/ontologies-ULL/CO-META#CollectionShape">Forma de colección</a> <sup class="type-c" title="clase">c</sup>, <a href="#TableShape" title="https://w3id.org/ontologies-ULL/CO-META#TableShape">Forma de tabla</a> <sup class="type-c" title="clase">c</sup>, <a href="#ScalarShape" title="https://w3id.org/ontologies-ULL/CO-META#ScalarShape">Forma escalar</a> <sup class="type-c" title="clase">c</sup>, <a href="#MatrixShape" title="https://w3id.org/ontologies-ULL/CO-META#MatrixShape">Forma matricial</a> <sup class="type-c" title="clase">c</sup>
+    <a href="#CompositeShape" title="https://w3id.org/ontologies-ULL/CO-META#CompositeShape">Forma compuesta</a> <sup class="type-c" title="clase">c</sup>, <a href="#ArrayShape" title="https://w3id.org/ontologies-ULL/CO-META#ArrayShape">Forma de array</a> <sup class="type-c" title="clase">c</sup>, <a href="#CollectionShape" title="https://w3id.org/ontologies-ULL/CO-META#CollectionShape">Forma de colección</a> <sup class="type-c" title="clase">c</sup>, <a href="#TableShape" title="https://w3id.org/ontologies-ULL/CO-META#TableShape">Forma de tabla</a> <sup class="type-c" title="clase">c</sup>, <a href="#ScalarShape" title="https://w3id.org/ontologies-ULL/CO-META#ScalarShape">Forma escalar</a> <sup class="type-c" title="clase">c</sup>
    </dd>
    <dt>
     en rango de
@@ -3693,7 +3779,7 @@ Esta secci&oacute;n introduce m&aacute;s detalles sobre cada clase y propiedad d
     disjunto a
    </dt>
    <dd>
-    <a href="#CollectionShape" title="https://w3id.org/ontologies-ULL/CO-META#CollectionShape">Forma de colección</a> <sup class="type-c" title="clase">c</sup>, <a href="#CompositeShape" title="https://w3id.org/ontologies-ULL/CO-META#CompositeShape">Forma compuesta</a> <sup class="type-c" title="clase">c</sup>, <a href="#MatrixShape" title="https://w3id.org/ontologies-ULL/CO-META#MatrixShape">Forma matricial</a> <sup class="type-c" title="clase">c</sup>, <a href="#ScalarShape" title="https://w3id.org/ontologies-ULL/CO-META#ScalarShape">Forma escalar</a> <sup class="type-c" title="clase">c</sup>
+    <a href="#ArrayShape" title="https://w3id.org/ontologies-ULL/CO-META#ArrayShape">Forma de array</a> <sup class="type-c" title="clase">c</sup>, <a href="#CollectionShape" title="https://w3id.org/ontologies-ULL/CO-META#CollectionShape">Forma de colección</a> <sup class="type-c" title="clase">c</sup>, <a href="#CompositeShape" title="https://w3id.org/ontologies-ULL/CO-META#CompositeShape">Forma compuesta</a> <sup class="type-c" title="clase">c</sup>, <a href="#ScalarShape" title="https://w3id.org/ontologies-ULL/CO-META#ScalarShape">Forma escalar</a> <sup class="type-c" title="clase">c</sup>
    </dd>
   </dl>
  </div>
@@ -3726,34 +3812,7 @@ Esta secci&oacute;n introduce m&aacute;s detalles sobre cada clase y propiedad d
     disjunto a
    </dt>
    <dd>
-    <a href="#CollectionShape" title="https://w3id.org/ontologies-ULL/CO-META#CollectionShape">Forma de colección</a> <sup class="type-c" title="clase">c</sup>, <a href="#CompositeShape" title="https://w3id.org/ontologies-ULL/CO-META#CompositeShape">Forma compuesta</a> <sup class="type-c" title="clase">c</sup>, <a href="#MatrixShape" title="https://w3id.org/ontologies-ULL/CO-META#MatrixShape">Forma matricial</a> <sup class="type-c" title="clase">c</sup>, <a href="#TableShape" title="https://w3id.org/ontologies-ULL/CO-META#TableShape">Forma de tabla</a> <sup class="type-c" title="clase">c</sup>
-   </dd>
-  </dl>
- </div>
- <div class="entity" id="MatrixShape">
-  <h3>Forma matricial<sup class="type-c" title="clase">c</sup> <span class="backlink"> Volver a <a href="#toc">índice</a> o <a href="#classes">Índice de clases</a> </span></h3>
-  <p><strong>IRI:</strong> https://w3id.org/ontologies-ULL/CO-META#MatrixShape</p>
-  <div class="comment">
-   <span class="markdown">Forma de una magnitud cuyos valores, todos de la misma naturaleza, se disponen en filas y columnas (p. ej., una matriz de distancias entre ciudades).</span>
-  </div>
-  <dl class="description">
-   <dt>
-    tiene superclases
-   </dt>
-   <dd>
-    <a href="#DataShape" title="https://w3id.org/ontologies-ULL/CO-META#DataShape">Forma de datos</a> <sup class="type-c" title="clase">c</sup>, <a href="http://qudt.org/schema/qudt/Matrix" target="_blank" title="http://qudt.org/schema/qudt/Matrix">Matrix</a> <sup class="type-c" title="clase">c</sup>
-   </dd>
-   <dt>
-    en dominio de
-   </dt>
-   <dd>
-    <a href="#hasColumnCount" title="https://w3id.org/ontologies-ULL/CO-META#hasColumnCount">tiene número de columnas</a> <sup class="type-op" title="Propiedad entre objetos">op</sup>, <a href="#hasRowCount" title="https://w3id.org/ontologies-ULL/CO-META#hasRowCount">tiene número de filas</a> <sup class="type-op" title="Propiedad entre objetos">op</sup>
-   </dd>
-   <dt>
-    disjunto a
-   </dt>
-   <dd>
-    <a href="#CollectionShape" title="https://w3id.org/ontologies-ULL/CO-META#CollectionShape">Forma de colección</a> <sup class="type-c" title="clase">c</sup>, <a href="#CompositeShape" title="https://w3id.org/ontologies-ULL/CO-META#CompositeShape">Forma compuesta</a> <sup class="type-c" title="clase">c</sup>, <a href="#ScalarShape" title="https://w3id.org/ontologies-ULL/CO-META#ScalarShape">Forma escalar</a> <sup class="type-c" title="clase">c</sup>, <a href="#TableShape" title="https://w3id.org/ontologies-ULL/CO-META#TableShape">Forma de tabla</a> <sup class="type-c" title="clase">c</sup>
+    <a href="#ArrayShape" title="https://w3id.org/ontologies-ULL/CO-META#ArrayShape">Forma de array</a> <sup class="type-c" title="clase">c</sup>, <a href="#CollectionShape" title="https://w3id.org/ontologies-ULL/CO-META#CollectionShape">Forma de colección</a> <sup class="type-c" title="clase">c</sup>, <a href="#CompositeShape" title="https://w3id.org/ontologies-ULL/CO-META#CompositeShape">Forma compuesta</a> <sup class="type-c" title="clase">c</sup>, <a href="#TableShape" title="https://w3id.org/ontologies-ULL/CO-META#TableShape">Forma de tabla</a> <sup class="type-c" title="clase">c</sup>
    </dd>
   </dl>
  </div>
@@ -4959,14 +5018,14 @@ Esta secci&oacute;n introduce m&aacute;s detalles sobre cada clase y propiedad d
   <h3>Variable matricial<sup class="type-c" title="clase">c</sup> <span class="backlink"> Volver a <a href="#toc">índice</a> o <a href="#classes">Índice de clases</a> </span></h3>
   <p><strong>IRI:</strong> https://w3id.org/ontologies-ULL/CO-META#MatrixVariable</p>
   <div class="comment">
-   <span class="markdown">Variable de decisión formada por un valor para cada par de elementos de dos colecciones (p. ej., si cada vehículo visita a cada cliente). Se deduce de la forma, por lo que no es necesario declararla.</span>
+   <span class="markdown">Variable de decisión formada por un valor para cada par de elementos de dos colecciones, un array de dos dimensiones (p. ej., si cada vehículo visita a cada cliente). Se deduce de la forma, por lo que no es necesario declararla.</span>
   </div>
   <dl class="description">
    <dt>
     equivalente a
    </dt>
    <dd>
-    <a href="#DecisionVariable" title="https://w3id.org/ontologies-ULL/CO-META#DecisionVariable">Variable de decisión</a> <sup class="type-c" title="clase">c</sup> <span class="logic">and</span> (<a href="#hasShape" title="https://w3id.org/ontologies-ULL/CO-META#hasShape">tiene forma</a> <sup class="type-op" title="Propiedad entre objetos">op</sup> <span class="logic">some</span> <a href="#MatrixShape" title="https://w3id.org/ontologies-ULL/CO-META#MatrixShape">Forma matricial</a> <sup class="type-c" title="clase">c</sup>)
+    <a href="#DecisionVariable" title="https://w3id.org/ontologies-ULL/CO-META#DecisionVariable">Variable de decisión</a> <sup class="type-c" title="clase">c</sup> <span class="logic">and</span> (<a href="#hasShape" title="https://w3id.org/ontologies-ULL/CO-META#hasShape">tiene forma</a> <sup class="type-op" title="Propiedad entre objetos">op</sup> <span class="logic">some</span> <a href="#ArrayShape" title="https://w3id.org/ontologies-ULL/CO-META#ArrayShape">Forma de array</a> <sup class="type-c" title="clase">c</sup> <span class="logic">and</span> (<a href="#hasDimensionCount" title="https://w3id.org/ontologies-ULL/CO-META#hasDimensionCount">tiene número de dimensiones</a> <sup class="type-dp" title="Propiedad de datos">dp</sup> <span class="logic">value</span> 2))
    </dd>
    <dt>
     tiene superclases
@@ -5011,6 +5070,7 @@ Esta secci&oacute;n introduce m&aacute;s detalles sobre cada clase y propiedad d
   <li><a href="#hasExclusiveLowerBound" title="https://w3id.org/ontologies-ULL/CO-META#hasExclusiveLowerBound">tiene cota inferior exclusiva</a></li>
   <li><a href="#hasUpperBound" title="https://w3id.org/ontologies-ULL/CO-META#hasUpperBound">tiene cota superior</a></li>
   <li><a href="#hasExclusiveUpperBound" title="https://w3id.org/ontologies-ULL/CO-META#hasExclusiveUpperBound">tiene cota superior exclusiva</a></li>
+  <li><a href="#hasDimension" title="https://w3id.org/ontologies-ULL/CO-META#hasDimension">tiene dimensión</a></li>
   <li><a href="#hasValueDomain" title="https://w3id.org/ontologies-ULL/CO-META#hasValueDomain">tiene dominio de valores</a></li>
   <li><a href="#hasExecution" title="https://w3id.org/ontologies-ULL/CO-META#hasExecution">tiene ejecución</a></li>
   <li><a href="#hasProblemElement" title="https://w3id.org/ontologies-ULL/CO-META#hasProblemElement">tiene elemento del problema</a></li>
@@ -5025,7 +5085,6 @@ Esta secci&oacute;n introduce m&aacute;s detalles sobre cada clase y propiedad d
   <li><a href="#hasLength" title="https://w3id.org/ontologies-ULL/CO-META#hasLength">tiene longitud</a></li>
   <li><a href="#hasMember" title="https://w3id.org/ontologies-ULL/CO-META#hasMember">tiene miembro</a></li>
   <li><a href="#hasTraceLevel" title="https://w3id.org/ontologies-ULL/CO-META#hasTraceLevel">tiene nivel de traza</a></li>
-  <li><a href="#hasColumnCount" title="https://w3id.org/ontologies-ULL/CO-META#hasColumnCount">tiene número de columnas</a></li>
   <li><a href="#hasRowCount" title="https://w3id.org/ontologies-ULL/CO-META#hasRowCount">tiene número de filas</a></li>
   <li><a href="#hasPart" title="https://w3id.org/ontologies-ULL/CO-META#hasPart">tiene parte</a></li>
   <li><a href="#hasWeight" title="https://w3id.org/ontologies-ULL/CO-META#hasWeight">tiene peso</a></li>
@@ -5038,6 +5097,7 @@ Esta secci&oacute;n introduce m&aacute;s detalles sobre cada clase y propiedad d
   <li><a href="#hasOutputStart" title="https://w3id.org/ontologies-ULL/CO-META#hasOutputStart">tiene salida de inicio</a></li>
   <li><a href="#hasSolution" title="https://w3id.org/ontologies-ULL/CO-META#hasSolution">tiene solución</a></li>
   <li><a href="#hasKnownSolution" title="https://w3id.org/ontologies-ULL/CO-META#hasKnownSolution">tiene solución conocida</a></li>
+  <li><a href="#hasSize" title="https://w3id.org/ontologies-ULL/CO-META#hasSize">tiene tamaño</a></li>
   <li><a href="#hasType" title="https://w3id.org/ontologies-ULL/CO-META#hasType">tiene tipo</a></li>
   <li><a href="#hasBaseType" title="https://w3id.org/ontologies-ULL/CO-META#hasBaseType">tiene tipo base</a></li>
   <li><a href="#hasConstraintHandling" title="https://w3id.org/ontologies-ULL/CO-META#hasConstraintHandling">tiene tratamiento de restricciones</a></li>
@@ -5832,6 +5892,30 @@ Esta secci&oacute;n introduce m&aacute;s detalles sobre cada clase y propiedad d
    </dl>
   </div>
  </div>
+ <div class="entity" id="hasDimension">
+  <h3>tiene dimensión<sup class="type-op" title="Propiedad entre objetos">op</sup> <span class="backlink"> Volver a <a href="#toc">índice</a> o <a href="#objectproperties">Índice de propiedades de objetos</a> </span></h3>
+  <p><strong>IRI:</strong> https://w3id.org/ontologies-ULL/CO-META#hasDimension</p>
+  <div class="comment">
+   <span class="markdown">Dimensión de un array.</span>
+  </div>
+  <div class="description">
+   <p><strong>tiene características: </strong> funcional inversa</p>
+   <dl>
+    <dt>
+     dominio
+    </dt>
+    <dd>
+     <a href="#ArrayShape" title="https://w3id.org/ontologies-ULL/CO-META#ArrayShape">Forma de array</a> <sup class="type-c" title="clase">c</sup>
+    </dd>
+    <dt>
+     rango
+    </dt>
+    <dd>
+     <a href="#Dimension" title="https://w3id.org/ontologies-ULL/CO-META#Dimension">Dimensión</a> <sup class="type-c" title="clase">c</sup>
+    </dd>
+   </dl>
+  </div>
+ </div>
  <div class="entity" id="hasValueDomain">
   <h3>tiene dominio de valores<sup class="type-op" title="Propiedad entre objetos">op</sup> <span class="backlink"> Volver a <a href="#toc">índice</a> o <a href="#objectproperties">Índice de propiedades de objetos</a> </span></h3>
   <p><strong>IRI:</strong> https://w3id.org/ontologies-ULL/CO-META#hasValueDomain</p>
@@ -6167,35 +6251,11 @@ Esta secci&oacute;n introduce m&aacute;s detalles sobre cada clase y propiedad d
    </dl>
   </div>
  </div>
- <div class="entity" id="hasColumnCount">
-  <h3>tiene número de columnas<sup class="type-op" title="Propiedad entre objetos">op</sup> <span class="backlink"> Volver a <a href="#toc">índice</a> o <a href="#objectproperties">Índice de propiedades de objetos</a> </span></h3>
-  <p><strong>IRI:</strong> https://w3id.org/ontologies-ULL/CO-META#hasColumnCount</p>
-  <div class="comment">
-   <span class="markdown">Número de columnas de una matriz.</span>
-  </div>
-  <div class="description">
-   <p><strong>tiene características: </strong> funcional</p>
-   <dl>
-    <dt>
-     dominio
-    </dt>
-    <dd>
-     <a href="#MatrixShape" title="https://w3id.org/ontologies-ULL/CO-META#MatrixShape">Forma matricial</a> <sup class="type-c" title="clase">c</sup>
-    </dd>
-    <dt>
-     rango
-    </dt>
-    <dd>
-     <a href="#ValueSpecification" title="https://w3id.org/ontologies-ULL/CO-META#ValueSpecification">Especificación de valor</a> <sup class="type-c" title="clase">c</sup>
-    </dd>
-   </dl>
-  </div>
- </div>
  <div class="entity" id="hasRowCount">
   <h3>tiene número de filas<sup class="type-op" title="Propiedad entre objetos">op</sup> <span class="backlink"> Volver a <a href="#toc">índice</a> o <a href="#objectproperties">Índice de propiedades de objetos</a> </span></h3>
   <p><strong>IRI:</strong> https://w3id.org/ontologies-ULL/CO-META#hasRowCount</p>
   <div class="comment">
-   <span class="markdown">Número de filas de una matriz, o de registros de una tabla.</span>
+   <span class="markdown">Número de registros de una tabla.</span>
   </div>
   <div class="description">
    <p><strong>tiene características: </strong> funcional</p>
@@ -6204,7 +6264,7 @@ Esta secci&oacute;n introduce m&aacute;s detalles sobre cada clase y propiedad d
      dominio
     </dt>
     <dd>
-     <a href="#MatrixShape" title="https://w3id.org/ontologies-ULL/CO-META#MatrixShape">Forma matricial</a> <sup class="type-c" title="clase">c</sup> <span class="logic">or</span> <a href="#TableShape" title="https://w3id.org/ontologies-ULL/CO-META#TableShape">Forma de tabla</a> <sup class="type-c" title="clase">c</sup>
+     <a href="#TableShape" title="https://w3id.org/ontologies-ULL/CO-META#TableShape">Forma de tabla</a> <sup class="type-c" title="clase">c</sup>
     </dd>
     <dt>
      rango
@@ -6480,6 +6540,30 @@ Esta secci&oacute;n introduce m&aacute;s detalles sobre cada clase y propiedad d
     </dt>
     <dd>
      <a href="#SolutionRecord" title="https://w3id.org/ontologies-ULL/CO-META#SolutionRecord">Registro de solución</a> <sup class="type-c" title="clase">c</sup>
+    </dd>
+   </dl>
+  </div>
+ </div>
+ <div class="entity" id="hasSize">
+  <h3>tiene tamaño<sup class="type-op" title="Propiedad entre objetos">op</sup> <span class="backlink"> Volver a <a href="#toc">índice</a> o <a href="#objectproperties">Índice de propiedades de objetos</a> </span></h3>
+  <p><strong>IRI:</strong> https://w3id.org/ontologies-ULL/CO-META#hasSize</p>
+  <div class="comment">
+   <span class="markdown">Número de posiciones de una dimensión de un array.</span>
+  </div>
+  <div class="description">
+   <p><strong>tiene características: </strong> funcional</p>
+   <dl>
+    <dt>
+     dominio
+    </dt>
+    <dd>
+     <a href="#Dimension" title="https://w3id.org/ontologies-ULL/CO-META#Dimension">Dimensión</a> <sup class="type-c" title="clase">c</sup>
+    </dd>
+    <dt>
+     rango
+    </dt>
+    <dd>
+     <a href="#ValueSpecification" title="https://w3id.org/ontologies-ULL/CO-META#ValueSpecification">Especificación de valor</a> <sup class="type-c" title="clase">c</sup>
     </dd>
    </dl>
   </div>
@@ -6785,6 +6869,7 @@ Esta secci&oacute;n introduce m&aacute;s detalles sobre cada clase y propiedad d
   <li><a href="#hasLatexExpression" title="https://w3id.org/ontologies-ULL/CO-META#hasLatexExpression">tiene expresión LaTeX</a></li>
   <li><a href="#hasHeaderRow" title="https://w3id.org/ontologies-ULL/CO-META#hasHeaderRow">tiene fila de cabecera</a></li>
   <li><a href="#hasIdentifier" title="https://w3id.org/ontologies-ULL/CO-META#hasIdentifier">tiene identificador</a></li>
+  <li><a href="#hasDimensionCount" title="https://w3id.org/ontologies-ULL/CO-META#hasDimensionCount">tiene número de dimensiones</a></li>
   <li><a href="#hasEvaluationCount" title="https://w3id.org/ontologies-ULL/CO-META#hasEvaluationCount">tiene número de evaluaciones</a></li>
   <li><a href="#hasIterationCount" title="https://w3id.org/ontologies-ULL/CO-META#hasIterationCount">tiene número de iteraciones</a></li>
   <li><a href="#hasRunCount" title="https://w3id.org/ontologies-ULL/CO-META#hasRunCount">tiene número de repeticiones</a></li>
@@ -7237,6 +7322,30 @@ Esta secci&oacute;n introduce m&aacute;s detalles sobre cada clase y propiedad d
    </dl>
   </div>
  </div>
+ <div class="entity" id="hasDimensionCount">
+  <h3>tiene número de dimensiones<sup class="type-dp" title="Propiedad de datos">dp</sup> <span class="backlink"> Volver a <a href="#toc">índice</a> o <a href="#dataproperties">Índice de propiedades de datos</a> </span></h3>
+  <p><strong>IRI:</strong> https://w3id.org/ontologies-ULL/CO-META#hasDimensionCount</p>
+  <div class="comment">
+   <span class="markdown">Número de dimensiones de un array (su rango, el ndim de NumPy): 1 para un vector, 2 para una matriz. Es igual al número de sus dimensiones (hasDimension) y permite deducir el tipo de array.</span>
+  </div>
+  <div class="description">
+   <p><strong>tiene características: </strong> funcional</p>
+   <dl>
+    <dt>
+     dominio
+    </dt>
+    <dd>
+     <a href="#ArrayShape" title="https://w3id.org/ontologies-ULL/CO-META#ArrayShape">Forma de array</a> <sup class="type-c" title="clase">c</sup>
+    </dd>
+    <dt>
+     rango
+    </dt>
+    <dd>
+     <a href="http://www.w3.org/2001/XMLSchema#positiveInteger" target="_blank" title="http://www.w3.org/2001/XMLSchema#positiveInteger">positive Integer</a>
+    </dd>
+   </dl>
+  </div>
+ </div>
  <div class="entity" id="hasEvaluationCount">
   <h3>tiene número de evaluaciones<sup class="type-dp" title="Propiedad de datos">dp</sup> <span class="backlink"> Volver a <a href="#toc">índice</a> o <a href="#dataproperties">Índice de propiedades de datos</a> </span></h3>
   <p><strong>IRI:</strong> https://w3id.org/ontologies-ULL/CO-META#hasEvaluationCount</p>
@@ -7337,7 +7446,7 @@ Esta secci&oacute;n introduce m&aacute;s detalles sobre cada clase y propiedad d
   <h3>tiene posición<sup class="type-dp" title="Propiedad de datos">dp</sup> <span class="backlink"> Volver a <a href="#toc">índice</a> o <a href="#dataproperties">Índice de propiedades de datos</a> </span></h3>
   <p><strong>IRI:</strong> https://w3id.org/ontologies-ULL/CO-META#hasPosition</p>
   <div class="comment">
-   <span class="markdown">Posición de un atributo en el orden en que se describen los registros de su tabla, de un miembro de un dominio enumerado, que es su valor (desde 1), o de una parte de un enlace de datos (hasPart).</span>
+   <span class="markdown">Posición de un atributo en el orden en que se describen los registros de su tabla, de un miembro de un dominio enumerado, que es su valor (desde 1), de una parte de un enlace de datos (hasPart) o de una dimensión de un array (desde 1).</span>
   </div>
   <div class="description">
    <p><strong>tiene características: </strong> funcional</p>
@@ -7346,7 +7455,7 @@ Esta secci&oacute;n introduce m&aacute;s detalles sobre cada clase y propiedad d
      dominio
     </dt>
     <dd>
-     <a href="#Column" title="https://w3id.org/ontologies-ULL/CO-META#Column">Columna</a> <sup class="type-c" title="clase">c</sup> <span class="logic">or</span> <a href="#DataBinding" title="https://w3id.org/ontologies-ULL/CO-META#DataBinding">Ligadura de datos</a> <sup class="type-c" title="clase">c</sup> <span class="logic">or</span> <a href="#DomainMember" title="https://w3id.org/ontologies-ULL/CO-META#DomainMember">Miembro de dominio</a> <sup class="type-c" title="clase">c</sup>
+     <a href="#Column" title="https://w3id.org/ontologies-ULL/CO-META#Column">Columna</a> <sup class="type-c" title="clase">c</sup> <span class="logic">or</span> <a href="#DataBinding" title="https://w3id.org/ontologies-ULL/CO-META#DataBinding">Ligadura de datos</a> <sup class="type-c" title="clase">c</sup> <span class="logic">or</span> <a href="#Dimension" title="https://w3id.org/ontologies-ULL/CO-META#Dimension">Dimensión</a> <sup class="type-c" title="clase">c</sup> <span class="logic">or</span> <a href="#DomainMember" title="https://w3id.org/ontologies-ULL/CO-META#DomainMember">Miembro de dominio</a> <sup class="type-c" title="clase">c</sup>
     </dd>
     <dt>
      rango
@@ -7798,7 +7907,7 @@ Esta secci&oacute;n introduce m&aacute;s detalles sobre cada clase y propiedad d
   <h3>tiene índice de dimensión<sup class="type-dp" title="Propiedad de datos">dp</sup> <span class="backlink"> Volver a <a href="#toc">índice</a> o <a href="#dataproperties">Índice de propiedades de datos</a> </span></h3>
   <p><strong>IRI:</strong> https://w3id.org/ontologies-ULL/CO-META#hasDimensionIndex</p>
   <div class="comment">
-   <span class="markdown">Dimensión de la solución cuyo tamaño se referencia: 1 para la longitud de una secuencia o las filas de una matriz, 2 para las columnas de una matriz.</span>
+   <span class="markdown">Dimensión de la solución cuyo tamaño se referencia: 1 para la longitud de una secuencia o la primera dimensión de un array, 2 para la segunda dimensión de un array.</span>
   </div>
   <div class="description">
    <p><strong>tiene características: </strong> funcional</p>
