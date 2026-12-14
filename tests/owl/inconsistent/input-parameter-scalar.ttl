@@ -1,5 +1,5 @@
 # Expected: inconsistent.
-# An input parameter is a scalar datum, so it cannot have the shape of a matrix.
+# An input parameter is a scalar datum, so it cannot have the shape of an array.
 @prefix owl: <http://www.w3.org/2002/07/owl#> .
 @prefix CO-META: <https://w3id.org/ontologies-ULL/CO-META#> .
 @prefix t: <http://example.org/co-meta-test#> .
@@ -10,4 +10,4 @@
 t:n a owl:NamedIndividual , CO-META:InputParameter ;
     CO-META:hasShape t:matrix .
 
-t:matrix a owl:NamedIndividual , CO-META:MatrixShape .
+t:matrix a owl:NamedIndividual , CO-META:ArrayShape .

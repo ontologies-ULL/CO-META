@@ -63,18 +63,74 @@ cm:QuantityShapeSizesShape
                     FILTER NOT EXISTS { $this cm:hasLength ?length }
                     BIND ("length" AS ?size)
                 } UNION {
-                    $this a cm:MatrixShape .
-                    FILTER NOT EXISTS { $this cm:hasRowCount ?rows }
-                    BIND ("number of rows" AS ?size)
+                    $this a cm:ArrayShape .
+                    FILTER NOT EXISTS { $this cm:hasDimension ?dimension }
+                    BIND ("dimensions" AS ?size)
                 } UNION {
-                    $this a cm:MatrixShape .
-                    FILTER NOT EXISTS { $this cm:hasColumnCount ?columns }
-                    BIND ("number of columns" AS ?size)
+                    $this a cm:ArrayShape ; cm:hasDimension ?dimension .
+                    FILTER NOT EXISTS { ?dimension cm:hasSize ?n }
+                    BIND ("size of each dimension" AS ?size)
                 } UNION {
                     $this a cm:TableShape .
                     FILTER NOT EXISTS { $this cm:hasRowCount ?records }
                     BIND ("number of records" AS ?size)
                 }
+            }
+        """ ;
+    ] .
+
+cm:ArrayShapeShape
+    a sh:NodeShape ;
+    sh:targetClass cm:ArrayShape ;
+    sh:property [
+        sh:path cm:hasDimensionCount ;
+        sh:minCount 1 ;
+        sh:message "An array must state its number of dimensions." ;
+    ] ;
+
+    # The positions of the dimensions are 1, 2, ..., k
+    sh:sparql [
+        a sh:SPARQLConstraint ;
+        sh:message "The dimensions of {$this} must have the positions 1 to its number of dimensions, each once." ;
+        sh:select """
+            PREFIX cm: <https://w3id.org/ontologies-ULL/CO-META#>
+            SELECT $this
+            WHERE {
+                $this a cm:ArrayShape .
+                {
+                    $this cm:hasDimension ?d .
+                    FILTER NOT EXISTS { ?d cm:hasPosition ?p }
+                } UNION {
+                    $this cm:hasDimensionCount ?k ; cm:hasDimension ?d .
+                    ?d cm:hasPosition ?p .
+                    FILTER (?p < 1 || ?p > ?k)
+                } UNION {
+                    $this cm:hasDimension ?d , ?e .
+                    FILTER (?d != ?e)
+                    ?d cm:hasPosition ?p .
+                    ?e cm:hasPosition ?p .
+                } UNION {
+                    $this cm:hasDimension ?d .
+                    ?d cm:hasPosition ?p .
+                    FILTER (?p > 1)
+                    FILTER NOT EXISTS { $this cm:hasDimension ?e . ?e cm:hasPosition ?q . FILTER (?q = ?p - 1) }
+                } UNION {
+                    $this cm:hasDimensionCount ?k ; cm:hasDimension ?any .
+                    FILTER NOT EXISTS { $this cm:hasDimension ?e . ?e cm:hasPosition ?q . FILTER (?q = ?k) }
+                }
+            }
+        """ ;
+    ] ;
+    sh:sparql [
+        a sh:SPARQLConstraint ;
+        sh:message "The shape {$this} of a decision variable has more than two dimensions." ;
+        sh:select """
+            PREFIX cm: <https://w3id.org/ontologies-ULL/CO-META#>
+            SELECT $this
+            WHERE {
+                $this cm:hasDimensionCount ?k .
+                ?variable cm:hasShape $this ; a cm:DecisionVariable .
+                FILTER (?k > 2)
             }
         """ ;
     ] .

@@ -26,9 +26,9 @@ t:mandatory a owl:NamedIndividual , CO-META:Column ;
 
 t:costs a owl:NamedIndividual , CO-META:ProblemData ;
     CO-META:hasIdentifier "C" ; CO-META:hasLatexSymbol "C" ;
-    CO-META:hasShape [ a CO-META:MatrixShape ;
-                       CO-META:hasRowCount [ a CO-META:LiteralValue ; CO-META:hasLiteralValue 2 ] ;
-                       CO-META:hasColumnCount [ a CO-META:LiteralValue ; CO-META:hasLiteralValue 3 ] ] .
+    CO-META:hasShape [ a CO-META:ArrayShape ; CO-META:hasDimensionCount 2 ;
+                  CO-META:hasDimension [ a CO-META:Dimension ; CO-META:hasPosition 1 ; CO-META:hasSize [ a CO-META:LiteralValue ; CO-META:hasLiteralValue 2 ] ] ,
+                                [ a CO-META:Dimension ; CO-META:hasPosition 2 ; CO-META:hasSize [ a CO-META:LiteralValue ; CO-META:hasLiteralValue 3 ] ] ] .
 
 t:patients_binding a owl:NamedIndividual , CO-META:DataBinding ;
     CO-META:bindsQuantity t:patients ;

@@ -1,0 +1,15 @@
+# Expected: SHACL violation (ArrayShapeShape).
+# A decision variable has at most two dimensions.
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix CO-META: <https://w3id.org/ontologies-ULL/CO-META#> .
+@prefix t: <http://example.org/co-meta-test#> .
+
+<http://example.org/co-meta-test/array-variable-three-dimensions> a owl:Ontology ;
+    owl:imports <https://w3id.org/ontologies-ULL/CO-META> .
+
+t:x a owl:NamedIndividual , CO-META:DecisionVariable ;
+    CO-META:hasValueDomain [ a CO-META:ValueDomain ; CO-META:hasBaseType CO-META:Booleans ] ;
+    CO-META:hasShape [ a CO-META:ArrayShape ; CO-META:hasDimensionCount 3 ;
+                       CO-META:hasDimension [ a CO-META:Dimension ; CO-META:hasPosition 1 ; CO-META:hasSize [ a CO-META:LiteralValue ; CO-META:hasLiteralValue 2 ] ] ,
+                                            [ a CO-META:Dimension ; CO-META:hasPosition 2 ; CO-META:hasSize [ a CO-META:LiteralValue ; CO-META:hasLiteralValue 2 ] ] ,
+                                            [ a CO-META:Dimension ; CO-META:hasPosition 3 ; CO-META:hasSize [ a CO-META:LiteralValue ; CO-META:hasLiteralValue 2 ] ] ] .

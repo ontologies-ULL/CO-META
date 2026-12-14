@@ -36,9 +36,9 @@ t:facilities a owl:NamedIndividual , CO-META:DecisionVariable ;
 
 # Whether each vehicle visits each customer
 t:visits a owl:NamedIndividual , CO-META:DecisionVariable ;
-    CO-META:hasShape [ a CO-META:MatrixShape ;
-                       CO-META:hasRowCount [ a CO-META:LiteralValue ; CO-META:hasLiteralValue 3 ] ;
-                       CO-META:hasColumnCount [ a CO-META:LiteralValue ; CO-META:hasLiteralValue 10 ] ] .
+    CO-META:hasShape [ a CO-META:ArrayShape ; CO-META:hasDimensionCount 2 ;
+                  CO-META:hasDimension [ a CO-META:Dimension ; CO-META:hasPosition 1 ; CO-META:hasSize [ a CO-META:LiteralValue ; CO-META:hasLiteralValue 3 ] ] ,
+                                [ a CO-META:Dimension ; CO-META:hasPosition 2 ; CO-META:hasSize [ a CO-META:LiteralValue ; CO-META:hasLiteralValue 10 ] ] ] .
 
 # Coordinates of each city
 t:cities a owl:NamedIndividual , CO-META:ProblemData ;
@@ -50,6 +50,13 @@ t:x a owl:NamedIndividual , CO-META:Column .
 
 # Distances between each pair of cities
 t:distances a owl:NamedIndividual , CO-META:ProblemData ;
-    CO-META:hasShape [ a CO-META:MatrixShape ;
-                       CO-META:hasRowCount [ a CO-META:LiteralValue ; CO-META:hasLiteralValue 10 ] ;
-                       CO-META:hasColumnCount [ a CO-META:LiteralValue ; CO-META:hasLiteralValue 10 ] ] .
+    CO-META:hasShape [ a CO-META:ArrayShape ; CO-META:hasDimensionCount 2 ;
+                  CO-META:hasDimension [ a CO-META:Dimension ; CO-META:hasPosition 1 ; CO-META:hasSize [ a CO-META:LiteralValue ; CO-META:hasLiteralValue 10 ] ] ,
+                                [ a CO-META:Dimension ; CO-META:hasPosition 2 ; CO-META:hasSize [ a CO-META:LiteralValue ; CO-META:hasLiteralValue 10 ] ] ] .
+
+# Maximum load of each nurse in each day and shift
+t:loads a owl:NamedIndividual , CO-META:ProblemData ;
+    CO-META:hasShape [ a CO-META:ArrayShape ; CO-META:hasDimensionCount 3 ;
+                       CO-META:hasDimension [ a CO-META:Dimension ; CO-META:hasPosition 1 ; CO-META:hasSize [ a CO-META:LiteralValue ; CO-META:hasLiteralValue 4 ] ] ,
+                                            [ a CO-META:Dimension ; CO-META:hasPosition 2 ; CO-META:hasSize [ a CO-META:LiteralValue ; CO-META:hasLiteralValue 7 ] ] ,
+                                            [ a CO-META:Dimension ; CO-META:hasPosition 3 ; CO-META:hasSize [ a CO-META:LiteralValue ; CO-META:hasLiteralValue 3 ] ] ] .

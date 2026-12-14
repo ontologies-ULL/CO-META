@@ -121,17 +121,6 @@ CO-META:hasColumn rdf:type owl:ObjectProperty ;
                              "tiene columna"@es .
 
 
-###  https://w3id.org/ontologies-ULL/CO-META#hasColumnCount
-CO-META:hasColumnCount rdf:type owl:ObjectProperty ,
-                                owl:FunctionalProperty ;
-                       rdfs:domain CO-META:MatrixShape ;
-                       rdfs:range CO-META:ValueSpecification ;
-                       rdfs:comment "Number of columns of a matrix."@en ,
-                                    "Número de columnas de una matriz."@es ;
-                       rdfs:label "has column count"@en ,
-                                  "tiene número de columnas"@es .
-
-
 ###  https://w3id.org/ontologies-ULL/CO-META#hasColumnMapping
 CO-META:hasColumnMapping rdf:type owl:ObjectProperty ;
                          rdfs:domain CO-META:DataBinding ;
@@ -224,6 +213,17 @@ CO-META:hasDataBinding rdf:type owl:ObjectProperty ;
 CO-META:hasDataStructure rdf:type owl:ObjectProperty ;
                          rdfs:domain CO-META:Metaheuristic ;
                          rdfs:range CO-META:DataStructure .
+
+
+###  https://w3id.org/ontologies-ULL/CO-META#hasDimension
+CO-META:hasDimension rdf:type owl:ObjectProperty ,
+                              owl:InverseFunctionalProperty ;
+                     rdfs:domain CO-META:ArrayShape ;
+                     rdfs:range CO-META:Dimension ;
+                     rdfs:comment "Dimension of an array."@en ,
+                                  "Dimensión de un array."@es ;
+                     rdfs:label "has dimension"@en ,
+                                "tiene dimensión"@es .
 
 
 ###  https://w3id.org/ontologies-ULL/CO-META#hasExclusiveLowerBound
@@ -471,14 +471,10 @@ CO-META:hasResult rdf:type owl:ObjectProperty ,
 ###  https://w3id.org/ontologies-ULL/CO-META#hasRowCount
 CO-META:hasRowCount rdf:type owl:ObjectProperty ,
                              owl:FunctionalProperty ;
-                    rdfs:domain [ rdf:type owl:Class ;
-                                  owl:unionOf ( CO-META:MatrixShape
-                                                CO-META:TableShape
-                                              )
-                                ] ;
+                    rdfs:domain CO-META:TableShape ;
                     rdfs:range CO-META:ValueSpecification ;
-                    rdfs:comment "Number of rows of a matrix, or of records of a table."@en ,
-                                 "Número de filas de una matriz, o de registros de una tabla."@es ;
+                    rdfs:comment "Number of records of a table."@en ,
+                                 "Número de registros de una tabla."@es ;
                     rdfs:label "has row count"@en ,
                                "tiene número de filas"@es .
 
@@ -512,6 +508,17 @@ CO-META:hasShape rdf:type owl:ObjectProperty ,
                               "Forma en que se organizan los valores de una magnitud."@es ;
                  rdfs:label "has shape"@en ,
                             "tiene forma"@es .
+
+
+###  https://w3id.org/ontologies-ULL/CO-META#hasSize
+CO-META:hasSize rdf:type owl:ObjectProperty ,
+                         owl:FunctionalProperty ;
+                rdfs:domain CO-META:Dimension ;
+                rdfs:range CO-META:ValueSpecification ;
+                rdfs:comment "Number of positions of a dimension of an array."@en ,
+                             "Número de posiciones de una dimensión de un array."@es ;
+                rdfs:label "has size"@en ,
+                           "tiene tamaño"@es .
 
 
 ###  https://w3id.org/ontologies-ULL/CO-META#hasSolution
@@ -852,13 +859,24 @@ CO-META:hasDelimiter rdf:type owl:DatatypeProperty ,
                                 "tiene delimitador"@es .
 
 
+###  https://w3id.org/ontologies-ULL/CO-META#hasDimensionCount
+CO-META:hasDimensionCount rdf:type owl:DatatypeProperty ,
+                                   owl:FunctionalProperty ;
+                          rdfs:domain CO-META:ArrayShape ;
+                          rdfs:range xsd:positiveInteger ;
+                          rdfs:comment "Number of dimensions of an array (its rank, the ndim of NumPy): 1 for a vector, 2 for a matrix. It equals the number of its dimensions (hasDimension) and lets the kind of array be inferred."@en ,
+                                       "Número de dimensiones de un array (su rango, el ndim de NumPy): 1 para un vector, 2 para una matriz. Es igual al número de sus dimensiones (hasDimension) y permite deducir el tipo de array."@es ;
+                          rdfs:label "has dimension count"@en ,
+                                     "tiene número de dimensiones"@es .
+
+
 ###  https://w3id.org/ontologies-ULL/CO-META#hasDimensionIndex
 CO-META:hasDimensionIndex rdf:type owl:DatatypeProperty ,
                                    owl:FunctionalProperty ;
                           rdfs:domain CO-META:SolutionSizeReference ;
                           rdfs:range xsd:positiveInteger ;
-                          rdfs:comment "Dimension of the solution whose size is referred to: 1 for the length of a sequence or the rows of a matrix, 2 for the columns of a matrix."@en ,
-                                       "Dimensión de la solución cuyo tamaño se referencia: 1 para la longitud de una secuencia o las filas de una matriz, 2 para las columnas de una matriz."@es ;
+                          rdfs:comment "Dimension of the solution whose size is referred to: 1 for the length of a sequence or the first dimension of an array, 2 for the second dimension of an array."@en ,
+                                       "Dimensión de la solución cuyo tamaño se referencia: 1 para la longitud de una secuencia o la primera dimensión de un array, 2 para la segunda dimensión de un array."@es ;
                           rdfs:label "has dimension index"@en ,
                                      "tiene índice de dimensión"@es .
 
@@ -1074,12 +1092,13 @@ CO-META:hasPosition rdf:type owl:DatatypeProperty ,
                     rdfs:domain [ rdf:type owl:Class ;
                                   owl:unionOf ( CO-META:Column
                                                 CO-META:DataBinding
+                                                CO-META:Dimension
                                                 CO-META:DomainMember
                                               )
                                 ] ;
                     rdfs:range xsd:integer ;
-                    rdfs:comment "Position of an attribute in the order in which the records of its table are described, of a member of an enumerated domain, which is its value (from 1), or of a part of a data binding (hasPart)."@en ,
-                                 "Posición de un atributo en el orden en que se describen los registros de su tabla, de un miembro de un dominio enumerado, que es su valor (desde 1), o de una parte de un enlace de datos (hasPart)."@es ;
+                    rdfs:comment "Position of an attribute in the order in which the records of its table are described, of a member of an enumerated domain, which is its value (from 1), of a part of a data binding (hasPart), or of a dimension of an array (from 1)."@en ,
+                                 "Posición de un atributo en el orden en que se describen los registros de su tabla, de un miembro de un dominio enumerado, que es su valor (desde 1), de una parte de un enlace de datos (hasPart) o de una dimensión de un array (desde 1)."@es ;
                     rdfs:label "has position"@en ,
                                "tiene posición"@es .
 
@@ -1393,6 +1412,37 @@ CO-META:ArchiveUpdateComponent rdf:type owl:Class ;
                                             "Memory update that replaces the content of the memory it writes with the solutions it receives, up to the storage size (e.g. the external archive of SPEA2), and passes them on."@en ;
                                rdfs:label "Componente de actualización del archivo"@es ,
                                           "Archive Update Component"@en .
+
+
+###  https://w3id.org/ontologies-ULL/CO-META#ArrayData
+CO-META:ArrayData rdf:type owl:Class ;
+                  owl:equivalentClass [ owl:intersectionOf ( CO-META:ProblemData
+                                                             [ rdf:type owl:Restriction ;
+                                                               owl:onProperty CO-META:hasShape ;
+                                                               owl:someValuesFrom CO-META:ArrayShape
+                                                             ]
+                                                           ) ;
+                                        rdf:type owl:Class
+                                      ] ;
+                  rdfs:subClassOf CO-META:ProblemData ;
+                  rdfs:comment "Problem data organized as an array of values of the same kind, of any number of dimensions (e.g. the maximum load of each nurse in each day and shift). It is inferred from the shape, so it does not need to be asserted."@en ,
+                               "Datos del problema organizados como un array de valores de la misma naturaleza, de cualquier número de dimensiones (p. ej., la carga máxima de cada enfermera en cada día y turno). Se deduce de la forma, por lo que no es necesario declararla."@es ;
+                  rdfs:label "Array Data"@en ,
+                             "Datos de array"@es .
+
+
+###  https://w3id.org/ontologies-ULL/CO-META#ArrayShape
+CO-META:ArrayShape rdf:type owl:Class ;
+                   rdfs:subClassOf CO-META:DataShape ,
+                                   qudt:Array ,
+                                   [ rdf:type owl:Restriction ;
+                                     owl:onProperty CO-META:hasDimensionCount ;
+                                     owl:cardinality "1"^^xsd:nonNegativeInteger
+                                   ] ;
+                   rdfs:comment "Shape of a quantity whose values, all of the same kind, are arranged along one or more dimensions, each with its size (e.g. a distance matrix between cities, or the load of each nurse in each day and shift), like the n-dimensional arrays of MiniZinc (Nethercote et al., 2007). The values are given in row-major order. Decision variables have at most two dimensions."@en ,
+                                "Forma de una magnitud cuyos valores, todos de la misma naturaleza, se disponen a lo largo de una o más dimensiones, cada una con su tamaño (p. ej., una matriz de distancias entre ciudades, o la carga de cada enfermera en cada día y turno), como los arrays n-dimensionales de MiniZinc (Nethercote et al., 2007). Los valores se dan por filas. Las variables de decisión tienen como mucho dos dimensiones."@es ;
+                   rdfs:label "Array Shape"@en ,
+                              "Forma de array"@es .
 
 
 ###  https://w3id.org/ontologies-ULL/CO-META#BaseType
@@ -1754,6 +1804,14 @@ CO-META:DeterministicParameterControlComponent rdf:type owl:Class ;
                                                             "Control de parámetros que cambia el valor según una regla fija, sin información de la búsqueda, normalmente en función del tiempo o de las iteraciones consumidas (p. ej. un programa de enfriamiento)."@es ;
                                                rdfs:label "Deterministic Parameter Control Component"@en ,
                                                           "Componente de control determinista de parámetros"@es .
+
+
+###  https://w3id.org/ontologies-ULL/CO-META#Dimension
+CO-META:Dimension rdf:type owl:Class ;
+                  rdfs:comment "Dimension of an array: its position among the dimensions and its size."@en ,
+                               "Dimensión de un array: su posición entre las dimensiones y su tamaño."@es ;
+                  rdfs:label "Dimension"@en ,
+                             "Dimensión"@es .
 
 
 ###  https://w3id.org/ontologies-ULL/CO-META#DistinctSequenceShape
@@ -2193,34 +2251,23 @@ CO-META:MatrixData rdf:type owl:Class ;
                    owl:equivalentClass [ owl:intersectionOf ( CO-META:ProblemData
                                                               [ rdf:type owl:Restriction ;
                                                                 owl:onProperty CO-META:hasShape ;
-                                                                owl:someValuesFrom CO-META:MatrixShape
+                                                                owl:someValuesFrom [ rdf:type owl:Class ;
+                                                                                    owl:intersectionOf ( CO-META:ArrayShape
+                                                                                                         [ rdf:type owl:Restriction ;
+                                                                                                           owl:onProperty CO-META:hasDimensionCount ;
+                                                                                                           owl:hasValue "2"^^xsd:positiveInteger
+                                                                                                         ]
+                                                                                                       )
+                                                                                  ]
                                                               ]
                                                             ) ;
                                          rdf:type owl:Class
                                        ] ;
                    rdfs:subClassOf CO-META:ProblemData ;
-                   rdfs:comment "Problem data organized as a matrix of values of the same kind (e.g. the distances between each pair of cities). It is inferred from the shape, so it does not need to be asserted."@en ,
-                                "Datos del problema organizados como una matriz de valores de la misma naturaleza (p. ej., las distancias entre cada par de ciudades). Se deduce de la forma, por lo que no es necesario declararla."@es ;
+                   rdfs:comment "Problem data organized as a matrix (an array of two dimensions) of values of the same kind (e.g. the distances between each pair of cities). It is inferred from the shape, so it does not need to be asserted."@en ,
+                                "Datos del problema organizados como una matriz (un array de dos dimensiones) de valores de la misma naturaleza (p. ej., las distancias entre cada par de ciudades). Se deduce de la forma, por lo que no es necesario declararla."@es ;
                    rdfs:label "Matrix Data"@en ,
                               "Datos matriciales"@es .
-
-
-###  https://w3id.org/ontologies-ULL/CO-META#MatrixShape
-CO-META:MatrixShape rdf:type owl:Class ;
-                    rdfs:subClassOf CO-META:DataShape ,
-                                    qudt:Matrix ,
-                                    [ rdf:type owl:Restriction ;
-                                      owl:onProperty CO-META:hasColumnCount ;
-                                      owl:cardinality "1"^^xsd:nonNegativeInteger
-                                    ] ,
-                                    [ rdf:type owl:Restriction ;
-                                      owl:onProperty CO-META:hasRowCount ;
-                                      owl:cardinality "1"^^xsd:nonNegativeInteger
-                                    ] ;
-                    rdfs:comment "Shape of a quantity whose values, all of the same kind, are arranged in rows and columns (e.g. a distance matrix between cities)."@en ,
-                                 "Forma de una magnitud cuyos valores, todos de la misma naturaleza, se disponen en filas y columnas (p. ej., una matriz de distancias entre ciudades)."@es ;
-                    rdfs:label "Matrix Shape"@en ,
-                               "Forma matricial"@es .
 
 
 ###  https://w3id.org/ontologies-ULL/CO-META#MatrixVariable
@@ -2228,14 +2275,21 @@ CO-META:MatrixVariable rdf:type owl:Class ;
                        owl:equivalentClass [ owl:intersectionOf ( CO-META:DecisionVariable
                                                                   [ rdf:type owl:Restriction ;
                                                                     owl:onProperty CO-META:hasShape ;
-                                                                    owl:someValuesFrom CO-META:MatrixShape
+                                                                    owl:someValuesFrom [ rdf:type owl:Class ;
+                                                                                    owl:intersectionOf ( CO-META:ArrayShape
+                                                                                                         [ rdf:type owl:Restriction ;
+                                                                                                           owl:onProperty CO-META:hasDimensionCount ;
+                                                                                                           owl:hasValue "2"^^xsd:positiveInteger
+                                                                                                         ]
+                                                                                                       )
+                                                                                  ]
                                                                   ]
                                                                 ) ;
                                              rdf:type owl:Class
                                            ] ;
                        rdfs:subClassOf CO-META:DecisionVariable ;
-                       rdfs:comment "Decision variable made up of a value for each pair of elements of two collections (e.g. whether each vehicle visits each customer). It is inferred from the shape, so it does not need to be asserted."@en ,
-                                    "Variable de decisión formada por un valor para cada par de elementos de dos colecciones (p. ej., si cada vehículo visita a cada cliente). Se deduce de la forma, por lo que no es necesario declararla."@es ;
+                       rdfs:comment "Decision variable made up of a value for each pair of elements of two collections, an array of two dimensions (e.g. whether each vehicle visits each customer). It is inferred from the shape, so it does not need to be asserted."@en ,
+                                    "Variable de decisión formada por un valor para cada par de elementos de dos colecciones, un array de dos dimensiones (p. ej., si cada vehículo visita a cada cliente). Se deduce de la forma, por lo que no es necesario declararla."@es ;
                        rdfs:label "Matrix Variable"@en ,
                                   "Variable matricial"@es .
 
@@ -4224,10 +4278,21 @@ CO-META:Zero rdf:type owl:NamedIndividual ,
 ] .
 
 
+[ rdf:type owl:Class ;
+  owl:intersectionOf ( CO-META:ArrayShape
+                       [ rdf:type owl:Restriction ;
+                         owl:onProperty CO-META:hasDimensionCount ;
+                         owl:hasValue "2"^^xsd:positiveInteger
+                       ]
+                     ) ;
+  rdfs:subClassOf qudt:Matrix
+] .
+
+
 [ rdf:type owl:AllDisjointClasses ;
   owl:members ( CO-META:CollectionShape
                 CO-META:CompositeShape
-                CO-META:MatrixShape
+                CO-META:ArrayShape
                 CO-META:ScalarShape
                 CO-META:TableShape
               )

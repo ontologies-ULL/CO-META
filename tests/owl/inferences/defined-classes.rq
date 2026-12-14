@@ -8,8 +8,10 @@ ASK {
     t:facilities a cm:SetVariable .
     t:visits a cm:MatrixVariable .
     t:cities a cm:TableData .
-    t:distances a cm:MatrixData .
+    t:distances a cm:MatrixData , cm:ArrayData .
+    t:loads a cm:ArrayData .
     FILTER NOT EXISTS { t:packing a cm:PermutationVariable }
     FILTER NOT EXISTS { t:facilities a cm:SequenceVariable }
     FILTER NOT EXISTS { t:distances a cm:MatrixVariable }
+    FILTER NOT EXISTS { t:loads a cm:MatrixData }
 }

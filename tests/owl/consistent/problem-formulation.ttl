@@ -22,9 +22,9 @@ t:n a owl:NamedIndividual , CO-META:InputParameter ;
     CO-META:hasValueDomain [ a CO-META:ValueDomain ; CO-META:hasBaseType CO-META:Integers ] .
 t:d a owl:NamedIndividual , CO-META:ProblemData ;
     CO-META:hasLatexSymbol "d" ;
-    CO-META:hasShape [ a CO-META:MatrixShape ;
-                       CO-META:hasRowCount [ a CO-META:ParameterReference ; CO-META:refersTo t:n ] ;
-                       CO-META:hasColumnCount [ a CO-META:ParameterReference ; CO-META:refersTo t:n ] ] .
+    CO-META:hasShape [ a CO-META:ArrayShape ; CO-META:hasDimensionCount 2 ;
+                  CO-META:hasDimension [ a CO-META:Dimension ; CO-META:hasPosition 1 ; CO-META:hasSize [ a CO-META:ParameterReference ; CO-META:refersTo t:n ] ] ,
+                                [ a CO-META:Dimension ; CO-META:hasPosition 2 ; CO-META:hasSize [ a CO-META:ParameterReference ; CO-META:refersTo t:n ] ] ] .
 t:w a owl:NamedIndividual , CO-META:ProblemData ;
     CO-META:hasLatexSymbol "w" ;
     CO-META:hasShape [ a CO-META:CollectionShape ;

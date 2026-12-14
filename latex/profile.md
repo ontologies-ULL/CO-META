@@ -24,7 +24,7 @@ The formulas of a problem are stored as LaTeX text (`hasLatexExpression`): objec
 ## Indices
 - Indices start at 1.
 - A subscript is a list of indices (`x_i`, `d_{ij}`, `X_{x_i}`): juxtaposed terms in a subscript are separate indices, so a product in an index is written with `\cdot` (`x_{2 \cdot i}`, not `x_{2i}`).
-- A column of a table is indexed by record (`v_i`), a matrix by row and column (`d_{ij}`).
+- A column of a table is indexed by record (`v_i`), an array by one index per dimension, in order (`d_{ij}` for a matrix, `W_{n,d,j}` for three dimensions).
 - Values of decision variables can be used as indices (`X_{x_i}`).
 
 ## Arrays of sets

@@ -1,5 +1,5 @@
 # Expected: inconsistent.
-# A matrix (anonymous columns of the same kind) and a table (named attributes) are disjoint shapes.
+# An array (values of the same kind along dimensions) and a table (named attributes) are disjoint shapes.
 @prefix owl: <http://www.w3.org/2002/07/owl#> .
 @prefix CO-META: <https://w3id.org/ontologies-ULL/CO-META#> .
 @prefix t: <http://example.org/co-meta-test#> .
@@ -7,4 +7,4 @@
 <http://example.org/co-meta-test/shape-kinds-disjoint> a owl:Ontology ;
     owl:imports <https://w3id.org/ontologies-ULL/CO-META> .
 
-t:shape a owl:NamedIndividual , CO-META:MatrixShape , CO-META:TableShape .
+t:shape a owl:NamedIndividual , CO-META:ArrayShape , CO-META:TableShape .
