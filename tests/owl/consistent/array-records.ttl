@@ -1,0 +1,52 @@
+# Expected: consistent.
+# An array read from sparse records: the maximum load of each nurse in each
+# day and shift, one record per shift worked, as the IHTP writes it. The nurse
+# is the position in the outer list, the day is written from 0 and the shift
+# by its label; the dimensions of the days and the shifts take their sizes from
+# their domains, and the cells without a record are 0.
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+@prefix CO-META: <https://w3id.org/ontologies-ULL/CO-META#> .
+@prefix t: <http://example.org/co-meta-test#> .
+
+<http://example.org/co-meta-test/array-records> a owl:Ontology ;
+    owl:imports <https://w3id.org/ontologies-ULL/CO-META> .
+
+t:N a owl:NamedIndividual , CO-META:InputParameter ;
+    CO-META:hasIdentifier "N" ; CO-META:hasLatexSymbol "N" ; CO-META:hasShape CO-META:Scalar .
+t:D a owl:NamedIndividual , CO-META:InputParameter ;
+    CO-META:hasIdentifier "D" ; CO-META:hasLatexSymbol "D" ; CO-META:hasShape CO-META:Scalar .
+t:J a owl:NamedIndividual , CO-META:InputParameter ;
+    CO-META:hasIdentifier "J" ; CO-META:hasLatexSymbol "J" ; CO-META:hasShape CO-META:Scalar .
+
+t:load a owl:NamedIndividual , CO-META:ProblemData ;
+    CO-META:hasIdentifier "MaxLoad" ; CO-META:hasLatexSymbol "A" ;
+    CO-META:hasShape [ a CO-META:ArrayShape ; CO-META:hasDimensionCount 3 ;
+                       CO-META:hasDimension t:nurse , t:day , t:shift ] .
+t:nurse a owl:NamedIndividual , CO-META:Dimension ; CO-META:hasPosition 1 ;
+    CO-META:hasSize [ a CO-META:ParameterReference ; CO-META:refersTo t:N ] .
+t:day a owl:NamedIndividual , CO-META:Dimension ; CO-META:hasPosition 2 ;
+    CO-META:hasValueDomain [ a CO-META:ValueDomain ; CO-META:hasBaseType CO-META:Integers ; CO-META:isIndexOf t:D ] .
+t:shift a owl:NamedIndividual , CO-META:Dimension ; CO-META:hasPosition 3 ;
+    CO-META:hasValueDomain [ a CO-META:ValueDomain ; CO-META:hasBaseType CO-META:Integers ; CO-META:isIndexOf t:J ] .
+
+t:days_binding a owl:NamedIndividual , CO-META:DataBinding ;
+    CO-META:bindsQuantity t:D ;
+    CO-META:hasSourceFormat CO-META:JsonFormat ;
+    CO-META:hasSourceLocation "instance.json#/days"^^xsd:anyURI ;
+    CO-META:hasIndexBase 0 .
+t:shifts_binding a owl:NamedIndividual , CO-META:DataBinding ;
+    CO-META:bindsQuantity t:J ;
+    CO-META:hasSourceFormat CO-META:JsonFormat ;
+    CO-META:hasSourceLocation "instance.json#/shift_types"^^xsd:anyURI ;
+    CO-META:hasKeyField "" .
+t:load_binding a owl:NamedIndividual , CO-META:DataBinding ;
+    CO-META:bindsQuantity t:load ;
+    CO-META:hasSourceFormat CO-META:JsonFormat ;
+    CO-META:hasSourceLocation "instance.json#/nurses"^^xsd:anyURI ;
+    CO-META:hasDimensionMapping [ a CO-META:DimensionMapping ; CO-META:mapsDimension t:day ;
+                                  CO-META:hasSourceField "/*/working_shifts/*/day" ] ,
+                                [ a CO-META:DimensionMapping ; CO-META:mapsDimension t:shift ;
+                                  CO-META:hasSourceField "/*/working_shifts/*/shift" ] ;
+    CO-META:hasSourceField "/*/working_shifts/*/max_load" ;
+    CO-META:hasFieldDefault [ a CO-META:LiteralValue ; CO-META:hasLiteralValue 0 ] .

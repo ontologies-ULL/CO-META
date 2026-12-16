@@ -96,6 +96,43 @@ cm:DataBindingShape
         """ ;
     ] ;
 
+    # An array read from records maps dimensions of its own shape, each once
+    sh:sparql [
+        a sh:SPARQLConstraint ;
+        sh:message "The dimension mappings of {$this} must map dimensions of the array it binds, each once, and it must have no column mappings." ;
+        sh:select """
+            PREFIX cm: <https://w3id.org/ontologies-ULL/CO-META#>
+            SELECT $this
+            WHERE {
+                $this cm:hasDimensionMapping ?mapping .
+                {
+                    ?mapping cm:mapsDimension ?dimension .
+                    FILTER NOT EXISTS { $this cm:bindsQuantity/cm:hasShape/cm:hasDimension ?dimension }
+                } UNION {
+                    $this cm:hasDimensionMapping ?other .
+                    FILTER (?other != ?mapping)
+                    ?mapping cm:mapsDimension ?dimension .
+                    ?other cm:mapsDimension ?dimension .
+                } UNION {
+                    $this cm:hasColumnMapping ?column .
+                }
+            }
+        """ ;
+    ] ;
+    sh:sparql [
+        a sh:SPARQLConstraint ;
+        sh:message "{$this} states a field or a default of its own, which only a binding of an array read from records (hasDimensionMapping) has." ;
+        sh:select """
+            PREFIX cm: <https://w3id.org/ontologies-ULL/CO-META#>
+            SELECT $this
+            WHERE {
+                $this a cm:DataBinding .
+                { $this cm:hasSourceField ?field } UNION { $this cm:hasFieldDefault ?default }
+                FILTER NOT EXISTS { $this cm:hasDimensionMapping ?mapping }
+            }
+        """ ;
+    ] ;
+
     # An inline binding needs its value, and a file binding its location
     sh:sparql [
         a sh:SPARQLConstraint ;
@@ -129,3 +166,17 @@ cm:ColumnMappingShape
         [ sh:path cm:hasFieldDefault ; sh:minCount 1 ]
     ) ;
     sh:message "A column mapping must state the field of the source or a default value." .
+
+cm:DimensionMappingShape
+    a sh:NodeShape ;
+    sh:targetClass cm:DimensionMapping ;
+    sh:property [
+        sh:path cm:mapsDimension ;
+        sh:minCount 1 ;
+        sh:message "A dimension mapping must state the dimension it maps." ;
+    ] ;
+    sh:property [
+        sh:path cm:hasSourceField ;
+        sh:minCount 1 ;
+        sh:message "A dimension mapping must state the field of the source." ;
+    ] .

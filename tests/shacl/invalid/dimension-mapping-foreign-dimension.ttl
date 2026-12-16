@@ -1,0 +1,29 @@
+# Expected: SHACL violation (DataBindingShape).
+# A binding maps a dimension of an array that it does not bind.
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+@prefix CO-META: <https://w3id.org/ontologies-ULL/CO-META#> .
+@prefix t: <http://example.org/co-meta-test#> .
+
+<http://example.org/co-meta-test/dimension-mapping-foreign-dimension> a owl:Ontology ;
+    owl:imports <https://w3id.org/ontologies-ULL/CO-META> .
+
+t:a a owl:NamedIndividual , CO-META:ProblemData ;
+    CO-META:hasIdentifier "A" ;
+    CO-META:hasShape [ a CO-META:ArrayShape ; CO-META:hasDimensionCount 1 ;
+                       CO-META:hasDimension [ a CO-META:Dimension ; CO-META:hasPosition 1 ;
+                           CO-META:hasSize [ a CO-META:LiteralValue ; CO-META:hasLiteralValue 3 ] ] ] .
+t:b a owl:NamedIndividual , CO-META:ProblemData ;
+    CO-META:hasIdentifier "B" ;
+    CO-META:hasShape [ a CO-META:ArrayShape ; CO-META:hasDimensionCount 1 ;
+                       CO-META:hasDimension t:other ] .
+t:other a owl:NamedIndividual , CO-META:Dimension ; CO-META:hasPosition 1 ;
+    CO-META:hasSize [ a CO-META:LiteralValue ; CO-META:hasLiteralValue 3 ] .
+
+t:a_binding a owl:NamedIndividual , CO-META:DataBinding ;
+    CO-META:bindsQuantity t:a ;
+    CO-META:hasSourceFormat CO-META:JsonFormat ;
+    CO-META:hasSourceLocation "instance.json#/cells"^^xsd:anyURI ;
+    CO-META:hasDimensionMapping [ a CO-META:DimensionMapping ; CO-META:mapsDimension t:other ;
+                                  CO-META:hasSourceField "/*/i" ] ;
+    CO-META:hasSourceField "/*/value" .

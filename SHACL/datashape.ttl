@@ -69,6 +69,7 @@ cm:QuantityShapeSizesShape
                 } UNION {
                     $this a cm:ArrayShape ; cm:hasDimension ?dimension .
                     FILTER NOT EXISTS { ?dimension cm:hasSize ?n }
+                    FILTER NOT EXISTS { ?dimension cm:hasValueDomain ?domain }
                     BIND ("size of each dimension" AS ?size)
                 } UNION {
                     $this a cm:TableShape .
@@ -131,6 +132,28 @@ cm:ArrayShapeShape
                 $this cm:hasDimensionCount ?k .
                 ?variable cm:hasShape $this ; a cm:DecisionVariable .
                 FILTER (?k > 2)
+            }
+        """ ;
+    ] .
+
+# A dimension with a domain takes its size from it
+cm:DimensionShape
+    a sh:NodeShape ;
+    sh:targetClass cm:Dimension ;
+    sh:sparql [
+        a sh:SPARQLConstraint ;
+        sh:message "The dimension {$this} takes its size from its domain, so the domain must be enumerated (isIndexOf or hasMember) and the dimension must not state hasSize." ;
+        sh:select """
+            PREFIX cm: <https://w3id.org/ontologies-ULL/CO-META#>
+            SELECT $this
+            WHERE {
+                $this cm:hasValueDomain ?domain .
+                {
+                    $this cm:hasSize ?size .
+                } UNION {
+                    FILTER NOT EXISTS { ?domain cm:isIndexOf ?datum }
+                    FILTER NOT EXISTS { ?domain cm:hasMember ?member }
+                }
             }
         """ ;
     ] .

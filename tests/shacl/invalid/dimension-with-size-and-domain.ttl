@@ -1,0 +1,17 @@
+# Expected: SHACL violation (DimensionShape).
+# A dimension with a domain takes its size from it, so it cannot also state one.
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix CO-META: <https://w3id.org/ontologies-ULL/CO-META#> .
+@prefix t: <http://example.org/co-meta-test#> .
+
+<http://example.org/co-meta-test/dimension-with-size-and-domain> a owl:Ontology ;
+    owl:imports <https://w3id.org/ontologies-ULL/CO-META> .
+
+t:J a owl:NamedIndividual , CO-META:InputParameter ;
+    CO-META:hasIdentifier "J" ; CO-META:hasShape CO-META:Scalar .
+t:load a owl:NamedIndividual , CO-META:ProblemData ;
+    CO-META:hasIdentifier "Load" ;
+    CO-META:hasShape [ a CO-META:ArrayShape ; CO-META:hasDimensionCount 1 ;
+                       CO-META:hasDimension [ a CO-META:Dimension ; CO-META:hasPosition 1 ;
+                           CO-META:hasSize [ a CO-META:LiteralValue ; CO-META:hasLiteralValue 3 ] ;
+                           CO-META:hasValueDomain [ a CO-META:ValueDomain ; CO-META:hasBaseType CO-META:Integers ; CO-META:isIndexOf t:J ] ] ] .

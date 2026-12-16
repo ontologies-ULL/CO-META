@@ -226,6 +226,16 @@ CO-META:hasDimension rdf:type owl:ObjectProperty ,
                                 "tiene dimensión"@es .
 
 
+###  https://w3id.org/ontologies-ULL/CO-META#hasDimensionMapping
+CO-META:hasDimensionMapping rdf:type owl:ObjectProperty ;
+                            rdfs:domain CO-META:DataBinding ;
+                            rdfs:range CO-META:DimensionMapping ;
+                            rdfs:comment "Field of each record of the source that gives the position of the record along a dimension of the bound array."@en ,
+                                         "Campo de cada registro del origen que da la posición del registro en una dimensión del array ligado."@es ;
+                            rdfs:label "has dimension mapping"@en ,
+                                       "tiene correspondencia de dimensión"@es .
+
+
 ###  https://w3id.org/ontologies-ULL/CO-META#hasExclusiveLowerBound
 CO-META:hasExclusiveLowerBound rdf:type owl:ObjectProperty ,
                                         owl:FunctionalProperty ;
@@ -261,10 +271,14 @@ CO-META:hasExecution rdf:type owl:ObjectProperty ;
 ###  https://w3id.org/ontologies-ULL/CO-META#hasFieldDefault
 CO-META:hasFieldDefault rdf:type owl:ObjectProperty ,
                                  owl:FunctionalProperty ;
-                        rdfs:domain CO-META:ColumnMapping ;
+                        rdfs:domain [ rdf:type owl:Class ;
+                                      owl:unionOf ( CO-META:ColumnMapping
+                                                    CO-META:DataBinding
+                                                  )
+                                    ] ;
                         rdfs:range CO-META:ValueSpecification ;
-                        rdfs:comment "Value of the column in the records whose field is missing or null, like the default of a column in CSVW (Tennison and Kellogg, 2015); null is a missing value, as in RML (rml:null). It can refer to parameters of the problem. Without a field, every record takes it. If no record has the field, the source is wrong."@en ,
-                                     "Valor de la columna en los registros cuyo campo falta o es null, como el default de una columna en CSVW (Tennison y Kellogg, 2015); null es un valor ausente, como en RML (rml:null). Puede referirse a parámetros del problema. Sin campo, todos los registros lo toman. Si ningún registro tiene el campo, el origen es erróneo."@es ;
+                        rdfs:comment "Value of the column in the records whose field is missing or null, like the default of a column in CSVW (Tennison and Kellogg, 2015); null is a missing value, as in RML (rml:null). It can refer to parameters of the problem. Without a field, every record takes it. If no record has the field, the source is wrong. In a binding of an array read from records (hasDimensionMapping), it is the value of the cells without a record, like the default of a sparse parameter in AMPL (Fourer et al., 2003)."@en ,
+                                     "Valor de la columna en los registros cuyo campo falta o es null, como el default de una columna en CSVW (Tennison y Kellogg, 2015); null es un valor ausente, como en RML (rml:null). Puede referirse a parámetros del problema. Sin campo, todos los registros lo toman. Si ningún registro tiene el campo, el origen es erróneo. En un enlace de un array leído de registros (hasDimensionMapping), es el valor de las celdas sin registro, como el default de un parámetro disperso en AMPL (Fourer et al., 2003)."@es ;
                         rdfs:label "has field default"@en ,
                                    "tiene valor por defecto del campo"@es .
 
@@ -611,14 +625,15 @@ CO-META:hasValueDomain rdf:type owl:ObjectProperty ,
                                      owl:unionOf ( CO-META:Column
                                                    CO-META:ComponentParameter
                                                    CO-META:DecisionVariable
+                                                   CO-META:Dimension
                                                    CO-META:DerivedQuantity
                                                    CO-META:InputParameter
                                                    CO-META:Parameter
                                                  )
                                    ] ;
                        rdfs:range CO-META:ValueDomain ;
-                       rdfs:comment "Set of values that a quantity of the problem or a parameter of the algorithm can take. The value domain of a component parameter narrows that of its parameter."@en ,
-                                    "Conjunto de valores que puede tomar una magnitud del problema o un parámetro del algoritmo. El dominio de valores de un parámetro de componente restringe el de su parámetro."@es ;
+                       rdfs:comment "Set of values that a quantity of the problem or a parameter of the algorithm can take. The value domain of a component parameter narrows that of its parameter. The value domain of a dimension of an array is an enumerated domain that numbers its positions, from which the dimension takes its size, like an array indexed by an enum in MiniZinc (Nethercote et al., 2007)."@en ,
+                                    "Conjunto de valores que puede tomar una magnitud del problema o un parámetro del algoritmo. El dominio de valores de un parámetro de componente restringe el de su parámetro. El dominio de valores de una dimensión de un array es un dominio enumerado que numera sus posiciones, del que la dimensión toma su tamaño, como un array indexado por un enum en MiniZinc (Nethercote et al., 2007)."@es ;
                        rdfs:label "has value domain"@en ,
                                   "tiene dominio de valores"@es .
 
@@ -690,6 +705,17 @@ CO-META:mapsColumn rdf:type owl:ObjectProperty ,
                                 "Columna cuyos valores están en el campo."@es ;
                    rdfs:label "corresponde a columna"@es ,
                               "maps column"@en .
+
+
+###  https://w3id.org/ontologies-ULL/CO-META#mapsDimension
+CO-META:mapsDimension rdf:type owl:ObjectProperty ,
+                               owl:FunctionalProperty ;
+                      rdfs:domain CO-META:DimensionMapping ;
+                      rdfs:range CO-META:Dimension ;
+                      rdfs:comment "Dimension whose positions are in the field."@en ,
+                                   "Dimensión cuyas posiciones están en el campo."@es ;
+                      rdfs:label "corresponde a dimensión"@es ,
+                                 "maps dimension"@en .
 
 
 ###  https://w3id.org/ontologies-ULL/CO-META#readsData
@@ -1143,10 +1169,15 @@ CO-META:hasSeed rdf:type owl:DatatypeProperty ,
 ###  https://w3id.org/ontologies-ULL/CO-META#hasSourceField
 CO-META:hasSourceField rdf:type owl:DatatypeProperty ,
                                 owl:FunctionalProperty ;
-                       rdfs:domain CO-META:ColumnMapping ;
+                       rdfs:domain [ rdf:type owl:Class ;
+                                     owl:unionOf ( CO-META:ColumnMapping
+                                                   CO-META:DataBinding
+                                                   CO-META:DimensionMapping
+                                                 )
+                                   ] ;
                        rdfs:range xsd:string ;
-                       rdfs:comment "Field of the source that holds the values of the column: the header of a CSV column or, in a JSON file, a JSON Pointer into the value of the binding that leads to a list (e.g. /patients/*/age)."@en ,
-                                    "Campo del origen que contiene los valores de la columna: la cabecera de una columna CSV o, en un fichero JSON, un JSON Pointer dentro del valor de la ligadura que lleva a una lista (p. ej., /patients/*/age)."@es ;
+                       rdfs:comment "Field of the source that holds the values of a column, the positions along a dimension (DimensionMapping) or, in a binding of an array read from records, the value of each record (without it, each record gives a 1): the header of a CSV column or, in a JSON file, a JSON Pointer into the value of the binding that leads to a list (e.g. /patients/*/age). The fields of the records of an array share the list of records (their last *); the dimensions without a mapping, in order, are the positions in the outer lists (the other *, from the outermost)."@en ,
+                                    "Campo del origen que contiene los valores de una columna, las posiciones en una dimensión (DimensionMapping) o, en un enlace de un array leído de registros, el valor de cada registro (sin él, cada registro da un 1): la cabecera de una columna CSV o, en un fichero JSON, un JSON Pointer dentro del valor de la ligadura que lleva a una lista (p. ej., /patients/*/age). Los campos de los registros de un array comparten la lista de registros (su último *); las dimensiones sin correspondencia son, en orden, las posiciones en las listas exteriores (los demás *, desde el más exterior)."@es ;
                        rdfs:label "has source field"@en ,
                                   "tiene campo de origen"@es .
 
@@ -1727,8 +1758,8 @@ CO-META:CycleCrossoverComponent rdf:type owl:Class ;
 
 ###  https://w3id.org/ontologies-ULL/CO-META#DataBinding
 CO-META:DataBinding rdf:type owl:Class ;
-                    rdfs:comment "Fuente de los valores de un dato del problema en una instancia: un valor en línea, un fichero o varias partes (hasPart)."@es ,
-                                 "Source of the values of one problem datum in an instance: an inline value, a file or several parts (hasPart)."@en ;
+                    rdfs:comment "Fuente de los valores de un dato del problema en una instancia: un valor en línea, un fichero o varias partes (hasPart). Un array puede leerse de registros dispersos, uno por celda con valor (hasDimensionMapping)."@es ,
+                                 "Source of the values of one problem datum in an instance: an inline value, a file or several parts (hasPart). An array can be read from sparse records, one per cell with a value (hasDimensionMapping)."@en ;
                     rdfs:label "Data Binding"@en ,
                                "Ligadura de datos"@es .
 
@@ -1808,10 +1839,18 @@ CO-META:DeterministicParameterControlComponent rdf:type owl:Class ;
 
 ###  https://w3id.org/ontologies-ULL/CO-META#Dimension
 CO-META:Dimension rdf:type owl:Class ;
-                  rdfs:comment "Dimension of an array: its position among the dimensions and its size."@en ,
-                               "Dimensión de un array: su posición entre las dimensiones y su tamaño."@es ;
+                  rdfs:comment "Dimension of an array: its position among the dimensions and its size, stated (hasSize) or taken from the enumerated domain that numbers its positions (hasValueDomain)."@en ,
+                               "Dimensión de un array: su posición entre las dimensiones y su tamaño, indicado (hasSize) o tomado del dominio enumerado que numera sus posiciones (hasValueDomain)."@es ;
                   rdfs:label "Dimension"@en ,
                              "Dimensión"@es .
+
+
+###  https://w3id.org/ontologies-ULL/CO-META#DimensionMapping
+CO-META:DimensionMapping rdf:type owl:Class ;
+                         rdfs:comment "Field of the records of a source that gives the position of each record along a dimension of an array, written as the members of the domain of the dimension (hasKeyField, hasIndexBase). With one record per cell that has a value, the array is read as the sparse data of AMPL (Fourer et al., 2003); the other cells take the default of the binding (hasFieldDefault)."@en ,
+                                      "Campo de los registros de un origen que da la posición de cada registro en una dimensión de un array, escrita como los miembros del dominio de la dimensión (hasKeyField, hasIndexBase). Con un registro por celda con valor, el array se lee como los datos dispersos de AMPL (Fourer et al., 2003); las demás celdas toman el valor por defecto del enlace (hasFieldDefault)."@es ;
+                         rdfs:label "Dimension Mapping"@en ,
+                                    "Correspondencia de dimensión"@es .
 
 
 ###  https://w3id.org/ontologies-ULL/CO-META#DistinctSequenceShape
