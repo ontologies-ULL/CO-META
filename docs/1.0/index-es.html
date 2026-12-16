@@ -17,7 +17,7 @@
 
 
 <!-- SCHEMA.ORG METADATA -->
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","url":"https://w3id.org/ontologies-ULL/CO-META","image":"http://vowl.visualdataweb.org/webvowl/#iri=https://w3id.org/ontologies-ULL/CO-META","name":"https://w3id.org/ontologies-ULL/CO-META", "headline":"Esta ontología proporciona un marco estructurado para la interoperabilidad de fuentes de datos y aplicaciones en el contexto de las metaheurísticas de optimización combinatoria.", "dateReleased":"Mon Dec 14 00:35:32 UTC 2026", "license":"http://creativecommons.org/licenses/by-nc-sa/4.0/", "author":[{"@type":"Person","name":"Eduardo Segredo (https://orcid.org/0000-0002-4085-4356)"},{"@type":"Person","name":"Gara Miranda Valladares (http://orcid.org/0000-0002-2181-0067)"},{"@type":"Person","name":"Iván Castilla Rodríguez (http://orcid.org/0000-0003-3933-2582)"},{"@type":"Person","name":"Miguel Luna García (http://orcid.org/0009-0006-6611-4360)"}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","url":"https://w3id.org/ontologies-ULL/CO-META","image":"http://vowl.visualdataweb.org/webvowl/#iri=https://w3id.org/ontologies-ULL/CO-META","name":"https://w3id.org/ontologies-ULL/CO-META", "headline":"Esta ontología proporciona un marco estructurado para la interoperabilidad de fuentes de datos y aplicaciones en el contexto de las metaheurísticas de optimización combinatoria.", "dateReleased":"Wed Dec 16 23:09:55 UTC 2026", "license":"http://creativecommons.org/licenses/by-nc-sa/4.0/", "author":[{"@type":"Person","name":"Eduardo Segredo (https://orcid.org/0000-0002-4085-4356)"},{"@type":"Person","name":"Gara Miranda Valladares (http://orcid.org/0000-0002-2181-0067)"},{"@type":"Person","name":"Iván Castilla Rodríguez (http://orcid.org/0000-0003-3933-2582)"},{"@type":"Person","name":"Miguel Luna García (http://orcid.org/0009-0006-6611-4360)"}]}</script>
 
 <script src="resources/jquery.js"></script> 
 <script src="resources/marked.min.js"></script> 
@@ -453,6 +453,10 @@ Esta ontología proporciona un marco estructurado para la interoperabilidad de f
          title="https://w3id.org/ontologies-ULL/CO-META#ColumnMapping">Correspondencia de columna</a>
    </li>
    <li>
+      <a href="#DimensionMapping"
+         title="https://w3id.org/ontologies-ULL/CO-META#DimensionMapping">Correspondencia de dimensión</a>
+   </li>
+   <li>
       <a href="#ArrayData"
          title="https://w3id.org/ontologies-ULL/CO-META#ArrayData">Datos de array</a>
    </li>
@@ -730,6 +734,10 @@ Esta ontología proporciona un marco estructurado para la interoperabilidad de f
          title="https://w3id.org/ontologies-ULL/CO-META#mapsColumn">corresponde a columna</a>
    </li>
    <li>
+      <a href="#mapsDimension"
+         title="https://w3id.org/ontologies-ULL/CO-META#mapsDimension">corresponde a dimensión</a>
+   </li>
+   <li>
       <a href="#isInstanceOf"
          title="https://w3id.org/ontologies-ULL/CO-META#isInstanceOf">es instancia de</a>
    </li>
@@ -853,6 +861,10 @@ Esta ontología proporciona un marco estructurado para la interoperabilidad de f
    <li>
       <a href="#hasColumnMapping"
          title="https://w3id.org/ontologies-ULL/CO-META#hasColumnMapping">tiene correspondencia de columna</a>
+   </li>
+   <li>
+      <a href="#hasDimensionMapping"
+         title="https://w3id.org/ontologies-ULL/CO-META#hasDimensionMapping">tiene correspondencia de dimensión</a>
    </li>
    <li>
       <a href="#hasLowerBound"
@@ -1585,6 +1597,7 @@ Esta secci&oacute;n introduce m&aacute;s detalles sobre cada clase y propiedad d
   <li><a href="#PopulationOperatorComponent" title="https://w3id.org/ontologies-ULL/CO-META#PopulationOperatorComponent">Componente operador de población</a></li>
   <li><a href="#Configuration" title="https://w3id.org/ontologies-ULL/CO-META#Configuration">Configuración</a></li>
   <li><a href="#ColumnMapping" title="https://w3id.org/ontologies-ULL/CO-META#ColumnMapping">Correspondencia de columna</a></li>
+  <li><a href="#DimensionMapping" title="https://w3id.org/ontologies-ULL/CO-META#DimensionMapping">Correspondencia de dimensión</a></li>
   <li><a href="#ArrayData" title="https://w3id.org/ontologies-ULL/CO-META#ArrayData">Datos de array</a></li>
   <li><a href="#ProblemData" title="https://w3id.org/ontologies-ULL/CO-META#ProblemData">Datos del problema</a></li>
   <li><a href="#TableData" title="https://w3id.org/ontologies-ULL/CO-META#TableData">Datos en tabla</a></li>
@@ -3263,6 +3276,27 @@ Esta secci&oacute;n introduce m&aacute;s detalles sobre cada clase y propiedad d
    </dd>
   </dl>
  </div>
+ <div class="entity" id="DimensionMapping">
+  <h3>Correspondencia de dimensión<sup class="type-c" title="clase">c</sup> <span class="backlink"> Volver a <a href="#toc">índice</a> o <a href="#classes">Índice de clases</a> </span></h3>
+  <p><strong>IRI:</strong> https://w3id.org/ontologies-ULL/CO-META#DimensionMapping</p>
+  <div class="comment">
+   <span class="markdown">Campo de los registros de un origen que da la posición de cada registro en una dimensión de un array, escrita como los miembros del dominio de la dimensión (hasKeyField, hasIndexBase). Con un registro por celda con valor, el array se lee como los datos dispersos de AMPL (Fourer et al., 2003); las demás celdas toman el valor por defecto del enlace (hasFieldDefault).</span>
+  </div>
+  <dl class="description">
+   <dt>
+    en dominio de
+   </dt>
+   <dd>
+    <a href="#mapsDimension" title="https://w3id.org/ontologies-ULL/CO-META#mapsDimension">corresponde a dimensión</a> <sup class="type-op" title="Propiedad entre objetos">op</sup>, <a href="#hasSourceField" title="https://w3id.org/ontologies-ULL/CO-META#hasSourceField">tiene campo de origen</a> <sup class="type-dp" title="Propiedad de datos">dp</sup>
+   </dd>
+   <dt>
+    en rango de
+   </dt>
+   <dd>
+    <a href="#hasDimensionMapping" title="https://w3id.org/ontologies-ULL/CO-META#hasDimensionMapping">tiene correspondencia de dimensión</a> <sup class="type-op" title="Propiedad entre objetos">op</sup>
+   </dd>
+  </dl>
+ </div>
  <div class="entity" id="ArrayData">
   <h3>Datos de array<sup class="type-c" title="clase">c</sup> <span class="backlink"> Volver a <a href="#toc">índice</a> o <a href="#classes">Índice de clases</a> </span></h3>
   <p><strong>IRI:</strong> https://w3id.org/ontologies-ULL/CO-META#ArrayData</p>
@@ -3369,20 +3403,20 @@ Esta secci&oacute;n introduce m&aacute;s detalles sobre cada clase y propiedad d
   <h3>Dimensión<sup class="type-c" title="clase">c</sup> <span class="backlink"> Volver a <a href="#toc">índice</a> o <a href="#classes">Índice de clases</a> </span></h3>
   <p><strong>IRI:</strong> https://w3id.org/ontologies-ULL/CO-META#Dimension</p>
   <div class="comment">
-   <span class="markdown">Dimensión de un array: su posición entre las dimensiones y su tamaño.</span>
+   <span class="markdown">Dimensión de un array: su posición entre las dimensiones y su tamaño, indicado (hasSize) o tomado del dominio enumerado que numera sus posiciones (hasValueDomain).</span>
   </div>
   <dl class="description">
    <dt>
     en dominio de
    </dt>
    <dd>
-    <a href="#hasPosition" title="https://w3id.org/ontologies-ULL/CO-META#hasPosition">tiene posición</a> <sup class="type-dp" title="Propiedad de datos">dp</sup>, <a href="#hasSize" title="https://w3id.org/ontologies-ULL/CO-META#hasSize">tiene tamaño</a> <sup class="type-op" title="Propiedad entre objetos">op</sup>
+    <a href="#hasValueDomain" title="https://w3id.org/ontologies-ULL/CO-META#hasValueDomain">tiene dominio de valores</a> <sup class="type-op" title="Propiedad entre objetos">op</sup>, <a href="#hasPosition" title="https://w3id.org/ontologies-ULL/CO-META#hasPosition">tiene posición</a> <sup class="type-dp" title="Propiedad de datos">dp</sup>, <a href="#hasSize" title="https://w3id.org/ontologies-ULL/CO-META#hasSize">tiene tamaño</a> <sup class="type-op" title="Propiedad entre objetos">op</sup>
    </dd>
    <dt>
     en rango de
    </dt>
    <dd>
-    <a href="#hasDimension" title="https://w3id.org/ontologies-ULL/CO-META#hasDimension">tiene dimensión</a> <sup class="type-op" title="Propiedad entre objetos">op</sup>
+    <a href="#mapsDimension" title="https://w3id.org/ontologies-ULL/CO-META#mapsDimension">corresponde a dimensión</a> <sup class="type-op" title="Propiedad entre objetos">op</sup>, <a href="#hasDimension" title="https://w3id.org/ontologies-ULL/CO-META#hasDimension">tiene dimensión</a> <sup class="type-op" title="Propiedad entre objetos">op</sup>
    </dd>
   </dl>
  </div>
@@ -3967,14 +4001,14 @@ Esta secci&oacute;n introduce m&aacute;s detalles sobre cada clase y propiedad d
   <h3>Ligadura de datos<sup class="type-c" title="clase">c</sup> <span class="backlink"> Volver a <a href="#toc">índice</a> o <a href="#classes">Índice de clases</a> </span></h3>
   <p><strong>IRI:</strong> https://w3id.org/ontologies-ULL/CO-META#DataBinding</p>
   <div class="comment">
-   <span class="markdown">Fuente de los valores de un dato del problema en una instancia: un valor en línea, un fichero o varias partes (hasPart).</span>
+   <span class="markdown">Fuente de los valores de un dato del problema en una instancia: un valor en línea, un fichero o varias partes (hasPart). Un array puede leerse de registros dispersos, uno por celda con valor (hasDimensionMapping).</span>
   </div>
   <dl class="description">
    <dt>
     en dominio de
    </dt>
    <dd>
-    <a href="#bindsQuantity" title="https://w3id.org/ontologies-ULL/CO-META#bindsQuantity">liga magnitud</a> <sup class="type-op" title="Propiedad entre objetos">op</sup>, <a href="#hasIndexBase" title="https://w3id.org/ontologies-ULL/CO-META#hasIndexBase">tiene base de índices</a> <sup class="type-dp" title="Propiedad de datos">dp</sup>, <a href="#hasKeyField" title="https://w3id.org/ontologies-ULL/CO-META#hasKeyField">tiene campo clave</a> <sup class="type-dp" title="Propiedad de datos">dp</sup>, <a href="#hasColumnMapping" title="https://w3id.org/ontologies-ULL/CO-META#hasColumnMapping">tiene correspondencia de columna</a> <sup class="type-op" title="Propiedad entre objetos">op</sup>, <a href="#hasDelimiter" title="https://w3id.org/ontologies-ULL/CO-META#hasDelimiter">tiene delimitador</a> <sup class="type-dp" title="Propiedad de datos">dp</sup>, <a href="#hasHeaderRow" title="https://w3id.org/ontologies-ULL/CO-META#hasHeaderRow">tiene fila de cabecera</a> <sup class="type-dp" title="Propiedad de datos">dp</sup>, <a href="#hasSourceFormat" title="https://w3id.org/ontologies-ULL/CO-META#hasSourceFormat">tiene formato de origen</a> <sup class="type-op" title="Propiedad entre objetos">op</sup>, <a href="#hasPart" title="https://w3id.org/ontologies-ULL/CO-META#hasPart">tiene parte</a> <sup class="type-op" title="Propiedad entre objetos">op</sup>, <a href="#hasPosition" title="https://w3id.org/ontologies-ULL/CO-META#hasPosition">tiene posición</a> <sup class="type-dp" title="Propiedad de datos">dp</sup>, <a href="#hasSourceLocation" title="https://w3id.org/ontologies-ULL/CO-META#hasSourceLocation">tiene ubicación de origen</a> <sup class="type-dp" title="Propiedad de datos">dp</sup>, <a href="#hasPaddingValue" title="https://w3id.org/ontologies-ULL/CO-META#hasPaddingValue">tiene valor de relleno</a> <sup class="type-dp" title="Propiedad de datos">dp</sup>, <a href="#hasInlineValue" title="https://w3id.org/ontologies-ULL/CO-META#hasInlineValue">tiene valor en línea</a> <sup class="type-dp" title="Propiedad de datos">dp</sup>
+    <a href="#bindsQuantity" title="https://w3id.org/ontologies-ULL/CO-META#bindsQuantity">liga magnitud</a> <sup class="type-op" title="Propiedad entre objetos">op</sup>, <a href="#hasIndexBase" title="https://w3id.org/ontologies-ULL/CO-META#hasIndexBase">tiene base de índices</a> <sup class="type-dp" title="Propiedad de datos">dp</sup>, <a href="#hasKeyField" title="https://w3id.org/ontologies-ULL/CO-META#hasKeyField">tiene campo clave</a> <sup class="type-dp" title="Propiedad de datos">dp</sup>, <a href="#hasSourceField" title="https://w3id.org/ontologies-ULL/CO-META#hasSourceField">tiene campo de origen</a> <sup class="type-dp" title="Propiedad de datos">dp</sup>, <a href="#hasColumnMapping" title="https://w3id.org/ontologies-ULL/CO-META#hasColumnMapping">tiene correspondencia de columna</a> <sup class="type-op" title="Propiedad entre objetos">op</sup>, <a href="#hasDimensionMapping" title="https://w3id.org/ontologies-ULL/CO-META#hasDimensionMapping">tiene correspondencia de dimensión</a> <sup class="type-op" title="Propiedad entre objetos">op</sup>, <a href="#hasDelimiter" title="https://w3id.org/ontologies-ULL/CO-META#hasDelimiter">tiene delimitador</a> <sup class="type-dp" title="Propiedad de datos">dp</sup>, <a href="#hasHeaderRow" title="https://w3id.org/ontologies-ULL/CO-META#hasHeaderRow">tiene fila de cabecera</a> <sup class="type-dp" title="Propiedad de datos">dp</sup>, <a href="#hasSourceFormat" title="https://w3id.org/ontologies-ULL/CO-META#hasSourceFormat">tiene formato de origen</a> <sup class="type-op" title="Propiedad entre objetos">op</sup>, <a href="#hasPart" title="https://w3id.org/ontologies-ULL/CO-META#hasPart">tiene parte</a> <sup class="type-op" title="Propiedad entre objetos">op</sup>, <a href="#hasPosition" title="https://w3id.org/ontologies-ULL/CO-META#hasPosition">tiene posición</a> <sup class="type-dp" title="Propiedad de datos">dp</sup>, <a href="#hasSourceLocation" title="https://w3id.org/ontologies-ULL/CO-META#hasSourceLocation">tiene ubicación de origen</a> <sup class="type-dp" title="Propiedad de datos">dp</sup>, <a href="#hasPaddingValue" title="https://w3id.org/ontologies-ULL/CO-META#hasPaddingValue">tiene valor de relleno</a> <sup class="type-dp" title="Propiedad de datos">dp</sup>, <a href="#hasInlineValue" title="https://w3id.org/ontologies-ULL/CO-META#hasInlineValue">tiene valor en línea</a> <sup class="type-dp" title="Propiedad de datos">dp</sup>, <a href="#hasFieldDefault" title="https://w3id.org/ontologies-ULL/CO-META#hasFieldDefault">tiene valor por defecto del campo</a> <sup class="type-op" title="Propiedad entre objetos">op</sup>
    </dd>
    <dt>
     en rango de
@@ -5041,6 +5075,7 @@ Esta secci&oacute;n introduce m&aacute;s detalles sobre cada clase y propiedad d
   <li><a href="#supportsShape" title="https://w3id.org/ontologies-ULL/CO-META#supportsShape">admite forma</a></li>
   <li><a href="#controlsParameter" title="https://w3id.org/ontologies-ULL/CO-META#controlsParameter">controla el parámetro</a></li>
   <li><a href="#mapsColumn" title="https://w3id.org/ontologies-ULL/CO-META#mapsColumn">corresponde a columna</a></li>
+  <li><a href="#mapsDimension" title="https://w3id.org/ontologies-ULL/CO-META#mapsDimension">corresponde a dimensión</a></li>
   <li><a href="#isInstanceOf" title="https://w3id.org/ontologies-ULL/CO-META#isInstanceOf">es instancia de</a></li>
   <li><a href="#isIndexOf" title="https://w3id.org/ontologies-ULL/CO-META#isIndexOf">es índice de</a></li>
   <li><a href="#setsParameter" title="https://w3id.org/ontologies-ULL/CO-META#setsParameter">fija parámetro</a></li>
@@ -5066,6 +5101,7 @@ Esta secci&oacute;n introduce m&aacute;s detalles sobre cada clase y propiedad d
   <li><a href="#hasComponent" title="https://w3id.org/ontologies-ULL/CO-META#hasComponent">tiene componente</a></li>
   <li><a href="#hasConfiguration" title="https://w3id.org/ontologies-ULL/CO-META#hasConfiguration">tiene configuración</a></li>
   <li><a href="#hasColumnMapping" title="https://w3id.org/ontologies-ULL/CO-META#hasColumnMapping">tiene correspondencia de columna</a></li>
+  <li><a href="#hasDimensionMapping" title="https://w3id.org/ontologies-ULL/CO-META#hasDimensionMapping">tiene correspondencia de dimensión</a></li>
   <li><a href="#hasLowerBound" title="https://w3id.org/ontologies-ULL/CO-META#hasLowerBound">tiene cota inferior</a></li>
   <li><a href="#hasExclusiveLowerBound" title="https://w3id.org/ontologies-ULL/CO-META#hasExclusiveLowerBound">tiene cota inferior exclusiva</a></li>
   <li><a href="#hasUpperBound" title="https://w3id.org/ontologies-ULL/CO-META#hasUpperBound">tiene cota superior</a></li>
@@ -5178,6 +5214,30 @@ Esta secci&oacute;n introduce m&aacute;s detalles sobre cada clase y propiedad d
     </dt>
     <dd>
      <a href="#Column" title="https://w3id.org/ontologies-ULL/CO-META#Column">Columna</a> <sup class="type-c" title="clase">c</sup>
+    </dd>
+   </dl>
+  </div>
+ </div>
+ <div class="entity" id="mapsDimension">
+  <h3>corresponde a dimensión<sup class="type-op" title="Propiedad entre objetos">op</sup> <span class="backlink"> Volver a <a href="#toc">índice</a> o <a href="#objectproperties">Índice de propiedades de objetos</a> </span></h3>
+  <p><strong>IRI:</strong> https://w3id.org/ontologies-ULL/CO-META#mapsDimension</p>
+  <div class="comment">
+   <span class="markdown">Dimensión cuyas posiciones están en el campo.</span>
+  </div>
+  <div class="description">
+   <p><strong>tiene características: </strong> funcional</p>
+   <dl>
+    <dt>
+     dominio
+    </dt>
+    <dd>
+     <a href="#DimensionMapping" title="https://w3id.org/ontologies-ULL/CO-META#DimensionMapping">Correspondencia de dimensión</a> <sup class="type-c" title="clase">c</sup>
+    </dd>
+    <dt>
+     rango
+    </dt>
+    <dd>
+     <a href="#Dimension" title="https://w3id.org/ontologies-ULL/CO-META#Dimension">Dimensión</a> <sup class="type-c" title="clase">c</sup>
     </dd>
    </dl>
   </div>
@@ -5796,6 +5856,29 @@ Esta secci&oacute;n introduce m&aacute;s detalles sobre cada clase y propiedad d
    </dl>
   </div>
  </div>
+ <div class="entity" id="hasDimensionMapping">
+  <h3>tiene correspondencia de dimensión<sup class="type-op" title="Propiedad entre objetos">op</sup> <span class="backlink"> Volver a <a href="#toc">índice</a> o <a href="#objectproperties">Índice de propiedades de objetos</a> </span></h3>
+  <p><strong>IRI:</strong> https://w3id.org/ontologies-ULL/CO-META#hasDimensionMapping</p>
+  <div class="comment">
+   <span class="markdown">Campo de cada registro del origen que da la posición del registro en una dimensión del array ligado.</span>
+  </div>
+  <div class="description">
+   <dl>
+    <dt>
+     dominio
+    </dt>
+    <dd>
+     <a href="#DataBinding" title="https://w3id.org/ontologies-ULL/CO-META#DataBinding">Ligadura de datos</a> <sup class="type-c" title="clase">c</sup>
+    </dd>
+    <dt>
+     rango
+    </dt>
+    <dd>
+     <a href="#DimensionMapping" title="https://w3id.org/ontologies-ULL/CO-META#DimensionMapping">Correspondencia de dimensión</a> <sup class="type-c" title="clase">c</sup>
+    </dd>
+   </dl>
+  </div>
+ </div>
  <div class="entity" id="hasLowerBound">
   <h3>tiene cota inferior<sup class="type-op" title="Propiedad entre objetos">op</sup> <span class="backlink"> Volver a <a href="#toc">índice</a> o <a href="#objectproperties">Índice de propiedades de objetos</a> </span></h3>
   <p><strong>IRI:</strong> https://w3id.org/ontologies-ULL/CO-META#hasLowerBound</p>
@@ -5920,7 +6003,7 @@ Esta secci&oacute;n introduce m&aacute;s detalles sobre cada clase y propiedad d
   <h3>tiene dominio de valores<sup class="type-op" title="Propiedad entre objetos">op</sup> <span class="backlink"> Volver a <a href="#toc">índice</a> o <a href="#objectproperties">Índice de propiedades de objetos</a> </span></h3>
   <p><strong>IRI:</strong> https://w3id.org/ontologies-ULL/CO-META#hasValueDomain</p>
   <div class="comment">
-   <span class="markdown">Conjunto de valores que puede tomar una magnitud del problema o un parámetro del algoritmo. El dominio de valores de un parámetro de componente restringe el de su parámetro.</span>
+   <span class="markdown">Conjunto de valores que puede tomar una magnitud del problema o un parámetro del algoritmo. El dominio de valores de un parámetro de componente restringe el de su parámetro. El dominio de valores de una dimensión de un array es un dominio enumerado que numera sus posiciones, del que la dimensión toma su tamaño, como un array indexado por un enum en MiniZinc (Nethercote et al., 2007).</span>
   </div>
   <div class="description">
    <p><strong>tiene características: </strong> funcional</p>
@@ -5929,7 +6012,7 @@ Esta secci&oacute;n introduce m&aacute;s detalles sobre cada clase y propiedad d
      dominio
     </dt>
     <dd>
-     <a href="#Column" title="https://w3id.org/ontologies-ULL/CO-META#Column">Columna</a> <sup class="type-c" title="clase">c</sup> <span class="logic">or</span> <a href="#ComponentParameter" title="https://w3id.org/ontologies-ULL/CO-META#ComponentParameter">Parámetro de componente</a> <sup class="type-c" title="clase">c</sup> <span class="logic">or</span> <a href="#DecisionVariable" title="https://w3id.org/ontologies-ULL/CO-META#DecisionVariable">Variable de decisión</a> <sup class="type-c" title="clase">c</sup> <span class="logic">or</span> <a href="#DerivedQuantity" title="https://w3id.org/ontologies-ULL/CO-META#DerivedQuantity">Magnitud derivada</a> <sup class="type-c" title="clase">c</sup> <span class="logic">or</span> <a href="#InputParameter" title="https://w3id.org/ontologies-ULL/CO-META#InputParameter">Parámetro de entrada</a> <sup class="type-c" title="clase">c</sup> <span class="logic">or</span> <a href="#Parameter" title="https://w3id.org/ontologies-ULL/CO-META#Parameter">Parámetro</a> <sup class="type-c" title="clase">c</sup>
+     <a href="#Column" title="https://w3id.org/ontologies-ULL/CO-META#Column">Columna</a> <sup class="type-c" title="clase">c</sup> <span class="logic">or</span> <a href="#ComponentParameter" title="https://w3id.org/ontologies-ULL/CO-META#ComponentParameter">Parámetro de componente</a> <sup class="type-c" title="clase">c</sup> <span class="logic">or</span> <a href="#DecisionVariable" title="https://w3id.org/ontologies-ULL/CO-META#DecisionVariable">Variable de decisión</a> <sup class="type-c" title="clase">c</sup> <span class="logic">or</span> <a href="#DerivedQuantity" title="https://w3id.org/ontologies-ULL/CO-META#DerivedQuantity">Magnitud derivada</a> <sup class="type-c" title="clase">c</sup> <span class="logic">or</span> <a href="#Dimension" title="https://w3id.org/ontologies-ULL/CO-META#Dimension">Dimensión</a> <sup class="type-c" title="clase">c</sup> <span class="logic">or</span> <a href="#InputParameter" title="https://w3id.org/ontologies-ULL/CO-META#InputParameter">Parámetro de entrada</a> <sup class="type-c" title="clase">c</sup> <span class="logic">or</span> <a href="#Parameter" title="https://w3id.org/ontologies-ULL/CO-META#Parameter">Parámetro</a> <sup class="type-c" title="clase">c</sup>
     </dd>
     <dt>
      rango
@@ -6713,7 +6796,7 @@ Esta secci&oacute;n introduce m&aacute;s detalles sobre cada clase y propiedad d
   <h3>tiene valor por defecto del campo<sup class="type-op" title="Propiedad entre objetos">op</sup> <span class="backlink"> Volver a <a href="#toc">índice</a> o <a href="#objectproperties">Índice de propiedades de objetos</a> </span></h3>
   <p><strong>IRI:</strong> https://w3id.org/ontologies-ULL/CO-META#hasFieldDefault</p>
   <div class="comment">
-   <span class="markdown">Valor de la columna en los registros cuyo campo falta o es null, como el default de una columna en CSVW (Tennison y Kellogg, 2015); null es un valor ausente, como en RML (rml:null). Puede referirse a parámetros del problema. Sin campo, todos los registros lo toman. Si ningún registro tiene el campo, el origen es erróneo.</span>
+   <span class="markdown">Valor de la columna en los registros cuyo campo falta o es null, como el default de una columna en CSVW (Tennison y Kellogg, 2015); null es un valor ausente, como en RML (rml:null). Puede referirse a parámetros del problema. Sin campo, todos los registros lo toman. Si ningún registro tiene el campo, el origen es erróneo. En un enlace de un array leído de registros (hasDimensionMapping), es el valor de las celdas sin registro, como el default de un parámetro disperso en AMPL (Fourer et al., 2003).</span>
   </div>
   <div class="description">
    <p><strong>tiene características: </strong> funcional</p>
@@ -6722,7 +6805,7 @@ Esta secci&oacute;n introduce m&aacute;s detalles sobre cada clase y propiedad d
      dominio
     </dt>
     <dd>
-     <a href="#ColumnMapping" title="https://w3id.org/ontologies-ULL/CO-META#ColumnMapping">Correspondencia de columna</a> <sup class="type-c" title="clase">c</sup>
+     <a href="#ColumnMapping" title="https://w3id.org/ontologies-ULL/CO-META#ColumnMapping">Correspondencia de columna</a> <sup class="type-c" title="clase">c</sup> <span class="logic">or</span> <a href="#DataBinding" title="https://w3id.org/ontologies-ULL/CO-META#DataBinding">Ligadura de datos</a> <sup class="type-c" title="clase">c</sup>
     </dd>
     <dt>
      rango
@@ -7206,7 +7289,7 @@ Esta secci&oacute;n introduce m&aacute;s detalles sobre cada clase y propiedad d
   <h3>tiene campo de origen<sup class="type-dp" title="Propiedad de datos">dp</sup> <span class="backlink"> Volver a <a href="#toc">índice</a> o <a href="#dataproperties">Índice de propiedades de datos</a> </span></h3>
   <p><strong>IRI:</strong> https://w3id.org/ontologies-ULL/CO-META#hasSourceField</p>
   <div class="comment">
-   <span class="markdown">Campo del origen que contiene los valores de la columna: la cabecera de una columna CSV o, en un fichero JSON, un JSON Pointer dentro del valor de la ligadura que lleva a una lista (p. ej., /patients/*/age).</span>
+   <span class="markdown">Campo del origen que contiene los valores de una columna, las posiciones en una dimensión (DimensionMapping) o, en un enlace de un array leído de registros, el valor de cada registro (sin él, cada registro da un 1): la cabecera de una columna CSV o, en un fichero JSON, un JSON Pointer dentro del valor de la ligadura que lleva a una lista (p. ej., /patients/*/age). Los campos de los registros de un array comparten la lista de registros (su último *); las dimensiones sin correspondencia son, en orden, las posiciones en las listas exteriores (los demás *, desde el más exterior).</span>
   </div>
   <div class="description">
    <p><strong>tiene características: </strong> funcional</p>
@@ -7215,7 +7298,7 @@ Esta secci&oacute;n introduce m&aacute;s detalles sobre cada clase y propiedad d
      dominio
     </dt>
     <dd>
-     <a href="#ColumnMapping" title="https://w3id.org/ontologies-ULL/CO-META#ColumnMapping">Correspondencia de columna</a> <sup class="type-c" title="clase">c</sup>
+     <a href="#ColumnMapping" title="https://w3id.org/ontologies-ULL/CO-META#ColumnMapping">Correspondencia de columna</a> <sup class="type-c" title="clase">c</sup> <span class="logic">or</span> <a href="#DataBinding" title="https://w3id.org/ontologies-ULL/CO-META#DataBinding">Ligadura de datos</a> <sup class="type-c" title="clase">c</sup> <span class="logic">or</span> <a href="#DimensionMapping" title="https://w3id.org/ontologies-ULL/CO-META#DimensionMapping">Correspondencia de dimensión</a> <sup class="type-c" title="clase">c</sup>
     </dd>
     <dt>
      rango
