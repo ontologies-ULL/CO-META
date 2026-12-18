@@ -1,0 +1,19 @@
+# Expected: SHACL violation (ExperimentShape).
+# The time budget of the experiment is zero.
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+@prefix CO-META: <https://w3id.org/ontologies-ULL/CO-META#> .
+@prefix t: <http://example.org/co-meta-test#> .
+
+<http://example.org/co-meta-test/experiment-without-time> a owl:Ontology ;
+    owl:imports <https://w3id.org/ontologies-ULL/CO-META> .
+
+t:problem a owl:NamedIndividual , CO-META:Problem .
+t:instance a owl:NamedIndividual , CO-META:ProblemInstance ;
+    CO-META:isInstanceOf t:problem .
+t:metaheuristic a owl:NamedIndividual , CO-META:Metaheuristic .
+t:experiment a owl:NamedIndividual , CO-META:Experiment ;
+    CO-META:solvesProblem t:problem ;
+    CO-META:hasInstance t:instance ;
+    CO-META:hasTimeBudget "0.0"^^xsd:double ;
+    CO-META:hasConfiguration [ a CO-META:Configuration ; CO-META:usesMetaheuristic t:metaheuristic ] .

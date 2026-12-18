@@ -27,6 +27,11 @@ cm:ExperimentShape
         sh:minCount 1 ;
         sh:message "An experiment must state at least one configuration." ;
     ] ;
+    sh:property [
+        sh:path cm:hasTimeBudget ;
+        sh:minExclusive 0 ;
+        sh:message "The time budget of an experiment must be positive." ;
+    ] ;
 
     # Every instance of the experiment is an instance of its problem
     sh:sparql [

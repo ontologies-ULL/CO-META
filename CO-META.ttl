@@ -455,8 +455,8 @@ CO-META:hasPenaltyWeight rdf:type owl:ObjectProperty ,
                                   owl:FunctionalProperty ;
                          rdfs:domain CO-META:Constraint ;
                          rdfs:range CO-META:ValueSpecification ;
-                         rdfs:comment "Weight of the violation of the constraint when it is penalized: a literal, or a value given by the data of each instance. It is 1 if it is not stated."@en ,
-                                      "Peso de la violación de la restricción cuando se penaliza: un literal o un valor dado por los datos de cada instancia. Vale 1 si no se indica."@es ;
+                         rdfs:comment "Weight of the violation of the constraint when it is penalized, and when infeasible solutions are compared: it makes violations in different units comparable (minutes, patients). It is a literal, or a value given by the data of each instance. It is 1 if it is not stated."@en ,
+                                      "Peso de la violación de la restricción cuando se penaliza y cuando se comparan soluciones no factibles: hace comparables violaciones en unidades distintas (minutos, pacientes). Es un literal o un valor dado por los datos de cada instancia. Vale 1 si no se indica."@es ;
                          rdfs:label "has penalty weight"@en ,
                                     "tiene peso de penalización"@es .
 
@@ -918,6 +918,17 @@ CO-META:hasElapsedTime rdf:type owl:DatatypeProperty ,
                                   "tiene tiempo transcurrido"@es .
 
 
+###  https://w3id.org/ontologies-ULL/CO-META#hasEvaluationBudget
+CO-META:hasEvaluationBudget rdf:type owl:DatatypeProperty ,
+                                     owl:FunctionalProperty ;
+                            rdfs:domain CO-META:Experiment ;
+                            rdfs:range xsd:positiveInteger ;
+                            rdfs:comment "Evaluations of solutions that each run of the experiment may spend. It replaces the limits of the main loop of every metaheuristic, so that all the configurations are compared with the same budget; if there is also a time budget, a run stops at the first one it reaches."@en ,
+                                         "Evaluaciones de soluciones que puede gastar cada repetición del experimento. Sustituye a los límites del bucle principal de todas las metaheurísticas, para comparar todas las configuraciones con el mismo presupuesto; si también hay un presupuesto de tiempo, la repetición para en el primero que alcanza."@es ;
+                            rdfs:label "has evaluation budget"@en ,
+                                       "tiene presupuesto de evaluaciones"@es .
+
+
 ###  https://w3id.org/ontologies-ULL/CO-META#hasEvaluationCount
 CO-META:hasEvaluationCount rdf:type owl:DatatypeProperty ,
                                     owl:FunctionalProperty ;
@@ -1305,6 +1316,17 @@ CO-META:isImpliedByShape rdf:type owl:DatatypeProperty ,
                                       "The shape of the decision variables already guarantees the constraint (e.g. visiting each city once with a permutation), so it need not be checked."@en ;
                          rdfs:label "está implícita en la forma"@es ,
                                     "is implied by shape"@en .
+
+
+###  https://w3id.org/ontologies-ULL/CO-META#hasTimeBudget
+CO-META:hasTimeBudget rdf:type owl:DatatypeProperty ,
+                               owl:FunctionalProperty ;
+                      rdfs:domain CO-META:Experiment ;
+                      rdfs:range xsd:double ;
+                      rdfs:comment "Running time, in seconds, that each run of the experiment may spend. It replaces the limits of the main loop of every metaheuristic, so that all the configurations are compared with the same budget; if there is also an evaluation budget, a run stops at the first one it reaches."@en ,
+                                   "Tiempo de ejecución, en segundos, que puede gastar cada repetición del experimento. Sustituye a los límites del bucle principal de todas las metaheurísticas, para comparar todas las configuraciones con el mismo presupuesto; si también hay un presupuesto de evaluaciones, la repetición para en el primero que alcanza."@es ;
+                      rdfs:label "has time budget"@en ,
+                                 "tiene presupuesto de tiempo"@es .
 
 
 ###  https://w3id.org/ontologies-ULL/CO-META#isOptional
@@ -1897,6 +1919,15 @@ CO-META:ElementChangeNeighbourhoodComponent rdf:type owl:Class ;
                                                          "Neighbourhood of the integer vectors obtained by changing the value of one position to another value of its domain."@en ;
                                             rdfs:label "Componente de vecindario de cambio de elemento"@es ,
                                                        "Element Change Neighbourhood Component"@en .
+
+
+###  https://w3id.org/ontologies-ULL/CO-META#EntityNeighbourhoodComponent
+CO-META:EntityNeighbourhoodComponent rdf:type owl:Class ;
+                                     rdfs:subClassOf CO-META:NeighbourhoodComponent ;
+                                     rdfs:comment "Vecindario de las soluciones obtenidas cambiando a la vez los valores de una entidad, o intercambiando los de dos. Una entidad es una posición común a todas las variables de decisión cuyas dimensiones tienen los mismos tamaños, dados por los mismos parámetros: por ejemplo, el día, la habitación y el quirófano de un paciente."@es ,
+                                                  "Neighbourhood of the solutions obtained by changing the values of one entity together, or exchanging those of two. An entity is a position shared by all the decision variables whose dimensions have the same sizes, given by the same parameters: for example, the day, the room and the theater of a patient."@en ;
+                                     rdfs:label "Componente de vecindario de entidades"@es ,
+                                                "Entity Neighbourhood Component"@en .
 
 
 ###  https://w3id.org/ontologies-ULL/CO-META#EvolutionaryAlgorithm
@@ -3782,8 +3813,8 @@ CO-META:Evaluations rdf:type owl:NamedIndividual ,
 ###  https://w3id.org/ontologies-ULL/CO-META#FeasibilityFirstHandling
 CO-META:FeasibilityFirstHandling rdf:type owl:NamedIndividual ,
                                           CO-META:ConstraintHandling ;
-                                 rdfs:comment "Feasible solutions are better than infeasible ones, and infeasible ones are compared by their violation."@en ,
-                                              "Las soluciones factibles son mejores que las no factibles, y estas se comparan por su violación."@es ;
+                                 rdfs:comment "Feasible solutions are better than infeasible ones, and infeasible ones are compared by their violation, the sum of those of the hard constraints weighted by hasPenaltyWeight."@en ,
+                                              "Las soluciones factibles son mejores que las no factibles, y estas se comparan por su violación, la suma de las de las restricciones duras ponderadas por hasPenaltyWeight."@es ;
                                  rdfs:label "Factibilidad primero"@es ,
                                             "Feasibility First"@en .
 
