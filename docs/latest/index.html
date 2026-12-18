@@ -17,7 +17,7 @@
 
 
 <!-- SCHEMA.ORG METADATA -->
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","url":"https://w3id.org/ontologies-ULL/CO-META","image":"http://vowl.visualdataweb.org/webvowl/#iri=https://w3id.org/ontologies-ULL/CO-META","name":"https://w3id.org/ontologies-ULL/CO-META", "headline":"This ontology provides a structured framework for the interoperability of data sources and applications in the context of combinatorial optimization metaheuristics.", "dateReleased":"Wed Dec 16 23:09:53 UTC 2026", "license":"http://creativecommons.org/licenses/by-nc-sa/4.0/", "author":[{"@type":"Person","name":"Eduardo Segredo (https://orcid.org/0000-0002-4085-4356)"},{"@type":"Person","name":"Gara Miranda Valladares (http://orcid.org/0000-0002-2181-0067)"},{"@type":"Person","name":"Iván Castilla Rodríguez (http://orcid.org/0000-0003-3933-2582)"},{"@type":"Person","name":"Miguel Luna García (http://orcid.org/0009-0006-6611-4360)"}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","url":"https://w3id.org/ontologies-ULL/CO-META","image":"http://vowl.visualdataweb.org/webvowl/#iri=https://w3id.org/ontologies-ULL/CO-META","name":"https://w3id.org/ontologies-ULL/CO-META", "headline":"This ontology provides a structured framework for the interoperability of data sources and applications in the context of combinatorial optimization metaheuristics.", "dateReleased":"Fri Dec 18 20:53:14 UTC 2026", "license":"http://creativecommons.org/licenses/by-nc-sa/4.0/", "author":[{"@type":"Person","name":"Eduardo Segredo (https://orcid.org/0000-0002-4085-4356)"},{"@type":"Person","name":"Gara Miranda Valladares (http://orcid.org/0000-0002-2181-0067)"},{"@type":"Person","name":"Iván Castilla Rodríguez (http://orcid.org/0000-0003-3933-2582)"},{"@type":"Person","name":"Miguel Luna García (http://orcid.org/0009-0006-6611-4360)"}]}</script>
 
 <script src="resources/jquery.js"></script> 
 <script src="resources/marked.min.js"></script> 
@@ -281,6 +281,10 @@ This ontology has the following classes and properties.</span>
    <li>
       <a href="#ElementChangeNeighbourhoodComponent"
          title="https://w3id.org/ontologies-ULL/CO-META#ElementChangeNeighbourhoodComponent">Element Change Neighbourhood Component</a>
+   </li>
+   <li>
+      <a href="#EntityNeighbourhoodComponent"
+         title="https://w3id.org/ontologies-ULL/CO-META#EntityNeighbourhoodComponent">Entity Neighbourhood Component</a>
    </li>
    <li>
       <a href="#EvolutionaryAlgorithm"
@@ -1074,6 +1078,10 @@ This ontology has the following classes and properties.</span>
          title="https://w3id.org/ontologies-ULL/CO-META#hasElapsedTime">has elapsed time</a>
    </li>
    <li>
+      <a href="#hasEvaluationBudget"
+         title="https://w3id.org/ontologies-ULL/CO-META#hasEvaluationBudget">has evaluation budget</a>
+   </li>
+   <li>
       <a href="#hasEvaluationCount"
          title="https://w3id.org/ontologies-ULL/CO-META#hasEvaluationCount">has evaluation count</a>
    </li>
@@ -1167,6 +1175,10 @@ This ontology has the following classes and properties.</span>
    <li>
       <a href="#hasSourceLocation"
          title="https://w3id.org/ontologies-ULL/CO-META#hasSourceLocation">has source location</a>
+   </li>
+   <li>
+      <a href="#hasTimeBudget"
+         title="https://w3id.org/ontologies-ULL/CO-META#hasTimeBudget">has time budget</a>
    </li>
    <li>
       <a href="#hasToIndexSymbol"
@@ -1556,6 +1568,7 @@ This section provides details for each class and property defined by CO-META.
   <li><a href="#DiversityPreservationComponent" title="https://w3id.org/ontologies-ULL/CO-META#DiversityPreservationComponent">Diversity Preservation Component</a></li>
   <li><a href="#DomainMember" title="https://w3id.org/ontologies-ULL/CO-META#DomainMember">Domain Member</a></li>
   <li><a href="#ElementChangeNeighbourhoodComponent" title="https://w3id.org/ontologies-ULL/CO-META#ElementChangeNeighbourhoodComponent">Element Change Neighbourhood Component</a></li>
+  <li><a href="#EntityNeighbourhoodComponent" title="https://w3id.org/ontologies-ULL/CO-META#EntityNeighbourhoodComponent">Entity Neighbourhood Component</a></li>
   <li><a href="#EvolutionaryAlgorithm" title="https://w3id.org/ontologies-ULL/CO-META#EvolutionaryAlgorithm">Evolutionary Algorithm</a></li>
   <li><a href="#Execution" title="https://w3id.org/ontologies-ULL/CO-META#Execution">Execution</a></li>
   <li><a href="#Experiment" title="https://w3id.org/ontologies-ULL/CO-META#Experiment">Experiment</a></li>
@@ -2665,6 +2678,21 @@ This section provides details for each class and property defined by CO-META.
    </dd>
   </dl>
  </div>
+ <div class="entity" id="EntityNeighbourhoodComponent">
+  <h3>Entity Neighbourhood Component<sup class="type-c" title="class">c</sup> <span class="backlink"> back to <a href="#toc">ToC</a> or <a href="#classes">Class ToC</a> </span></h3>
+  <p><strong>IRI:</strong> https://w3id.org/ontologies-ULL/CO-META#EntityNeighbourhoodComponent</p>
+  <div class="comment">
+   <span class="markdown">Neighbourhood of the solutions obtained by changing the values of one entity together, or exchanging those of two. An entity is a position shared by all the decision variables whose dimensions have the same sizes, given by the same parameters: for example, the day, the room and the theater of a patient.</span>
+  </div>
+  <dl class="description">
+   <dt>
+    has super-classes
+   </dt>
+   <dd>
+    <a href="#NeighbourhoodComponent" title="https://w3id.org/ontologies-ULL/CO-META#NeighbourhoodComponent">Neighbourhood Component</a> <sup class="type-c" title="class">c</sup>
+   </dd>
+  </dl>
+ </div>
  <div class="entity" id="EvolutionaryAlgorithm">
   <h3>Evolutionary Algorithm<sup class="type-c" title="class">c</sup> <span class="backlink"> back to <a href="#toc">ToC</a> or <a href="#classes">Class ToC</a> </span></h3>
   <p><strong>IRI:</strong> https://w3id.org/ontologies-ULL/CO-META#EvolutionaryAlgorithm</p>
@@ -2730,7 +2758,7 @@ This section provides details for each class and property defined by CO-META.
     is in domain of
    </dt>
    <dd>
-    <a href="#hasConfiguration" title="https://w3id.org/ontologies-ULL/CO-META#hasConfiguration">has configuration</a> <sup class="type-op" title="object property">op</sup>, <a href="#hasExecution" title="https://w3id.org/ontologies-ULL/CO-META#hasExecution">has execution</a> <sup class="type-op" title="object property">op</sup>, <a href="#hasInstance" title="https://w3id.org/ontologies-ULL/CO-META#hasInstance">has instance</a> <sup class="type-op" title="object property">op</sup>, <a href="#hasRunCount" title="https://w3id.org/ontologies-ULL/CO-META#hasRunCount">has run count</a> <sup class="type-dp" title="data property">dp</sup>, <a href="#hasSeed" title="https://w3id.org/ontologies-ULL/CO-META#hasSeed">has seed</a> <sup class="type-dp" title="data property">dp</sup>, <a href="#hasTraceLevel" title="https://w3id.org/ontologies-ULL/CO-META#hasTraceLevel">has trace level</a> <sup class="type-op" title="object property">op</sup>, <a href="#solvesProblem" title="https://w3id.org/ontologies-ULL/CO-META#solvesProblem">solves problem</a> <sup class="type-op" title="object property">op</sup>
+    <a href="#hasConfiguration" title="https://w3id.org/ontologies-ULL/CO-META#hasConfiguration">has configuration</a> <sup class="type-op" title="object property">op</sup>, <a href="#hasEvaluationBudget" title="https://w3id.org/ontologies-ULL/CO-META#hasEvaluationBudget">has evaluation budget</a> <sup class="type-dp" title="data property">dp</sup>, <a href="#hasExecution" title="https://w3id.org/ontologies-ULL/CO-META#hasExecution">has execution</a> <sup class="type-op" title="object property">op</sup>, <a href="#hasInstance" title="https://w3id.org/ontologies-ULL/CO-META#hasInstance">has instance</a> <sup class="type-op" title="object property">op</sup>, <a href="#hasRunCount" title="https://w3id.org/ontologies-ULL/CO-META#hasRunCount">has run count</a> <sup class="type-dp" title="data property">dp</sup>, <a href="#hasSeed" title="https://w3id.org/ontologies-ULL/CO-META#hasSeed">has seed</a> <sup class="type-dp" title="data property">dp</sup>, <a href="#hasTimeBudget" title="https://w3id.org/ontologies-ULL/CO-META#hasTimeBudget">has time budget</a> <sup class="type-dp" title="data property">dp</sup>, <a href="#hasTraceLevel" title="https://w3id.org/ontologies-ULL/CO-META#hasTraceLevel">has trace level</a> <sup class="type-op" title="object property">op</sup>, <a href="#solvesProblem" title="https://w3id.org/ontologies-ULL/CO-META#solvesProblem">solves problem</a> <sup class="type-op" title="object property">op</sup>
    </dd>
    <dt>
     is disjoint with
@@ -3495,7 +3523,7 @@ This section provides details for each class and property defined by CO-META.
     has sub-classes
    </dt>
    <dd>
-    <a href="#TwoOptNeighbourhoodComponent" title="https://w3id.org/ontologies-ULL/CO-META#TwoOptNeighbourhoodComponent">2-opt Neighbourhood Component</a> <sup class="type-c" title="class">c</sup>, <a href="#AdaptiveNeighbourhoodComponent" title="https://w3id.org/ontologies-ULL/CO-META#AdaptiveNeighbourhoodComponent">Adaptive Neighbourhood Component</a> <sup class="type-c" title="class">c</sup>, <a href="#BitFlipNeighbourhoodComponent" title="https://w3id.org/ontologies-ULL/CO-META#BitFlipNeighbourhoodComponent">Bit Flip Neighbourhood Component</a> <sup class="type-c" title="class">c</sup>, <a href="#ElementChangeNeighbourhoodComponent" title="https://w3id.org/ontologies-ULL/CO-META#ElementChangeNeighbourhoodComponent">Element Change Neighbourhood Component</a> <sup class="type-c" title="class">c</sup>, <a href="#InsertionNeighbourhoodComponent" title="https://w3id.org/ontologies-ULL/CO-META#InsertionNeighbourhoodComponent">Insertion Neighbourhood Component</a> <sup class="type-c" title="class">c</sup>, <a href="#SwapNeighbourhoodComponent" title="https://w3id.org/ontologies-ULL/CO-META#SwapNeighbourhoodComponent">Swap Neighbourhood Component</a> <sup class="type-c" title="class">c</sup>
+    <a href="#TwoOptNeighbourhoodComponent" title="https://w3id.org/ontologies-ULL/CO-META#TwoOptNeighbourhoodComponent">2-opt Neighbourhood Component</a> <sup class="type-c" title="class">c</sup>, <a href="#AdaptiveNeighbourhoodComponent" title="https://w3id.org/ontologies-ULL/CO-META#AdaptiveNeighbourhoodComponent">Adaptive Neighbourhood Component</a> <sup class="type-c" title="class">c</sup>, <a href="#BitFlipNeighbourhoodComponent" title="https://w3id.org/ontologies-ULL/CO-META#BitFlipNeighbourhoodComponent">Bit Flip Neighbourhood Component</a> <sup class="type-c" title="class">c</sup>, <a href="#ElementChangeNeighbourhoodComponent" title="https://w3id.org/ontologies-ULL/CO-META#ElementChangeNeighbourhoodComponent">Element Change Neighbourhood Component</a> <sup class="type-c" title="class">c</sup>, <a href="#EntityNeighbourhoodComponent" title="https://w3id.org/ontologies-ULL/CO-META#EntityNeighbourhoodComponent">Entity Neighbourhood Component</a> <sup class="type-c" title="class">c</sup>, <a href="#InsertionNeighbourhoodComponent" title="https://w3id.org/ontologies-ULL/CO-META#InsertionNeighbourhoodComponent">Insertion Neighbourhood Component</a> <sup class="type-c" title="class">c</sup>, <a href="#SwapNeighbourhoodComponent" title="https://w3id.org/ontologies-ULL/CO-META#SwapNeighbourhoodComponent">Swap Neighbourhood Component</a> <sup class="type-c" title="class">c</sup>
    </dd>
   </dl>
  </div>
@@ -6131,7 +6159,7 @@ This section provides details for each class and property defined by CO-META.
   <h3>has penalty weight<sup class="type-op" title="object property">op</sup> <span class="backlink"> back to <a href="#toc">ToC</a> or <a href="#objectproperties">Object Property ToC</a> </span></h3>
   <p><strong>IRI:</strong> https://w3id.org/ontologies-ULL/CO-META#hasPenaltyWeight</p>
   <div class="comment">
-   <span class="markdown">Weight of the violation of the constraint when it is penalized: a literal, or a value given by the data of each instance. It is 1 if it is not stated.</span>
+   <span class="markdown">Weight of the violation of the constraint when it is penalized, and when infeasible solutions are compared: it makes violations in different units comparable (minutes, patients). It is a literal, or a value given by the data of each instance. It is 1 if it is not stated.</span>
   </div>
   <div class="description">
    <p><strong>has characteristics: </strong> functional</p>
@@ -6943,6 +6971,7 @@ This section provides details for each class and property defined by CO-META.
   <li><a href="#hasDimensionCount" title="https://w3id.org/ontologies-ULL/CO-META#hasDimensionCount">has dimension count</a></li>
   <li><a href="#hasDimensionIndex" title="https://w3id.org/ontologies-ULL/CO-META#hasDimensionIndex">has dimension index</a></li>
   <li><a href="#hasElapsedTime" title="https://w3id.org/ontologies-ULL/CO-META#hasElapsedTime">has elapsed time</a></li>
+  <li><a href="#hasEvaluationBudget" title="https://w3id.org/ontologies-ULL/CO-META#hasEvaluationBudget">has evaluation budget</a></li>
   <li><a href="#hasEvaluationCount" title="https://w3id.org/ontologies-ULL/CO-META#hasEvaluationCount">has evaluation count</a></li>
   <li><a href="#hasFixedValue" title="https://w3id.org/ontologies-ULL/CO-META#hasFixedValue">has fixed value</a></li>
   <li><a href="#hasFromIndexSymbol" title="https://w3id.org/ontologies-ULL/CO-META#hasFromIndexSymbol">has from index symbol</a></li>
@@ -6966,6 +6995,7 @@ This section provides details for each class and property defined by CO-META.
   <li><a href="#hasSeed" title="https://w3id.org/ontologies-ULL/CO-META#hasSeed">has seed</a></li>
   <li><a href="#hasSourceField" title="https://w3id.org/ontologies-ULL/CO-META#hasSourceField">has source field</a></li>
   <li><a href="#hasSourceLocation" title="https://w3id.org/ontologies-ULL/CO-META#hasSourceLocation">has source location</a></li>
+  <li><a href="#hasTimeBudget" title="https://w3id.org/ontologies-ULL/CO-META#hasTimeBudget">has time budget</a></li>
   <li><a href="#hasToIndexSymbol" title="https://w3id.org/ontologies-ULL/CO-META#hasToIndexSymbol">has to index symbol</a></li>
   <li><a href="#hasValue" title="https://w3id.org/ontologies-ULL/CO-META#hasValue">has value</a></li>
   <li><a href="#hasValueIndexSymbol" title="https://w3id.org/ontologies-ULL/CO-META#hasValueIndexSymbol">has value index symbol</a></li>
@@ -7138,6 +7168,30 @@ This section provides details for each class and property defined by CO-META.
     </dt>
     <dd>
      <a href="http://www.w3.org/2001/XMLSchema#double" target="_blank" title="http://www.w3.org/2001/XMLSchema#double">double</a>
+    </dd>
+   </dl>
+  </div>
+ </div>
+ <div class="entity" id="hasEvaluationBudget">
+  <h3>has evaluation budget<sup class="type-dp" title="data property">dp</sup> <span class="backlink"> back to <a href="#toc">ToC</a> or <a href="#dataproperties">Data Property ToC</a> </span></h3>
+  <p><strong>IRI:</strong> https://w3id.org/ontologies-ULL/CO-META#hasEvaluationBudget</p>
+  <div class="comment">
+   <span class="markdown">Evaluations of solutions that each run of the experiment may spend. It replaces the limits of the main loop of every metaheuristic, so that all the configurations are compared with the same budget; if there is also a time budget, a run stops at the first one it reaches.</span>
+  </div>
+  <div class="description">
+   <p><strong>has characteristics: </strong> functional</p>
+   <dl>
+    <dt>
+     has domain
+    </dt>
+    <dd>
+     <a href="#Experiment" title="https://w3id.org/ontologies-ULL/CO-META#Experiment">Experiment</a> <sup class="type-c" title="class">c</sup>
+    </dd>
+    <dt>
+     has range
+    </dt>
+    <dd>
+     <a href="http://www.w3.org/2001/XMLSchema#positiveInteger" target="_blank" title="http://www.w3.org/2001/XMLSchema#positiveInteger">positive Integer</a>
     </dd>
    </dl>
   </div>
@@ -7678,6 +7732,30 @@ This section provides details for each class and property defined by CO-META.
     </dt>
     <dd>
      <a href="http://www.w3.org/2001/XMLSchema#anyURI" target="_blank" title="http://www.w3.org/2001/XMLSchema#anyURI">any U R I</a>
+    </dd>
+   </dl>
+  </div>
+ </div>
+ <div class="entity" id="hasTimeBudget">
+  <h3>has time budget<sup class="type-dp" title="data property">dp</sup> <span class="backlink"> back to <a href="#toc">ToC</a> or <a href="#dataproperties">Data Property ToC</a> </span></h3>
+  <p><strong>IRI:</strong> https://w3id.org/ontologies-ULL/CO-META#hasTimeBudget</p>
+  <div class="comment">
+   <span class="markdown">Running time, in seconds, that each run of the experiment may spend. It replaces the limits of the main loop of every metaheuristic, so that all the configurations are compared with the same budget; if there is also an evaluation budget, a run stops at the first one it reaches.</span>
+  </div>
+  <div class="description">
+   <p><strong>has characteristics: </strong> functional</p>
+   <dl>
+    <dt>
+     has domain
+    </dt>
+    <dd>
+     <a href="#Experiment" title="https://w3id.org/ontologies-ULL/CO-META#Experiment">Experiment</a> <sup class="type-c" title="class">c</sup>
+    </dd>
+    <dt>
+     has range
+    </dt>
+    <dd>
+     <a href="http://www.w3.org/2001/XMLSchema#double" target="_blank" title="http://www.w3.org/2001/XMLSchema#double">double</a>
     </dd>
    </dl>
   </div>
@@ -8398,7 +8476,7 @@ This section provides details for each class and property defined by CO-META.
   <h3>Feasibility First<sup class="type-ni" title="named individual">ni</sup> <span class="backlink"> back to <a href="#toc">ToC</a> or <a href="#namedindividuals">Named Individual ToC</a> </span></h3>
   <p><strong>IRI:</strong> https://w3id.org/ontologies-ULL/CO-META#FeasibilityFirstHandling</p>
   <div class="comment">
-   <span class="markdown">Feasible solutions are better than infeasible ones, and infeasible ones are compared by their violation.</span>
+   <span class="markdown">Feasible solutions are better than infeasible ones, and infeasible ones are compared by their violation, the sum of those of the hard constraints weighted by hasPenaltyWeight.</span>
   </div>
   <dl class="description">
    <dt>

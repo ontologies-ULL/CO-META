@@ -659,8 +659,8 @@
         <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
         <rdfs:domain rdf:resource="https://w3id.org/ontologies-ULL/CO-META#Constraint"/>
         <rdfs:range rdf:resource="https://w3id.org/ontologies-ULL/CO-META#ValueSpecification"/>
-        <rdfs:comment xml:lang="es">Peso de la violación de la restricción cuando se penaliza: un literal o un valor dado por los datos de cada instancia. Vale 1 si no se indica.</rdfs:comment>
-        <rdfs:comment xml:lang="en">Weight of the violation of the constraint when it is penalized: a literal, or a value given by the data of each instance. It is 1 if it is not stated.</rdfs:comment>
+        <rdfs:comment xml:lang="es">Peso de la violación de la restricción cuando se penaliza y cuando se comparan soluciones no factibles: hace comparables violaciones en unidades distintas (minutos, pacientes). Es un literal o un valor dado por los datos de cada instancia. Vale 1 si no se indica.</rdfs:comment>
+        <rdfs:comment xml:lang="en">Weight of the violation of the constraint when it is penalized, and when infeasible solutions are compared: it makes violations in different units comparable (minutes, patients). It is a literal, or a value given by the data of each instance. It is 1 if it is not stated.</rdfs:comment>
         <rdfs:label xml:lang="en">has penalty weight</rdfs:label>
         <rdfs:label xml:lang="es">tiene peso de penalización</rdfs:label>
     </owl:ObjectProperty>
@@ -1323,6 +1323,21 @@
     
 
 
+    <!-- https://w3id.org/ontologies-ULL/CO-META#hasEvaluationBudget -->
+
+
+    <owl:DatatypeProperty rdf:about="https://w3id.org/ontologies-ULL/CO-META#hasEvaluationBudget">
+        <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
+        <rdfs:domain rdf:resource="https://w3id.org/ontologies-ULL/CO-META#Experiment"/>
+        <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#positiveInteger"/>
+        <rdfs:comment xml:lang="es">Evaluaciones de soluciones que puede gastar cada repetición del experimento. Sustituye a los límites del bucle principal de todas las metaheurísticas, para comparar todas las configuraciones con el mismo presupuesto; si también hay un presupuesto de tiempo, la repetición para en el primero que alcanza.</rdfs:comment>
+        <rdfs:comment xml:lang="en">Evaluations of solutions that each run of the experiment may spend. It replaces the limits of the main loop of every metaheuristic, so that all the configurations are compared with the same budget; if there is also a time budget, a run stops at the first one it reaches.</rdfs:comment>
+        <rdfs:label xml:lang="en">has evaluation budget</rdfs:label>
+        <rdfs:label xml:lang="es">tiene presupuesto de evaluaciones</rdfs:label>
+    </owl:DatatypeProperty>
+    
+
+
     <!-- https://w3id.org/ontologies-ULL/CO-META#hasEvaluationCount -->
 
 
@@ -1704,6 +1719,21 @@
         <rdfs:comment xml:lang="es">Ubicación del fichero de origen, absoluta o relativa al documento que la indica. En un fichero JSON, el fragmento es un JSON Pointer (RFC 6901) al valor, en el que un segmento * recorre cada elemento de una lista (/patients/*/age es la edad de cada paciente), como el [*] de JSONPath; sin fragmento, el valor es el fichero entero.</rdfs:comment>
         <rdfs:label xml:lang="en">has source location</rdfs:label>
         <rdfs:label xml:lang="es">tiene ubicación de origen</rdfs:label>
+    </owl:DatatypeProperty>
+    
+
+
+    <!-- https://w3id.org/ontologies-ULL/CO-META#hasTimeBudget -->
+
+
+    <owl:DatatypeProperty rdf:about="https://w3id.org/ontologies-ULL/CO-META#hasTimeBudget">
+        <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
+        <rdfs:domain rdf:resource="https://w3id.org/ontologies-ULL/CO-META#Experiment"/>
+        <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#double"/>
+        <rdfs:comment xml:lang="en">Running time, in seconds, that each run of the experiment may spend. It replaces the limits of the main loop of every metaheuristic, so that all the configurations are compared with the same budget; if there is also an evaluation budget, a run stops at the first one it reaches.</rdfs:comment>
+        <rdfs:comment xml:lang="es">Tiempo de ejecución, en segundos, que puede gastar cada repetición del experimento. Sustituye a los límites del bucle principal de todas las metaheurísticas, para comparar todas las configuraciones con el mismo presupuesto; si también hay un presupuesto de evaluaciones, la repetición para en el primero que alcanza.</rdfs:comment>
+        <rdfs:label xml:lang="en">has time budget</rdfs:label>
+        <rdfs:label xml:lang="es">tiene presupuesto de tiempo</rdfs:label>
     </owl:DatatypeProperty>
     
 
@@ -2793,6 +2823,19 @@
         <rdfs:comment xml:lang="es">Vecindario de los vectores enteros obtenidos cambiando el valor de una posición por otro valor de su dominio.</rdfs:comment>
         <rdfs:label xml:lang="es">Componente de vecindario de cambio de elemento</rdfs:label>
         <rdfs:label xml:lang="en">Element Change Neighbourhood Component</rdfs:label>
+    </owl:Class>
+    
+
+
+    <!-- https://w3id.org/ontologies-ULL/CO-META#EntityNeighbourhoodComponent -->
+
+
+    <owl:Class rdf:about="https://w3id.org/ontologies-ULL/CO-META#EntityNeighbourhoodComponent">
+        <rdfs:subClassOf rdf:resource="https://w3id.org/ontologies-ULL/CO-META#NeighbourhoodComponent"/>
+        <rdfs:comment xml:lang="en">Neighbourhood of the solutions obtained by changing the values of one entity together, or exchanging those of two. An entity is a position shared by all the decision variables whose dimensions have the same sizes, given by the same parameters: for example, the day, the room and the theater of a patient.</rdfs:comment>
+        <rdfs:comment xml:lang="es">Vecindario de las soluciones obtenidas cambiando a la vez los valores de una entidad, o intercambiando los de dos. Una entidad es una posición común a todas las variables de decisión cuyas dimensiones tienen los mismos tamaños, dados por los mismos parámetros: por ejemplo, el día, la habitación y el quirófano de un paciente.</rdfs:comment>
+        <rdfs:label xml:lang="es">Componente de vecindario de entidades</rdfs:label>
+        <rdfs:label xml:lang="en">Entity Neighbourhood Component</rdfs:label>
     </owl:Class>
     
 
@@ -5531,8 +5574,8 @@
 
     <owl:NamedIndividual rdf:about="https://w3id.org/ontologies-ULL/CO-META#FeasibilityFirstHandling">
         <rdf:type rdf:resource="https://w3id.org/ontologies-ULL/CO-META#ConstraintHandling"/>
-        <rdfs:comment xml:lang="en">Feasible solutions are better than infeasible ones, and infeasible ones are compared by their violation.</rdfs:comment>
-        <rdfs:comment xml:lang="es">Las soluciones factibles son mejores que las no factibles, y estas se comparan por su violación.</rdfs:comment>
+        <rdfs:comment xml:lang="en">Feasible solutions are better than infeasible ones, and infeasible ones are compared by their violation, the sum of those of the hard constraints weighted by hasPenaltyWeight.</rdfs:comment>
+        <rdfs:comment xml:lang="es">Las soluciones factibles son mejores que las no factibles, y estas se comparan por su violación, la suma de las de las restricciones duras ponderadas por hasPenaltyWeight.</rdfs:comment>
         <rdfs:label xml:lang="es">Factibilidad primero</rdfs:label>
         <rdfs:label xml:lang="en">Feasibility First</rdfs:label>
     </owl:NamedIndividual>

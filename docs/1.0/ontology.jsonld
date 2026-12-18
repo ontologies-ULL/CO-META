@@ -3933,6 +3933,26 @@
     "@id" : "https://w3id.org/ontologies-ULL/CO-META#NonNegativeIntegers"
   } ]
 }, {
+  "@id" : "https://w3id.org/ontologies-ULL/CO-META#EntityNeighbourhoodComponent",
+  "@type" : [ "http://www.w3.org/2002/07/owl#Class" ],
+  "http://www.w3.org/2000/01/rdf-schema#comment" : [ {
+    "@language" : "en",
+    "@value" : "Neighbourhood of the solutions obtained by changing the values of one entity together, or exchanging those of two. An entity is a position shared by all the decision variables whose dimensions have the same sizes, given by the same parameters: for example, the day, the room and the theater of a patient."
+  }, {
+    "@language" : "es",
+    "@value" : "Vecindario de las soluciones obtenidas cambiando a la vez los valores de una entidad, o intercambiando los de dos. Una entidad es una posición común a todas las variables de decisión cuyas dimensiones tienen los mismos tamaños, dados por los mismos parámetros: por ejemplo, el día, la habitación y el quirófano de un paciente."
+  } ],
+  "http://www.w3.org/2000/01/rdf-schema#label" : [ {
+    "@language" : "es",
+    "@value" : "Componente de vecindario de entidades"
+  }, {
+    "@language" : "en",
+    "@value" : "Entity Neighbourhood Component"
+  } ],
+  "http://www.w3.org/2000/01/rdf-schema#subClassOf" : [ {
+    "@id" : "https://w3id.org/ontologies-ULL/CO-META#NeighbourhoodComponent"
+  } ]
+}, {
   "@id" : "https://w3id.org/ontologies-ULL/CO-META#Evaluations",
   "@type" : [ "http://www.w3.org/2002/07/owl#NamedIndividual" ],
   "http://www.w3.org/1999/02/22-rdf-syntax-ns#type" : [ {
@@ -4045,10 +4065,10 @@
   } ],
   "http://www.w3.org/2000/01/rdf-schema#comment" : [ {
     "@language" : "en",
-    "@value" : "Feasible solutions are better than infeasible ones, and infeasible ones are compared by their violation."
+    "@value" : "Feasible solutions are better than infeasible ones, and infeasible ones are compared by their violation, the sum of those of the hard constraints weighted by hasPenaltyWeight."
   }, {
     "@language" : "es",
-    "@value" : "Las soluciones factibles son mejores que las no factibles, y estas se comparan por su violación."
+    "@value" : "Las soluciones factibles son mejores que las no factibles, y estas se comparan por su violación, la suma de las de las restricciones duras ponderadas por hasPenaltyWeight."
   } ],
   "http://www.w3.org/2000/01/rdf-schema#label" : [ {
     "@language" : "es",
@@ -8070,6 +8090,29 @@
     "@id" : "http://www.w3.org/2001/XMLSchema#double"
   } ]
 }, {
+  "@id" : "https://w3id.org/ontologies-ULL/CO-META#hasEvaluationBudget",
+  "@type" : [ "http://www.w3.org/2002/07/owl#DatatypeProperty", "http://www.w3.org/2002/07/owl#FunctionalProperty" ],
+  "http://www.w3.org/2000/01/rdf-schema#comment" : [ {
+    "@language" : "es",
+    "@value" : "Evaluaciones de soluciones que puede gastar cada repetición del experimento. Sustituye a los límites del bucle principal de todas las metaheurísticas, para comparar todas las configuraciones con el mismo presupuesto; si también hay un presupuesto de tiempo, la repetición para en el primero que alcanza."
+  }, {
+    "@language" : "en",
+    "@value" : "Evaluations of solutions that each run of the experiment may spend. It replaces the limits of the main loop of every metaheuristic, so that all the configurations are compared with the same budget; if there is also a time budget, a run stops at the first one it reaches."
+  } ],
+  "http://www.w3.org/2000/01/rdf-schema#domain" : [ {
+    "@id" : "https://w3id.org/ontologies-ULL/CO-META#Experiment"
+  } ],
+  "http://www.w3.org/2000/01/rdf-schema#label" : [ {
+    "@language" : "en",
+    "@value" : "has evaluation budget"
+  }, {
+    "@language" : "es",
+    "@value" : "tiene presupuesto de evaluaciones"
+  } ],
+  "http://www.w3.org/2000/01/rdf-schema#range" : [ {
+    "@id" : "http://www.w3.org/2001/XMLSchema#positiveInteger"
+  } ]
+}, {
   "@id" : "https://w3id.org/ontologies-ULL/CO-META#hasEvaluationCount",
   "@type" : [ "http://www.w3.org/2002/07/owl#DatatypeProperty", "http://www.w3.org/2002/07/owl#FunctionalProperty" ],
   "http://www.w3.org/2000/01/rdf-schema#comment" : [ {
@@ -8878,10 +8921,10 @@
   "@type" : [ "http://www.w3.org/2002/07/owl#ObjectProperty", "http://www.w3.org/2002/07/owl#FunctionalProperty" ],
   "http://www.w3.org/2000/01/rdf-schema#comment" : [ {
     "@language" : "es",
-    "@value" : "Peso de la violación de la restricción cuando se penaliza: un literal o un valor dado por los datos de cada instancia. Vale 1 si no se indica."
+    "@value" : "Peso de la violación de la restricción cuando se penaliza y cuando se comparan soluciones no factibles: hace comparables violaciones en unidades distintas (minutos, pacientes). Es un literal o un valor dado por los datos de cada instancia. Vale 1 si no se indica."
   }, {
     "@language" : "en",
-    "@value" : "Weight of the violation of the constraint when it is penalized: a literal, or a value given by the data of each instance. It is 1 if it is not stated."
+    "@value" : "Weight of the violation of the constraint when it is penalized, and when infeasible solutions are compared: it makes violations in different units comparable (minutes, patients). It is a literal, or a value given by the data of each instance. It is 1 if it is not stated."
   } ],
   "http://www.w3.org/2000/01/rdf-schema#domain" : [ {
     "@id" : "https://w3id.org/ontologies-ULL/CO-META#Constraint"
@@ -9241,6 +9284,29 @@
   } ],
   "http://www.w3.org/2002/07/owl#inverseOf" : [ {
     "@id" : "https://w3id.org/ontologies-ULL/CO-META#isStartOf"
+  } ]
+}, {
+  "@id" : "https://w3id.org/ontologies-ULL/CO-META#hasTimeBudget",
+  "@type" : [ "http://www.w3.org/2002/07/owl#DatatypeProperty", "http://www.w3.org/2002/07/owl#FunctionalProperty" ],
+  "http://www.w3.org/2000/01/rdf-schema#comment" : [ {
+    "@language" : "en",
+    "@value" : "Running time, in seconds, that each run of the experiment may spend. It replaces the limits of the main loop of every metaheuristic, so that all the configurations are compared with the same budget; if there is also an evaluation budget, a run stops at the first one it reaches."
+  }, {
+    "@language" : "es",
+    "@value" : "Tiempo de ejecución, en segundos, que puede gastar cada repetición del experimento. Sustituye a los límites del bucle principal de todas las metaheurísticas, para comparar todas las configuraciones con el mismo presupuesto; si también hay un presupuesto de evaluaciones, la repetición para en el primero que alcanza."
+  } ],
+  "http://www.w3.org/2000/01/rdf-schema#domain" : [ {
+    "@id" : "https://w3id.org/ontologies-ULL/CO-META#Experiment"
+  } ],
+  "http://www.w3.org/2000/01/rdf-schema#label" : [ {
+    "@language" : "en",
+    "@value" : "has time budget"
+  }, {
+    "@language" : "es",
+    "@value" : "tiene presupuesto de tiempo"
+  } ],
+  "http://www.w3.org/2000/01/rdf-schema#range" : [ {
+    "@id" : "http://www.w3.org/2001/XMLSchema#double"
   } ]
 }, {
   "@id" : "https://w3id.org/ontologies-ULL/CO-META#hasToIndexSymbol",

@@ -411,8 +411,8 @@ _:genid1 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/20
 <https://w3id.org/ontologies-ULL/CO-META#hasPenaltyWeight> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#FunctionalProperty> .
 <https://w3id.org/ontologies-ULL/CO-META#hasPenaltyWeight> <http://www.w3.org/2000/01/rdf-schema#domain> <https://w3id.org/ontologies-ULL/CO-META#Constraint> .
 <https://w3id.org/ontologies-ULL/CO-META#hasPenaltyWeight> <http://www.w3.org/2000/01/rdf-schema#range> <https://w3id.org/ontologies-ULL/CO-META#ValueSpecification> .
-<https://w3id.org/ontologies-ULL/CO-META#hasPenaltyWeight> <http://www.w3.org/2000/01/rdf-schema#comment> "Peso de la violación de la restricción cuando se penaliza: un literal o un valor dado por los datos de cada instancia. Vale 1 si no se indica."@es .
-<https://w3id.org/ontologies-ULL/CO-META#hasPenaltyWeight> <http://www.w3.org/2000/01/rdf-schema#comment> "Weight of the violation of the constraint when it is penalized: a literal, or a value given by the data of each instance. It is 1 if it is not stated."@en .
+<https://w3id.org/ontologies-ULL/CO-META#hasPenaltyWeight> <http://www.w3.org/2000/01/rdf-schema#comment> "Peso de la violación de la restricción cuando se penaliza y cuando se comparan soluciones no factibles: hace comparables violaciones en unidades distintas (minutos, pacientes). Es un literal o un valor dado por los datos de cada instancia. Vale 1 si no se indica."@es .
+<https://w3id.org/ontologies-ULL/CO-META#hasPenaltyWeight> <http://www.w3.org/2000/01/rdf-schema#comment> "Weight of the violation of the constraint when it is penalized, and when infeasible solutions are compared: it makes violations in different units comparable (minutes, patients). It is a literal, or a value given by the data of each instance. It is 1 if it is not stated."@en .
 <https://w3id.org/ontologies-ULL/CO-META#hasPenaltyWeight> <http://www.w3.org/2000/01/rdf-schema#label> "has penalty weight"@en .
 <https://w3id.org/ontologies-ULL/CO-META#hasPenaltyWeight> <http://www.w3.org/2000/01/rdf-schema#label> "tiene peso de penalización"@es .
 # 
@@ -881,6 +881,16 @@ _:genid31 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2
 <https://w3id.org/ontologies-ULL/CO-META#hasElapsedTime> <http://www.w3.org/2000/01/rdf-schema#label> "has elapsed time"@en .
 <https://w3id.org/ontologies-ULL/CO-META#hasElapsedTime> <http://www.w3.org/2000/01/rdf-schema#label> "tiene tiempo transcurrido"@es .
 # 
+# https://w3id.org/ontologies-ULL/CO-META#hasEvaluationBudget
+<https://w3id.org/ontologies-ULL/CO-META#hasEvaluationBudget> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#DatatypeProperty> .
+<https://w3id.org/ontologies-ULL/CO-META#hasEvaluationBudget> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#FunctionalProperty> .
+<https://w3id.org/ontologies-ULL/CO-META#hasEvaluationBudget> <http://www.w3.org/2000/01/rdf-schema#domain> <https://w3id.org/ontologies-ULL/CO-META#Experiment> .
+<https://w3id.org/ontologies-ULL/CO-META#hasEvaluationBudget> <http://www.w3.org/2000/01/rdf-schema#range> <http://www.w3.org/2001/XMLSchema#positiveInteger> .
+<https://w3id.org/ontologies-ULL/CO-META#hasEvaluationBudget> <http://www.w3.org/2000/01/rdf-schema#comment> "Evaluaciones de soluciones que puede gastar cada repetición del experimento. Sustituye a los límites del bucle principal de todas las metaheurísticas, para comparar todas las configuraciones con el mismo presupuesto; si también hay un presupuesto de tiempo, la repetición para en el primero que alcanza."@es .
+<https://w3id.org/ontologies-ULL/CO-META#hasEvaluationBudget> <http://www.w3.org/2000/01/rdf-schema#comment> "Evaluations of solutions that each run of the experiment may spend. It replaces the limits of the main loop of every metaheuristic, so that all the configurations are compared with the same budget; if there is also a time budget, a run stops at the first one it reaches."@en .
+<https://w3id.org/ontologies-ULL/CO-META#hasEvaluationBudget> <http://www.w3.org/2000/01/rdf-schema#label> "has evaluation budget"@en .
+<https://w3id.org/ontologies-ULL/CO-META#hasEvaluationBudget> <http://www.w3.org/2000/01/rdf-schema#label> "tiene presupuesto de evaluaciones"@es .
+# 
 # https://w3id.org/ontologies-ULL/CO-META#hasEvaluationCount
 <https://w3id.org/ontologies-ULL/CO-META#hasEvaluationCount> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#DatatypeProperty> .
 <https://w3id.org/ontologies-ULL/CO-META#hasEvaluationCount> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#FunctionalProperty> .
@@ -1168,6 +1178,16 @@ _:genid54 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2
 <https://w3id.org/ontologies-ULL/CO-META#hasSourceLocation> <http://www.w3.org/2000/01/rdf-schema#comment> "Ubicación del fichero de origen, absoluta o relativa al documento que la indica. En un fichero JSON, el fragmento es un JSON Pointer (RFC 6901) al valor, en el que un segmento * recorre cada elemento de una lista (/patients/*/age es la edad de cada paciente), como el [*] de JSONPath; sin fragmento, el valor es el fichero entero."@es .
 <https://w3id.org/ontologies-ULL/CO-META#hasSourceLocation> <http://www.w3.org/2000/01/rdf-schema#label> "has source location"@en .
 <https://w3id.org/ontologies-ULL/CO-META#hasSourceLocation> <http://www.w3.org/2000/01/rdf-schema#label> "tiene ubicación de origen"@es .
+# 
+# https://w3id.org/ontologies-ULL/CO-META#hasTimeBudget
+<https://w3id.org/ontologies-ULL/CO-META#hasTimeBudget> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#DatatypeProperty> .
+<https://w3id.org/ontologies-ULL/CO-META#hasTimeBudget> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#FunctionalProperty> .
+<https://w3id.org/ontologies-ULL/CO-META#hasTimeBudget> <http://www.w3.org/2000/01/rdf-schema#domain> <https://w3id.org/ontologies-ULL/CO-META#Experiment> .
+<https://w3id.org/ontologies-ULL/CO-META#hasTimeBudget> <http://www.w3.org/2000/01/rdf-schema#range> <http://www.w3.org/2001/XMLSchema#double> .
+<https://w3id.org/ontologies-ULL/CO-META#hasTimeBudget> <http://www.w3.org/2000/01/rdf-schema#comment> "Running time, in seconds, that each run of the experiment may spend. It replaces the limits of the main loop of every metaheuristic, so that all the configurations are compared with the same budget; if there is also an evaluation budget, a run stops at the first one it reaches."@en .
+<https://w3id.org/ontologies-ULL/CO-META#hasTimeBudget> <http://www.w3.org/2000/01/rdf-schema#comment> "Tiempo de ejecución, en segundos, que puede gastar cada repetición del experimento. Sustituye a los límites del bucle principal de todas las metaheurísticas, para comparar todas las configuraciones con el mismo presupuesto; si también hay un presupuesto de evaluaciones, la repetición para en el primero que alcanza."@es .
+<https://w3id.org/ontologies-ULL/CO-META#hasTimeBudget> <http://www.w3.org/2000/01/rdf-schema#label> "has time budget"@en .
+<https://w3id.org/ontologies-ULL/CO-META#hasTimeBudget> <http://www.w3.org/2000/01/rdf-schema#label> "tiene presupuesto de tiempo"@es .
 # 
 # https://w3id.org/ontologies-ULL/CO-META#hasToIndexSymbol
 <https://w3id.org/ontologies-ULL/CO-META#hasToIndexSymbol> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#DatatypeProperty> .
@@ -1896,6 +1916,14 @@ _:genid123 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/
 <https://w3id.org/ontologies-ULL/CO-META#ElementChangeNeighbourhoodComponent> <http://www.w3.org/2000/01/rdf-schema#comment> "Vecindario de los vectores enteros obtenidos cambiando el valor de una posición por otro valor de su dominio."@es .
 <https://w3id.org/ontologies-ULL/CO-META#ElementChangeNeighbourhoodComponent> <http://www.w3.org/2000/01/rdf-schema#label> "Componente de vecindario de cambio de elemento"@es .
 <https://w3id.org/ontologies-ULL/CO-META#ElementChangeNeighbourhoodComponent> <http://www.w3.org/2000/01/rdf-schema#label> "Element Change Neighbourhood Component"@en .
+# 
+# https://w3id.org/ontologies-ULL/CO-META#EntityNeighbourhoodComponent
+<https://w3id.org/ontologies-ULL/CO-META#EntityNeighbourhoodComponent> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Class> .
+<https://w3id.org/ontologies-ULL/CO-META#EntityNeighbourhoodComponent> <http://www.w3.org/2000/01/rdf-schema#subClassOf> <https://w3id.org/ontologies-ULL/CO-META#NeighbourhoodComponent> .
+<https://w3id.org/ontologies-ULL/CO-META#EntityNeighbourhoodComponent> <http://www.w3.org/2000/01/rdf-schema#comment> "Neighbourhood of the solutions obtained by changing the values of one entity together, or exchanging those of two. An entity is a position shared by all the decision variables whose dimensions have the same sizes, given by the same parameters: for example, the day, the room and the theater of a patient."@en .
+<https://w3id.org/ontologies-ULL/CO-META#EntityNeighbourhoodComponent> <http://www.w3.org/2000/01/rdf-schema#comment> "Vecindario de las soluciones obtenidas cambiando a la vez los valores de una entidad, o intercambiando los de dos. Una entidad es una posición común a todas las variables de decisión cuyas dimensiones tienen los mismos tamaños, dados por los mismos parámetros: por ejemplo, el día, la habitación y el quirófano de un paciente."@es .
+<https://w3id.org/ontologies-ULL/CO-META#EntityNeighbourhoodComponent> <http://www.w3.org/2000/01/rdf-schema#label> "Componente de vecindario de entidades"@es .
+<https://w3id.org/ontologies-ULL/CO-META#EntityNeighbourhoodComponent> <http://www.w3.org/2000/01/rdf-schema#label> "Entity Neighbourhood Component"@en .
 # 
 # https://w3id.org/ontologies-ULL/CO-META#EvolutionaryAlgorithm
 <https://w3id.org/ontologies-ULL/CO-META#EvolutionaryAlgorithm> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Class> .
@@ -3882,8 +3910,8 @@ _:genid430 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/
 # https://w3id.org/ontologies-ULL/CO-META#FeasibilityFirstHandling
 <https://w3id.org/ontologies-ULL/CO-META#FeasibilityFirstHandling> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#NamedIndividual> .
 <https://w3id.org/ontologies-ULL/CO-META#FeasibilityFirstHandling> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <https://w3id.org/ontologies-ULL/CO-META#ConstraintHandling> .
-<https://w3id.org/ontologies-ULL/CO-META#FeasibilityFirstHandling> <http://www.w3.org/2000/01/rdf-schema#comment> "Feasible solutions are better than infeasible ones, and infeasible ones are compared by their violation."@en .
-<https://w3id.org/ontologies-ULL/CO-META#FeasibilityFirstHandling> <http://www.w3.org/2000/01/rdf-schema#comment> "Las soluciones factibles son mejores que las no factibles, y estas se comparan por su violación."@es .
+<https://w3id.org/ontologies-ULL/CO-META#FeasibilityFirstHandling> <http://www.w3.org/2000/01/rdf-schema#comment> "Feasible solutions are better than infeasible ones, and infeasible ones are compared by their violation, the sum of those of the hard constraints weighted by hasPenaltyWeight."@en .
+<https://w3id.org/ontologies-ULL/CO-META#FeasibilityFirstHandling> <http://www.w3.org/2000/01/rdf-schema#comment> "Las soluciones factibles son mejores que las no factibles, y estas se comparan por su violación, la suma de las de las restricciones duras ponderadas por hasPenaltyWeight."@es .
 <https://w3id.org/ontologies-ULL/CO-META#FeasibilityFirstHandling> <http://www.w3.org/2000/01/rdf-schema#label> "Factibilidad primero"@es .
 <https://w3id.org/ontologies-ULL/CO-META#FeasibilityFirstHandling> <http://www.w3.org/2000/01/rdf-schema#label> "Feasibility First"@en .
 # 
